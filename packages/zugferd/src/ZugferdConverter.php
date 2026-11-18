@@ -388,7 +388,11 @@ class ZugferdConverter
             $doc->addDocumentBuyerTaxRegistration('FC', $invoice->customerTaxNumber);
         }
 
-        $doc->setDocumentBuyerCommunication('EM', $invoice->customerNumber ?: 'N/A');
+        // BT-49 carries an e-mail address only; without one it is left out (XRechnung then fails KoSIT).
+        $customerEmail = trim((string) $invoice->customerEmail);
+        if ($customerEmail !== '') {
+            $doc->setDocumentBuyerCommunication('EM', $customerEmail);
+        }
     }
 
     private function setDelivery(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
@@ -751,12 +755,17 @@ class ZugferdConverter
             );
         }
 
+        // BT-83 remittance information: the invoice number as printed, so the buyer's bank matching finds it.
+        $doc->setDocumentGeneralPaymentInformation(null, $invoice->invoiceNumber);
+
         // Payment terms (BT-20) are written as given, never composed; the due date stays structured in BT-9.
         $dueDate = ($invoice->dueDate ? \DateTime::createFromFormat('Y-m-d', $invoice->dueDate) : false) ?: null;
         $paymentTerms = $this->paymentTermsText($invoice->paymentTerms);
         $discounts = $invoice->paymentDiscounts;
 
-        if ($discounts !== []) {
+        // `#SKONTO#` lines are XRechnung syntax (BR-DE-18). ZUGFeRD EN16931 has no discount syntax, so the
+        // discount stays in the printed payment terms text there.
+        if ($discounts !== [] && self::isXRechnung($profileKey)) {
             if ($paymentTerms === null) {
                 throw new IncompleteInvoiceException(
                     'Missing required field: paymentTerms (BT-20) for paymentDiscounts.',

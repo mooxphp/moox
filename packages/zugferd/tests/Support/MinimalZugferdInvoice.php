@@ -118,6 +118,8 @@ function minimalZugferdInvoice(
 
         public ?string $customerTaxNumber = null;
 
+        public ?string $customerEmail = 'invoices@buyer.test';
+
         public string $supplierName = 'Seller GmbH';
 
         public ?string $supplierPhone = null;

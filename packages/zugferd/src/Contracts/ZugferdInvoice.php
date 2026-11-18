@@ -36,6 +36,9 @@ interface ZugferdInvoice
     /** Buyer's national tax number; no EN 16931 term, written as buyer FC registration when there is no VAT id. */
     public ?string $customerTaxNumber { get; }
 
+    /** BT-49 buyer electronic address, an e-mail address (scheme EM); null/empty → do not emit. */
+    public ?string $customerEmail { get; }
+
     public string $supplierName { get; }
 
     public ?ZugferdAddress $supplierAddress { get; }

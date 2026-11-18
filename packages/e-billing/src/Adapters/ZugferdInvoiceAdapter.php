@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Moox\EBilling\Adapters;
 
+use Moox\EBilling\Models\EbillingDocument;
 use Moox\EBilling\Support\CreditNotePaymentTerms;
 use Moox\EBilling\Support\DeliveryDateTransmission;
 use Moox\EBilling\Support\DocumentEmissionLabels;
@@ -25,9 +26,13 @@ use Moox\Zugferd\Data\AllowanceCharge;
  */
 final class ZugferdInvoiceAdapter implements ZugferdInvoice
 {
+    /**
+     * @param  ?string  $recipientEmail  BT-49: the delivery address, {@see EbillingDocument::recipientEmail()}
+     */
     public function __construct(
         private Invoice $model,
         private ?DocumentTypeCodeResolver $documentTypeCodeResolver = null,
+        private ?string $recipientEmail = null,
     ) {
         $this->documentTypeCodeResolver ??= app(DocumentTypeCodeResolver::class);
     }
@@ -82,6 +87,10 @@ final class ZugferdInvoiceAdapter implements ZugferdInvoice
 
     public ?string $customerTaxNumber {
         get => $this->model->buyer?->tax_number;
+    }
+
+    public ?string $customerEmail {
+        get => $this->recipientEmail;
     }
 
     public string $supplierName {
