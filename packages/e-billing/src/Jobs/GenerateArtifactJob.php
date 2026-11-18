@@ -199,7 +199,10 @@ class GenerateArtifactJob implements ShouldQueue
 
         $formatId = $effective->format;
         $definition = $formatRegistry->get($formatId);
-        $xml = $definition->strategy->generateXml(new ZugferdInvoiceAdapter($invoice), $effective->profile);
+        $xml = $definition->strategy->generateXml(
+            new ZugferdInvoiceAdapter($invoice, recipientEmail: $document->recipientEmail()),
+            $effective->profile,
+        );
 
         $diskName = (string) config('e-billing.zugferd.storage_disk', 'zugferd');
         $scope = is_string($document->scope) && $document->scope !== '' ? $document->scope : 'manual';

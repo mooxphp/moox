@@ -98,6 +98,7 @@ The delivery recipient is `buyer.contact.email` (BT-58), which the parser never 
 - Mail-sourced documents: setting it is a value correction (`SetRecipientEmailAction`).
 - Other sources (manual upload): there is no mail to have read it from, so it is not a parser mistake. The action writes the value and logs an audited `recipient_set` activity, which keeps it out of parser-feedback data.
 - `ConfigurableDeliveryRecipientResolver` gains the strategy `document` (only the document's address); `inbox_to` prefers the document's address when set. `InvoiceFieldValidator` treats a set document recipient as present.
+- The recipient is also the XML's buyer electronic address (BT-49): `GenerateArtifactJob` passes `recipientEmail()` to `ZugferdInvoiceAdapter`, so a changed recipient reaches the XML through the leave-edit regeneration.
 
 ### Leave-edit pipeline and approval block (#48, phase 1)
 

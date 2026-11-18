@@ -49,6 +49,9 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
 
     public ?string $customerTaxNumber;
 
+    /** The parsed DTO knows no delivery address; generation passes it on the model adapter. */
+    public ?string $customerEmail = null;
+
     public string $supplierName;
 
     public ?ZugferdAddress $supplierAddress;
