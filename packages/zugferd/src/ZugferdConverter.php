@@ -223,7 +223,7 @@ class ZugferdConverter
 
         $document = ZugferdDocumentBuilder::createNew($profile);
 
-        $this->setDocumentInfo($document, $invoice);
+        $this->setDocumentInfo($document, $invoice, $profileKey);
         $this->setDocumentNotes($document, $invoice);
         $this->setSeller($document, $invoice);
         $this->setBuyer($document, $invoice);
@@ -234,7 +234,7 @@ class ZugferdConverter
             throw new IncompleteInvoiceException('Missing required field: vatCategoryCode (BT-118).');
         }
 
-        $this->setPaymentInfo($document, $invoice);
+        $this->setPaymentInfo($document, $invoice, $profileKey);
         $this->addLineItems($document, $invoice, $profileKey);
         $this->addAllowanceCharges($document, $invoice);
         $this->setTotals($document, $invoice);
@@ -244,7 +244,7 @@ class ZugferdConverter
 
     // ─── Document Info ───────────────────────────────────────────
 
-    private function setDocumentInfo(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
+    private function setDocumentInfo(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice, string $profileKey): void
     {
         $doc->setDocumentInformation(
             $invoice->invoiceNumber,
@@ -254,8 +254,20 @@ class ZugferdConverter
         );
 
         // Do not set BT-23 here — horstoeko profile defaults (Peppol on XRechnung 3; null on EN16931).
-        $buyerRef = $invoice->customerReference ?: $invoice->customerNumber ?: 'N/A';
-        $doc->setDocumentBuyerReference($buyerRef);
+        // BT-10 is mandatory only in XRechnung (BR-DE-15); elsewhere an empty value is left out, not padded.
+        $buyerRef = $invoice->customerReference ?: $invoice->customerNumber;
+        if ($buyerRef === '' && self::isXRechnung($profileKey)) {
+            $buyerRef = 'N/A';
+        }
+
+        if ($buyerRef !== '') {
+            $doc->setDocumentBuyerReference($buyerRef);
+        }
+    }
+
+    private static function isXRechnung(string $profileKey): bool
+    {
+        return $profileKey === 'XRECHNUNG';
     }
 
     private function setDocumentNotes(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
@@ -708,7 +720,7 @@ class ZugferdConverter
     }
     // ─── Payment (BG-16) ────────────────────────────────────────
 
-    private function setPaymentInfo(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
+    private function setPaymentInfo(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice, string $profileKey): void
     {
         if ($invoice->bankAccounts === []) {
             throw new IncompleteInvoiceException('Missing required field: bankAccounts (at least one payment means bank account).');
