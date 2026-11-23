@@ -58,7 +58,7 @@ class KositService
 
     /**
      * @param  string|null  $reportDirectory  Absolute filesystem directory for validator output (-o).
-     *                                        When null, uses `kosit-validator.output.path` config.
+     *                                        When null, uses {@see KositOutputPath::resolve()}.
      */
     public function validate(string $xmlPath, ?string $reportDirectory = null): KositResult
     {

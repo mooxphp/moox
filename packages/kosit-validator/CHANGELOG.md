@@ -11,6 +11,13 @@
 
 ### Changed
 
+- **Breaking:** validation reports and inputs are stored on a disk, relative to it, instead of as absolute `storage_path()` paths. Absolute paths pointed into release directories that zero-downtime deploys delete, so the report and download buttons returned 404 for every validation made before the latest deploy.
+  - Config `output.path` is replaced by `output.disk` (`KOSIT_OUTPUT_DISK`, default `local`, must be a local driver), `output.directory` (`KOSIT_OUTPUT_DIRECTORY`, default `kosit-reports`) and `output.inputs_directory` (`KOSIT_INPUTS_DIRECTORY`, default `kosit-inputs`). `KOSIT_OUTPUT_PATH` and `KOSIT_REPORT_PATH` are no longer read.
+  - New nullable column `kosit_validations.disk` (added to the create migration stub). `input_path`, `report_xml_path` and `report_html_path` are relative to that disk. Existing databases need a migration that adds the column and rewrites old rows; the package does not ship one.
+  - `RecordKositValidation` stores the disk and the relative report paths, and copies the validated XML into an immutable, content-addressed snapshot `{inputs_directory}/{sha256}/{original filename}` (identical bytes share one copy). A pointer to the caller's file would show bytes that were never validated once that file is overwritten. A report path outside the disk, or a missing input, is stored as `null`.
+  - `KositOutputPath` has `disk()`, `resolve(?string $subdirectory)` (absolute directory on the disk, created if missing, rejects empty and `..` segments) and `relative(?string $absolute)` (disk-relative path, or `null` when not on the disk).
+  - `KositValidation::resolvedInputPath()`, `resolvedReportXmlPath()` and `resolvedReportHtmlPath()` return the absolute path when the file exists, otherwise `null`; a row without `disk` falls back to the configured output disk. `reportHtmlPath()` is removed.
+  - The report controller, the view page and the report iframe use these methods. Buttons and the iframe show only when the file exists; the routes return 404 otherwise.
 - Default XRechnung validator configuration `2026-01-31` -> `2026-08-31` (CEN Schematron
   1.3.16): CII-SR-465 / CII-SR-466 are raised from warning to error, CII-SR-475 / CII-SR-476
   are lowered to information. New default SHA-256 pin; the same reinstall applies.

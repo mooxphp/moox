@@ -93,12 +93,34 @@ $panel->plugins([
 | `KOSIT_XRECHNUNG_URL` | `xrechnung.download_url` | XRechnung configuration zip URL |
 | `KOSIT_XRECHNUNG_SHA256` | `xrechnung.sha256` | Expected SHA-256 of the XRechnung configuration zip (must match the pinned release asset) |
 | `KOSIT_JAVA_BINARY` | `java_binary` | Java executable (default `java`) |
-| `KOSIT_OUTPUT_PATH` | `output.path` | Report output directory |
-| `KOSIT_REPORT_PATH` | `output.path` (legacy) | Fallback when `KOSIT_OUTPUT_PATH` is unset |
+| `KOSIT_OUTPUT_DISK` | `output.disk` | Filesystem disk for reports and input snapshots (default `local`; must be a local driver) |
+| `KOSIT_OUTPUT_DIRECTORY` | `output.directory` | Report directory on that disk (default `kosit-reports`) |
+| `KOSIT_INPUTS_DIRECTORY` | `output.inputs_directory` | Input snapshot directory on that disk (default `kosit-inputs`) |
 | `KOSIT_ALLOW_UNTRUSTED_BASE_PATH` | `installer.allow_untrusted_base_path` | Skip storage-root check (local/testing only) |
 | `KOSIT_ALLOW_UNTRUSTED_DOWNLOAD_HOSTS` | `installer.allow_untrusted_download_hosts` | Skip GitHub/itplr-kosit download allowlist (local/testing only) |
 
-`KositOutputPath::resolve(?string $subdirectory)` reads `output.path`, creates the directory with mode `0775`, and optionally appends a subdirectory (e-billing uses a date segment per run).
+`KOSIT_OUTPUT_PATH` and `KOSIT_REPORT_PATH` are no longer read. Reports and input snapshots live on a disk, not under an absolute path, so they survive deploys that replace the application directory (for example zero-downtime releases). The disk must use a local driver, because the KoSIT JAR needs real filesystem paths.
+
+`KositOutputPath` has three methods:
+
+| Method | Description |
+|--------|-------------|
+| `disk()` | The configured output disk (`output.disk`) |
+| `resolve(?string $subdirectory)` | Absolute directory under `output.directory` on the disk; creates it with mode `0775` and optionally appends a subdirectory (e-billing uses a date segment per run). Rejects an empty or `..` segment |
+| `relative(?string $absolute)` | The path relative to the disk root, or `null` when the path is not on the disk |
+
+### Persistence and resolution
+
+`RecordKositValidation` stores the disk name in `disk` and the report paths relative to that disk. It also copies the validated XML into an immutable, content-addressed snapshot, `{inputs_directory}/{sha256}/{original filename}`, and stores that path in `input_path`. Identical bytes share one copy. A caller's file can be overwritten later (e-billing rewrites an artifact in place when a document that is not yet sent is regenerated), so the validation points at its own copy, never at the caller's file.
+
+A report path outside the disk, or an input file that does not exist, is stored as `null`.
+
+To read a file, use the model methods, not the stored paths:
+
+- `resolvedInputPath()`, `resolvedReportXmlPath()` and `resolvedReportHtmlPath()` return the absolute path when the file exists, otherwise `null`.
+- A row without `disk` (created before the column existed) falls back to the configured output disk.
+
+The report controller, the Filament view page and the report iframe use these methods. The report and download buttons and the iframe appear only when the file exists, and the report routes return 404 otherwise.
 
 ### Install safety
 
@@ -119,7 +141,7 @@ use Moox\KositValidator\Services\KositService;
 use Moox\KositValidator\Actions\RecordKositValidation;
 use Moox\KositValidator\Support\KositOutputPath;
 
-$reportDir = KositOutputPath::resolve('2026-06-03');
+$reportDir = KositOutputPath::resolve('2026-06-03'); // absolute directory on the output disk
 $result = app(KositService::class)->validate('/path/to/invoice.xml', $reportDir);
 $validation = app(RecordKositValidation::class)($result);
 ```
@@ -159,11 +181,12 @@ Two migrations are registered by `KositValidatorServiceProvider`.
 | Column | Type | Notes |
 |--------|------|-------|
 | `id` | bigint PK | |
-| `input_path` | string(1024) nullable | Validated XML path |
+| `disk` | string nullable | Disk that holds the paths below; `null` falls back to `output.disk` |
+| `input_path` | string(1024) nullable | Snapshot of the validated XML, relative to `disk` |
 | `passed` | boolean | `true` when KoSIT exit code is `0` |
 | `errors` | json nullable | Normalized validation messages |
-| `report_xml_path` | string(1024) nullable | KoSIT XML report |
-| `report_html_path` | string(1024) nullable | KoSIT HTML report |
+| `report_xml_path` | string(1024) nullable | KoSIT XML report, relative to `disk` |
+| `report_html_path` | string(1024) nullable | KoSIT HTML report, relative to `disk` |
 | `validated_at` | timestamp | Validation time |
 | `created_at`, `updated_at` | timestamps | |
 | `scope` | string nullable, indexed | Reserved; not set by package code yet |
@@ -187,7 +210,7 @@ Unique: `(validatable_type, validatable_id, kosit_validation_id)`.
 Class: `Moox\KositValidator\Models\KositValidation`  
 Extends `Moox\Core\Entities\Items\Item\BaseItemModel`.
 
-**Fillable:** `input_path`, `report_xml_path`, `report_html_path`, `passed`, `errors`, `validated_at`  
+**Fillable:** `disk`, `input_path`, `report_xml_path`, `report_html_path`, `passed`, `errors`, `validated_at`  
 **Casts:** `errors` → array, `passed` → boolean, `validated_at` → datetime
 
 | Method | Description |
@@ -196,7 +219,9 @@ Extends `Moox\Core\Entities\Items\Item\BaseItemModel`.
 | `kositValidatables()` | `HasMany` pivot rows |
 | `scopePassed()` / `scopeFailed()` | Filter by `passed` |
 | `filenameLabel()` | `basename(input_path)` or translated empty label |
-| `reportHtmlPath()` | Returns `report_html_path` |
+| `resolvedInputPath()` | Absolute path of the input snapshot, or `null` when the file is missing |
+| `resolvedReportXmlPath()` | Absolute path of the XML report, or `null` when the file is missing |
+| `resolvedReportHtmlPath()` | Absolute path of the HTML report, or `null` when the file is missing |
 
 `RecordKositValidation` stores `errors` as `KositResult::validationMessages()` (structured `{type, text, location, rule}`), not only error-severity strings.
 
@@ -292,7 +317,7 @@ File: `config/kosit-validator.php`
 | `paths.validator_dir` / `paths.xrechnung_dir` | Single-segment subdirectory names under `base_path` (validated by `KositInstallPaths` at install and runtime) |
 | `validator.*` / `xrechnung.*` | Download versions and URLs for `kosit:install` |
 | `java_binary` | Java executable |
-| `output.path` | KoSIT `-o` report directory |
+| `output.disk` / `output.directory` / `output.inputs_directory` | Disk, KoSIT `-o` report directory and input snapshot directory on that disk |
 | `resources.kosit-validation` | Filament `single`, `plural`, `tabs` |
 | `relations.kosit_validatables` | Pivot registry: `pivot_model`, `owner_types`, etc. |
 
