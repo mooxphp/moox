@@ -98,7 +98,33 @@ php artisan config:clear
 | `VERAPDF_INSTALLER_SHA256` | `installer.sha256` | Pinned SHA-256 of that zip (required) |
 | `VERAPDF_JAVA_BINARY` | `java_binary` | Java executable (default `java`) |
 | `VERAPDF_FLAVOUR` | `flavour` | PDF/A flavour code (default `3b`) |
-| `VERAPDF_OUTPUT_PATH` | `output.path` | Report output directory |
+| `VERAPDF_OUTPUT_DISK` | `output.disk` | Filesystem disk for reports and input snapshots (default `local`; must be a local driver) |
+| `VERAPDF_OUTPUT_DIRECTORY` | `output.directory` | Report directory on that disk (default `verapdf-reports`) |
+| `VERAPDF_INPUTS_DIRECTORY` | `output.inputs_directory` | Input snapshot directory on that disk (default `verapdf-inputs`) |
+
+`VERAPDF_OUTPUT_PATH` is no longer read. Reports and input snapshots live on a disk, not under an absolute path, so they survive deploys that replace the application directory (for example zero-downtime releases). The disk must use a local driver, because veraPDF needs real filesystem paths.
+
+`VeraPdfOutputPath` has three methods:
+
+| Method | Description |
+|--------|-------------|
+| `disk()` | The configured output disk (`output.disk`) |
+| `resolve(?string $subdirectory)` | Absolute directory under `output.directory` on the disk; creates it if missing and optionally appends a subdirectory. Rejects an empty or `..` segment |
+| `relative(?string $absolute)` | The path relative to the disk root, or `null` when the path is not on the disk |
+
+### Persistence and resolution
+
+`RecordVeraPdfValidation` stores the disk name in `disk` and the report paths relative to that disk. It also copies the validated PDF into an immutable, content-addressed snapshot, `{inputs_directory}/{sha256}/{original filename}`, and stores that path in `input_path`. Identical bytes share one copy. A caller's file can be overwritten later (e-billing rewrites an artifact in place when a document that is not yet sent is regenerated), so the validation points at its own copy, never at the caller's file.
+
+A report path outside the disk, or an input file that does not exist, is stored as `null`.
+
+To read a file, use the model methods, not the stored paths:
+
+- `resolvedInputPath()`, `resolvedReportXmlPath()` and `resolvedReportHtmlPath()` on `VeraPdfValidation` return the absolute path when the file exists, otherwise `null`.
+- A row without `disk` (created before the column existed) falls back to the configured output disk.
+- `reportHtmlPath()` is removed; use `resolvedReportHtmlPath()`.
+
+The report controller, the Filament view page and the report iframe use these methods. The report and download buttons and the iframe appear only when the file exists, and the report routes return 404 otherwise.
 
 ### CLI validation
 
@@ -115,7 +141,7 @@ use Moox\VeraPdf\Services\VeraPdfService;
 use Moox\VeraPdf\Actions\RecordVeraPdfValidation;
 use Moox\VeraPdf\Support\VeraPdfOutputPath;
 
-$reportDir = VeraPdfOutputPath::resolve('2026-07-17');
+$reportDir = VeraPdfOutputPath::resolve('2026-07-17'); // absolute directory on the output disk
 $result = app(VeraPdfService::class)->validate('/path/to/file.pdf', $reportDir);
 $validation = app(RecordVeraPdfValidation::class)($result);
 
@@ -131,11 +157,12 @@ if (! app(VeraPdfService::class)->isInstalled()) {
 | Column | Type | Notes |
 |--------|------|-------|
 | `id` | bigint PK | |
-| `input_path` | string(1024) nullable | Validated PDF path |
+| `disk` | string nullable | Disk that holds the paths below; `null` falls back to `output.disk` |
+| `input_path` | string(1024) nullable | Snapshot of the validated PDF, relative to `disk` |
 | `passed` | boolean | From report `isCompliant` / exit code |
 | `errors` | json nullable | Normalized validation messages |
-| `report_xml_path` | string(1024) nullable | |
-| `report_html_path` | string(1024) nullable | |
+| `report_xml_path` | string(1024) nullable | Relative to `disk` |
+| `report_html_path` | string(1024) nullable | Relative to `disk` |
 | `validated_at` | timestamp | |
 | `created_at`, `updated_at` | timestamps | |
 | `scope` | string nullable, indexed | Reserved |

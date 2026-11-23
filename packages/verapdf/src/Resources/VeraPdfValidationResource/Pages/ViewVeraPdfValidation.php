@@ -24,7 +24,7 @@ final class ViewVeraPdfValidation extends ViewRecord
                     'verapdf.download.input-file',
                     ['validation' => $record],
                 ))
-                ->visible(fn (VeraPdfValidation $record): bool => is_string($record->input_path) && is_file($record->input_path)),
+                ->visible(fn (VeraPdfValidation $record): bool => $record->resolvedInputPath() !== null),
             Action::make('download_report_html')
                 ->label(__('verapdf::fields.report_html'))
                 ->icon('heroicon-o-document-arrow-down')
@@ -33,7 +33,7 @@ final class ViewVeraPdfValidation extends ViewRecord
                     'verapdf.download.report-html',
                     ['validation' => $record],
                 ))
-                ->visible(fn (VeraPdfValidation $record): bool => is_string($record->report_html_path) && is_file($record->report_html_path)),
+                ->visible(fn (VeraPdfValidation $record): bool => $record->resolvedReportHtmlPath() !== null),
             Action::make('download_report_xml')
                 ->label(__('verapdf::fields.report_xml'))
                 ->icon('heroicon-o-document-arrow-down')
@@ -42,7 +42,7 @@ final class ViewVeraPdfValidation extends ViewRecord
                     'verapdf.download.report-xml',
                     ['validation' => $record],
                 ))
-                ->visible(fn (VeraPdfValidation $record): bool => is_string($record->report_xml_path) && is_file($record->report_xml_path)),
+                ->visible(fn (VeraPdfValidation $record): bool => $record->resolvedReportXmlPath() !== null),
         ];
     }
 }

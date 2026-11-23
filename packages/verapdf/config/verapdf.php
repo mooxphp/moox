@@ -81,14 +81,17 @@ return [
     /*
     | Validation report output
     |
-    | Directory where VeraPdfService writes `{inputBasename}-report.xml`
-    | (and optional HTML). Override in `.env`:
-    |
-    |   VERAPDF_OUTPUT_PATH=/var/verapdf/reports
+    | Filesystem disk and directory where VeraPdfService writes
+    | `{inputBasename}-report.xml` (and optional HTML), plus the directory for
+    | the immutable input snapshots (`{inputs_directory}/{sha256}/{filename}`).
+    | Validation rows store the disk and disk-relative paths only, so reports
+    | survive release directories changing on deploy. The disk must be local.
     |
     */
     'output' => [
-        'path' => env('VERAPDF_OUTPUT_PATH', storage_path('app/private/verapdf-reports')),
+        'disk' => env('VERAPDF_OUTPUT_DISK', 'local'),
+        'directory' => env('VERAPDF_OUTPUT_DIRECTORY', 'verapdf-reports'),
+        'inputs_directory' => env('VERAPDF_INPUTS_DIRECTORY', 'verapdf-inputs'),
     ],
 
     /*
