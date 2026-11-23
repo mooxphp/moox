@@ -5,46 +5,66 @@ declare(strict_types=1);
 namespace Moox\VeraPdf\Support;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
 
 /**
- * Resolves the configured veraPDF report output directory.
+ * Resolves the veraPDF output directory on the configured disk and maps absolute paths back to disk-relative ones.
  */
 final class VeraPdfOutputPath
 {
+    public static function disk(): string
+    {
+        $disk = config('verapdf.output.disk');
+
+        return is_string($disk) && $disk !== '' ? $disk : 'local';
+    }
+
     /**
-     * Absolute filesystem path for veraPDF report output.
+     * Absolute filesystem path for veraPDF report output, created if missing.
      *
      * @param  string|null  $subdirectory  Optional segment appended (e.g. `2026/07/17`).
      */
     public static function resolve(?string $subdirectory = null): string
     {
-        $path = config('verapdf.output.path');
+        $directory = trim((string) config('verapdf.output.directory', 'verapdf-reports'), '/');
 
-        if (! is_string($path) || $path === '') {
-            $path = storage_path('app/private/verapdf-reports');
+        if ($subdirectory !== null && trim($subdirectory) !== '') {
+            $directory .= '/'.self::safeSegments($subdirectory);
         }
 
-        $path = rtrim($path, '/\\');
-
-        if ($subdirectory === null || trim($subdirectory) === '') {
-            File::ensureDirectoryExists($path, 0775, recursive: true);
-
-            return $path;
-        }
-
-        $segments = [];
-        foreach (explode('/', trim(str_replace('\\', '/', $subdirectory), '/')) as $segment) {
-            if ($segment === '' || $segment === '.' || $segment === '..') {
-                throw new \InvalidArgumentException(
-                    'VeraPdf output subdirectory must not contain empty or parent-path segments.'
-                );
-            }
-            $segments[] = $segment;
-        }
-
-        $resolved = $path.'/'.implode('/', $segments);
+        $resolved = rtrim(Storage::disk(self::disk())->path($directory), '/\\');
         File::ensureDirectoryExists($resolved, 0775, recursive: true);
 
         return $resolved;
+    }
+
+    /**
+     * Path relative to the output disk root, or null when the path is empty or not on that disk.
+     */
+    public static function relative(?string $absolutePath): ?string
+    {
+        if ($absolutePath === null || $absolutePath === '') {
+            return null;
+        }
+
+        $root = rtrim(Storage::disk(self::disk())->path(''), '/\\').'/';
+
+        return str_starts_with($absolutePath, $root) ? substr($absolutePath, strlen($root)) : null;
+    }
+
+    private static function safeSegments(string $subdirectory): string
+    {
+        $segments = explode('/', trim(str_replace('\\', '/', $subdirectory), '/'));
+
+        foreach ($segments as $segment) {
+            if ($segment === '' || $segment === '.' || $segment === '..') {
+                throw new InvalidArgumentException(
+                    'VeraPdf output subdirectory must not contain empty or parent-path segments.'
+                );
+            }
+        }
+
+        return implode('/', $segments);
     }
 }

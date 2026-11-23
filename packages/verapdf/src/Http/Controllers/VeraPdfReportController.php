@@ -11,9 +11,9 @@ final class VeraPdfReportController
 {
     public function html(VeraPdfValidation $validation): BinaryFileResponse
     {
-        $htmlPath = $validation->report_html_path;
+        $htmlPath = $validation->resolvedReportHtmlPath();
 
-        if ($htmlPath === null || ! is_file($htmlPath)) {
+        if ($htmlPath === null) {
             abort(404, __('verapdf::fields.no_report_available'));
         }
 
@@ -27,31 +27,22 @@ final class VeraPdfReportController
 
     public function downloadInputFile(VeraPdfValidation $validation): BinaryFileResponse
     {
-        return $this->downloadFromAbsolutePath(
-            $validation->input_path,
-            'application/pdf',
-        );
+        return $this->download($validation->resolvedInputPath(), 'application/pdf');
     }
 
     public function downloadReportXml(VeraPdfValidation $validation): BinaryFileResponse
     {
-        return $this->downloadFromAbsolutePath(
-            $validation->report_xml_path,
-            'application/xml',
-        );
+        return $this->download($validation->resolvedReportXmlPath(), 'application/xml');
     }
 
     public function downloadReportHtml(VeraPdfValidation $validation): BinaryFileResponse
     {
-        return $this->downloadFromAbsolutePath(
-            $validation->report_html_path,
-            'text/html; charset=UTF-8',
-        );
+        return $this->download($validation->resolvedReportHtmlPath(), 'text/html; charset=UTF-8');
     }
 
-    private function downloadFromAbsolutePath(?string $absolutePath, string $contentType): BinaryFileResponse
+    private function download(?string $absolutePath, string $contentType): BinaryFileResponse
     {
-        if ($absolutePath === null || ! is_file($absolutePath)) {
+        if ($absolutePath === null) {
             abort(404);
         }
 

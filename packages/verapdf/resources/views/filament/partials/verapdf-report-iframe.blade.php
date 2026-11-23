@@ -2,7 +2,7 @@
     /** @var \Moox\VeraPdf\Models\VeraPdfValidation $record */
 @endphp
 <div class="w-full">
-    @if (filled($record->report_html_path))
+    @if ($record->resolvedReportHtmlPath() !== null)
         <iframe
             src="{{ route('verapdf.report.html', $record) }}"
             class="h-[80vh] min-h-[600px] w-full rounded-lg border border-gray-200 dark:border-gray-700"

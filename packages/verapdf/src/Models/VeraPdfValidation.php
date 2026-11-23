@@ -8,9 +8,14 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Moox\Core\Entities\Items\Item\BaseItemModel;
+use Moox\VeraPdf\Support\VeraPdfOutputPath;
 
 /**
+ * Paths are relative to {@see $disk}; resolve them with the resolved*Path() methods.
+ *
+ * @property string|null $disk
  * @property string|null $input_path
  * @property string|null $report_xml_path
  * @property string|null $report_html_path
@@ -28,6 +33,7 @@ class VeraPdfValidation extends BaseItemModel
      * @var list<string>
      */
     protected $fillable = [
+        'disk',
         'input_path',
         'report_xml_path',
         'report_html_path',
@@ -102,8 +108,32 @@ class VeraPdfValidation extends BaseItemModel
         );
     }
 
-    public function reportHtmlPath(): ?string
+    /**
+     * Absolute path of the archived input snapshot, or null when it was not archived or is missing.
+     */
+    public function resolvedInputPath(): ?string
     {
-        return $this->report_html_path;
+        return $this->existingFilePath($this->input_path);
+    }
+
+    public function resolvedReportXmlPath(): ?string
+    {
+        return $this->existingFilePath($this->report_xml_path);
+    }
+
+    public function resolvedReportHtmlPath(): ?string
+    {
+        return $this->existingFilePath($this->report_html_path);
+    }
+
+    private function existingFilePath(?string $relativePath): ?string
+    {
+        if ($relativePath === null || $relativePath === '') {
+            return null;
+        }
+
+        $disk = Storage::disk($this->disk ?? VeraPdfOutputPath::disk());
+
+        return $disk->exists($relativePath) ? $disk->path($relativePath) : null;
     }
 }

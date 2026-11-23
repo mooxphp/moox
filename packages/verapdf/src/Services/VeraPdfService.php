@@ -103,7 +103,7 @@ class VeraPdfService
 
     /**
      * @param  string|null  $reportDirectory  Absolute filesystem directory for report output.
-     *                                        When null, uses `verapdf.output.path` config.
+     *                                        When null, uses {@see VeraPdfOutputPath::resolve()}.
      */
     public function validate(string $pdfPath, ?string $reportDirectory = null): VeraPdfResult
     {
