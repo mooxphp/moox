@@ -379,23 +379,16 @@ final class InvoicesTable
                 ->icon(Heroicon::OutlinedDocumentMagnifyingGlass)
                 ->url(function (Invoice $record): ?string {
                     $validation = $record->ebillingDocument?->latestKositValidation();
-                    if ($validation === null) {
-                        return null;
-                    }
-
-                    $htmlPath = $validation->report_html_path;
-                    if (! is_string($htmlPath) || $htmlPath === '') {
+                    if ($validation?->resolvedReportHtmlPath() === null) {
                         return null;
                     }
 
                     return route('kosit-validator.report.html', ['validation' => $validation->getKey()]);
                 })
                 ->openUrlInNewTab()
-                ->visible(function (Invoice $record): bool {
-                    $htmlPath = $record->ebillingDocument?->latestKositValidation()?->report_html_path;
-
-                    return is_string($htmlPath) && $htmlPath !== '';
-                }),
+                ->visible(fn (Invoice $record): bool => $record->ebillingDocument
+                    ?->latestKositValidation()
+                    ?->resolvedReportHtmlPath() !== null),
             ...array_filter([
                 $resource::enableHardDelete() ? $resource::getHardDeleteTableAction() : null,
                 $resource::enableRestore() ? $resource::getRestoreTableAction() : null,
