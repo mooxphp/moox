@@ -12,6 +12,7 @@ return new class extends Migration
     {
         Schema::create('kosit_validations', function (Blueprint $table) {
             $table->id();
+            $table->string('disk')->nullable();
             $table->string('input_path', 1024)->nullable();
             $table->boolean('passed');
             $table->json('errors')->nullable();

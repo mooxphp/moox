@@ -146,16 +146,17 @@ return [
     | Validation report output
     |--------------------------------------------------------------------------
     |
-    | Absolute directory where KoSIT writes `{inputBasename}-report.xml` and
-    | `{inputBasename}-report.html` (validator `-o` flag). Override in `.env`:
-    |
-    |   KOSIT_OUTPUT_PATH=/var/kosit/reports
-    |
-    | `KOSIT_REPORT_PATH` is still read when `KOSIT_OUTPUT_PATH` is unset.
+    | Filesystem disk and directory where KoSIT writes `{inputBasename}-report.xml`
+    | and `{inputBasename}-report.html` (validator `-o` flag), plus the directory
+    | for the immutable input snapshots (`{inputs_directory}/{sha256}/{filename}`).
+    | Validation rows store the disk and disk-relative paths only, so reports
+    | survive release directories changing on deploy. The disk must be local.
     |
     */
     'output' => [
-        'path' => env('KOSIT_OUTPUT_PATH', env('KOSIT_REPORT_PATH', storage_path('app/private/kosit-reports'))),
+        'disk' => env('KOSIT_OUTPUT_DISK', 'local'),
+        'directory' => env('KOSIT_OUTPUT_DIRECTORY', 'kosit-reports'),
+        'inputs_directory' => env('KOSIT_INPUTS_DIRECTORY', 'kosit-inputs'),
     ],
 
     /*
