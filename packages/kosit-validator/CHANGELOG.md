@@ -18,6 +18,7 @@
   - `KositOutputPath` has `disk()`, `resolve(?string $subdirectory)` (absolute directory on the disk, created if missing, rejects empty and `..` segments) and `relative(?string $absolute)` (disk-relative path, or `null` when not on the disk).
   - `KositValidation::resolvedInputPath()`, `resolvedReportXmlPath()` and `resolvedReportHtmlPath()` return the absolute path when the file exists, otherwise `null`; a row without `disk` falls back to the configured output disk. `reportHtmlPath()` is removed.
   - The report controller, the view page and the report iframe use these methods. Buttons and the iframe show only when the file exists; the routes return 404 otherwise.
+- `KositService::validate()` writes every run into its own new folder `{reportDirectory}/{ulid}/`. KoSIT names reports after the input file, so a second validation of the same file in the same directory overwrote the report of the first, and the older validation showed a report that was not its own. New `KositOutputPath::runDirectory(string $parentDirectory)`.
 - Default XRechnung validator configuration `2026-01-31` -> `2026-08-31` (CEN Schematron
   1.3.16): CII-SR-465 / CII-SR-466 are raised from warning to error, CII-SR-475 / CII-SR-476
   are lowered to information. New default SHA-256 pin; the same reinstall applies.

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Moox\KositValidator\Services;
 
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Moox\KositValidator\DTOs\KositResult;
 use Moox\KositValidator\Support\JarExecutionGuard;
@@ -57,7 +56,8 @@ class KositService
     }
 
     /**
-     * @param  string|null  $reportDirectory  Absolute filesystem directory for validator output (-o).
+     * @param  string|null  $reportDirectory  Absolute filesystem directory for validator output (-o). Each run
+     *                                        writes into its own new subfolder of it.
      *                                        When null, uses {@see KositOutputPath::resolve()}.
      */
     public function validate(string $xmlPath, ?string $reportDirectory = null): KositResult
@@ -69,11 +69,7 @@ class KositService
         $resolvedXmlPath = realpath($xmlPath);
         $inputPath = $resolvedXmlPath !== false ? $resolvedXmlPath : $xmlPath;
 
-        $reportDir = $reportDirectory !== null
-            ? rtrim($reportDirectory, '/\\')
-            : KositOutputPath::resolve();
-
-        File::ensureDirectoryExists($reportDir);
+        $reportDir = KositOutputPath::runDirectory($reportDirectory ?? KositOutputPath::resolve());
 
         $java = config('kosit-validator.java_binary', 'java');
         $jar = $this->jarPath();

@@ -101,12 +101,13 @@ $panel->plugins([
 
 `KOSIT_OUTPUT_PATH` and `KOSIT_REPORT_PATH` are no longer read. Reports and input snapshots live on a disk, not under an absolute path, so they survive deploys that replace the application directory (for example zero-downtime releases). The disk must use a local driver, because the KoSIT JAR needs real filesystem paths.
 
-`KositOutputPath` has three methods:
+`KositOutputPath` has four methods:
 
 | Method | Description |
 |--------|-------------|
 | `disk()` | The configured output disk (`output.disk`) |
-| `resolve(?string $subdirectory)` | Absolute directory under `output.directory` on the disk; creates it with mode `0775` and optionally appends a subdirectory (e-billing uses a date segment per run). Rejects an empty or `..` segment |
+| `resolve(?string $subdirectory)` | Absolute directory under `output.directory` on the disk; creates it with mode `0775` and optionally appends a subdirectory (e-billing uses a date segment). Rejects an empty or `..` segment |
+| `runDirectory(string $parentDirectory)` | A new `{ulid}` folder inside the given directory, created on disk. `KositService::validate()` writes each run there, so reports of the same file never overwrite each other |
 | `relative(?string $absolute)` | The path relative to the disk root, or `null` when the path is not on the disk |
 
 ### Persistence and resolution
@@ -157,7 +158,7 @@ Checksum mismatch or a missing bundle aborts validation before Java runs. Instal
 
 On a typical developer machine, verifying and extracting the pinned test bundle averages well under 5 ms per run in package tests (see `KositServiceValidateIntegrityTest`); production bundles are larger but validation cost remains dominated by JVM startup (hundreds of ms to seconds).
 
-Then runs `{java_binary} -jar … -s scenarios.xml -r repository -o {reportDir} -h {xmlPath}` and returns `KositResult` with expected `{basename}-report.xml` / `.html` paths when files exist.
+Then runs `{java_binary} -jar … -s scenarios.xml -r repository -o {reportDir}/{ulid} -h {xmlPath}` and returns `KositResult` with expected `{basename}-report.xml` / `.html` paths when files exist. Every run gets its own `{ulid}` folder (`KositOutputPath::runDirectory()`), so validating the same file twice never overwrites an earlier report.
 
 ### E-billing integration
 
@@ -254,7 +255,7 @@ Class: `Moox\KositValidator\Models\KositValidatable` extends `MorphPivot`.
 
 | Method | Description |
 |--------|-------------|
-| `validate(string $xmlPath, ?string $reportDirectory = null): KositResult` | Re-verifies JAR checksum, runs KoSIT; default report dir from `KositOutputPath::resolve()` |
+| `validate(string $xmlPath, ?string $reportDirectory = null): KositResult` | Re-verifies JAR checksum, runs KoSIT; reports go into a new run folder inside `$reportDirectory` (default `KositOutputPath::resolve()`) |
 | `jarPath()` / `scenariosPath()` / `repositoryPath()` | Resolve installed artefacts |
 | `isInstalled()` / `javaAvailable()` | Preconditions for CLI and jobs |
 

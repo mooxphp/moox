@@ -6,6 +6,7 @@ namespace Moox\KositValidator\Support;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
@@ -37,6 +38,18 @@ final class KositOutputPath
         File::ensureDirectoryExists($resolved, 0775, recursive: true);
 
         return $resolved;
+    }
+
+    /**
+     * A new, empty folder for one validation run inside `$parentDirectory`, created on disk. KoSIT names
+     * its reports after the input file, so two runs of the same file in one folder would overwrite each other.
+     */
+    public static function runDirectory(string $parentDirectory): string
+    {
+        $directory = rtrim($parentDirectory, '/\\').'/'.Str::lower((string) Str::ulid());
+        File::ensureDirectoryExists($directory, 0775, recursive: true);
+
+        return $directory;
     }
 
     /**
