@@ -125,7 +125,6 @@ class ValidateArtifactJob implements ShouldQueue
 
             $dateSegment = EBillingArtifactNaming::invoiceDatePathSegment($invoiceDate);
             $outcome = $this->runValidations(
-                $document,
                 $definition,
                 $inputs,
                 $dateSegment,
@@ -284,7 +283,6 @@ class ValidateArtifactJob implements ShouldQueue
      * }
      */
     private function runValidations(
-        EbillingDocument $document,
         FormatDefinition $definition,
         ValidationInputs $inputs,
         string $dateSegment,
@@ -326,9 +324,7 @@ class ValidateArtifactJob implements ShouldQueue
             ];
         }
 
-        $veraPdfReportDirectory = VeraPdfOutputPath::resolve(
-            $dateSegment.'/'.($document->getKey() ?? 'unknown')
-        );
+        $veraPdfReportDirectory = VeraPdfOutputPath::resolve($dateSegment);
         $veraPdfResult = $veraPdf->validate($inputs->absolutePdfPath, $veraPdfReportDirectory);
         $veraPdfPassed = $veraPdfResult->passed();
 
