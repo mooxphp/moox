@@ -102,7 +102,8 @@ class VeraPdfService
     }
 
     /**
-     * @param  string|null  $reportDirectory  Absolute filesystem directory for report output.
+     * @param  string|null  $reportDirectory  Absolute filesystem directory for report output. Each run writes
+     *                                        into its own new subfolder of it.
      *                                        When null, uses {@see VeraPdfOutputPath::resolve()}.
      */
     public function validate(string $pdfPath, ?string $reportDirectory = null): VeraPdfResult
@@ -117,11 +118,7 @@ class VeraPdfService
         $resolvedPdfPath = realpath($pdfPath);
         $inputPath = $resolvedPdfPath !== false ? $resolvedPdfPath : $pdfPath;
 
-        $reportDir = $reportDirectory !== null
-            ? rtrim($reportDirectory, '/\\')
-            : VeraPdfOutputPath::resolve();
-
-        File::ensureDirectoryExists($reportDir);
+        $reportDir = VeraPdfOutputPath::runDirectory($reportDirectory ?? VeraPdfOutputPath::resolve());
 
         $flavour = (string) config('verapdf.flavour', '3b');
         $launcher = $this->launcherPath();

@@ -104,12 +104,13 @@ php artisan config:clear
 
 `VERAPDF_OUTPUT_PATH` is no longer read. Reports and input snapshots live on a disk, not under an absolute path, so they survive deploys that replace the application directory (for example zero-downtime releases). The disk must use a local driver, because veraPDF needs real filesystem paths.
 
-`VeraPdfOutputPath` has three methods:
+`VeraPdfOutputPath` has four methods:
 
 | Method | Description |
 |--------|-------------|
 | `disk()` | The configured output disk (`output.disk`) |
 | `resolve(?string $subdirectory)` | Absolute directory under `output.directory` on the disk; creates it if missing and optionally appends a subdirectory. Rejects an empty or `..` segment |
+| `runDirectory(string $parentDirectory)` | A new `{ulid}` folder inside the given directory, created on disk. `VeraPdfService::validate()` writes each run there, so reports of the same file never overwrite each other |
 | `relative(?string $absolute)` | The path relative to the disk root, or `null` when the path is not on the disk |
 
 ### Persistence and resolution
@@ -141,7 +142,7 @@ use Moox\VeraPdf\Services\VeraPdfService;
 use Moox\VeraPdf\Actions\RecordVeraPdfValidation;
 use Moox\VeraPdf\Support\VeraPdfOutputPath;
 
-$reportDir = VeraPdfOutputPath::resolve('2026-07-17'); // absolute directory on the output disk
+$reportDir = VeraPdfOutputPath::resolve('2026-07-17'); // absolute directory; each run gets its own subfolder
 $result = app(VeraPdfService::class)->validate('/path/to/file.pdf', $reportDir);
 $validation = app(RecordVeraPdfValidation::class)($result);
 
