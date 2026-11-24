@@ -11,6 +11,7 @@ All notable changes to `moox/verapdf` will be documented in this file.
   - `VeraPdfOutputPath` has `disk()`, `resolve(?string $subdirectory)` (absolute directory on the disk, created if missing, rejects empty and `..` segments) and `relative(?string $absolute)` (disk-relative path, or `null` when not on the disk).
   - `VeraPdfValidation::resolvedInputPath()`, `resolvedReportXmlPath()` and `resolvedReportHtmlPath()` return the absolute path when the file exists, otherwise `null`; a row without `disk` falls back to the configured output disk. `reportHtmlPath()` is removed.
   - The report controller, the view page and the report iframe use these methods. Buttons and the iframe show only when the file exists; the routes return 404 otherwise.
+- `VeraPdfService::validate()` writes every run into its own new folder `{reportDirectory}/{ulid}/`. Reports are named after the input file, so a second validation of the same file in the same directory overwrote the report of the first, and the older validation showed a report that was not its own. New `VeraPdfOutputPath::runDirectory(string $parentDirectory)`.
 
 - Fix `veraPdfValidatables()` foreign key to `verapdf_validation_id` (Eloquent guessed `vera_pdf_validation_id`) so the Zuordnungen tab loads.
 - Fix `VeraPdfValidation::getResourceName()` to `verapdf` so config-driven Zuordnungen (`verapdf.relations`) appear on the Filament resource.
