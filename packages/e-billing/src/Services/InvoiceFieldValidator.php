@@ -843,15 +843,17 @@ class InvoiceFieldValidator
      */
     private function validateAllowanceChargeReasonCodesField(Invoice $invoice): array
     {
-        $textOnlySpecs = array_filter(array_map(
-            HeaderChargeResolver::spec(...),
-            AllowanceChargeReasonCodes::textOnlyHeaderFields(),
-        ));
+        $textOnlyFields = AllowanceChargeReasonCodes::textOnlyHeaderFields();
         $isTextOnly = static fn (InvoiceAllowanceCharge $charge): bool => trim((string) $charge->reason_code) === ''
-            && array_any(
-                $textOnlySpecs,
-                static fn (array $spec): bool => HeaderChargeResolver::matches($charge, $spec, false),
-            );
+            && array_any($textOnlyFields, static function (string $field) use ($charge): bool {
+                $spec = HeaderChargeResolver::spec($field);
+
+                return $spec !== null && HeaderChargeResolver::matches(
+                    $charge,
+                    $spec,
+                    allowDiscountTextFallback: $field === AllowanceChargeReasonCodes::DISCOUNT_FIELD,
+                );
+            });
         $charges = [];
 
         foreach ($invoice->allowanceCharges as $charge) {
@@ -862,7 +864,9 @@ class InvoiceFieldValidator
 
         foreach ($invoice->lines as $line) {
             foreach ($line->allowanceCharges as $charge) {
-                $charges[] = [(int) $line->position, $charge];
+                if (! $this->isTextOnlyLineCharge($charge, $line)) {
+                    $charges[] = [(int) $line->position, $charge];
+                }
             }
         }
 
@@ -889,6 +893,23 @@ class InvoiceFieldValidator
         return $invalid === []
             ? ['status' => 'parsed']
             : ['status' => 'needs_review', 'reason' => 'reason_code_missing', 'charges' => $invalid];
+    }
+
+    private function isTextOnlyLineCharge(InvoiceAllowanceCharge $charge, InvoiceLine $line): bool
+    {
+        if (! $charge->is_charge
+            || trim((string) $charge->reason_code) !== ''
+            || trim((string) $charge->reason_text) === ''
+        ) {
+            return false;
+        }
+
+        return AllowanceChargeReasonCodes::isTextOnly(
+            'line',
+            LineAllowanceChargeResolver::isMaterialTestCertificateCharge($charge, $line)
+                ? 'material_test_certificate_price'
+                : 'surcharge_amount',
+        );
     }
 
     /**
