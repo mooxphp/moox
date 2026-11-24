@@ -38,6 +38,16 @@ final class AllowanceChargeReasonCodes
     }
 
     /**
+     * Whether the field is configured as null, so its charges go out with a reason text only, on purpose.
+     */
+    public static function isTextOnly(string $level, string $field): bool
+    {
+        $fields = config("e-billing.allowance_charge_reason_codes.{$level}", []);
+
+        return is_array($fields) && array_key_exists($field, $fields) && $fields[$field] === null;
+    }
+
+    /**
      * Every configured code with its direction, for the fail-fast codelist check.
      *
      * @return list<array{code: string, is_charge: bool, key: string}>
