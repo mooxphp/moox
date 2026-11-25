@@ -233,6 +233,7 @@ class ZugferdConverter
         if (trim($invoice->vatCategoryCode) === '') {
             throw new IncompleteInvoiceException('Missing required field: vatCategoryCode (BT-118).');
         }
+        $this->assertConsistentTax($invoice);
 
         $this->setPaymentInfo($document, $invoice, $profileKey);
         $this->addLineItems($document, $invoice, $profileKey);
@@ -268,6 +269,31 @@ class ZugferdConverter
     private static function isXRechnung(string $profileKey): bool
     {
         return $profileKey === 'XRECHNUNG';
+    }
+
+    /**
+     * The converter writes one VAT breakdown (BG-23) from the given totals. Totals that contradict the VAT
+     * category would only fail validation later (BR-S-09, BR-CO-15), so they stop generation with a readable reason.
+     */
+    private function assertConsistentTax(ZugferdInvoice $invoice): void
+    {
+        $isStandardRated = strtoupper(trim($invoice->vatCategoryCode)) === 'S' && $invoice->vatRate > 0;
+        if ($isStandardRated && abs($invoice->netTotal) >= 0.005 && abs($invoice->vatAmount) < 0.005) {
+            throw new IncompleteInvoiceException(sprintf(
+                'Inconsistent VAT: VAT category S at %s %% carries no VAT amount (BT-117) for a net total of %s.',
+                $invoice->vatRate,
+                $invoice->netTotal,
+            ));
+        }
+
+        if (abs($invoice->grossTotal - ($invoice->netTotal + $invoice->vatAmount)) >= 0.005) {
+            throw new IncompleteInvoiceException(sprintf(
+                'Inconsistent totals: grossTotal (BT-112) %s is not netTotal (BT-109) %s plus vatAmount (BT-110) %s.',
+                $invoice->grossTotal,
+                $invoice->netTotal,
+                $invoice->vatAmount,
+            ));
+        }
     }
 
     private function setDocumentNotes(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
