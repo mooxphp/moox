@@ -21,6 +21,7 @@ readonly class InvoiceDraft
      *                                                                                                          Early-payment discount tiers; `amount` is the discount as printed
      * @param  ?string  $project_reference  BT-11 the buyer's project identifier
      * @param  ?string  $project_name  Name of the BT-11 project
+     * @param  ?string  $delivery_note_number  BT-16 the delivery note of the whole document
      */
     public function __construct(
         public string $invoice_number,
@@ -53,6 +54,7 @@ readonly class InvoiceDraft
         public array $payment_discounts = [],
         public ?string $project_reference = null,
         public ?string $project_name = null,
+        public ?string $delivery_note_number = null,
     ) {
     }
 }

@@ -37,6 +37,7 @@ use Moox\Invoice\Support\InvoiceNotes;
  * @property list<array{days: int, percent: float, base_amount: ?float, amount: ?float}>|null $payment_discounts
  * @property string|null $project_reference BT-11 the buyer's project identifier
  * @property string|null $project_name name of the BT-11 project
+ * @property string|null $delivery_note_number BT-16 the delivery note (despatch advice) of the whole document
  */
 class Invoice extends BaseItemModel
 {
@@ -65,6 +66,7 @@ class Invoice extends BaseItemModel
         'order_date',
         'project_reference',
         'project_name',
+        'delivery_note_number',
         'delivery_date',
         'payment_terms',
         'shipping_method',

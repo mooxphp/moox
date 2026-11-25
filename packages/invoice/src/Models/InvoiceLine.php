@@ -21,6 +21,7 @@ use Moox\Invoice\Support\InvoiceModels;
  * @property list<array{date: ?string, delivery_note: ?string, quantity: ?float}>|null $deliveries Partial deliveries
  * @property bool $is_non_goods Bills or credits an amount, not an article; set explicitly, never derived
  * @property string|null $buyer_article_number The buyer's article number (BT-156)
+ * @property string|null $origin_country The item's country of origin, ISO 3166-1 alpha-2 (BT-159)
  */
 class InvoiceLine extends BaseItemModel
 {
@@ -45,6 +46,7 @@ class InvoiceLine extends BaseItemModel
         'article_number',
         'buyer_article_number',
         'customs_tariff_number',
+        'origin_country',
         'unit_price',
         'line_total',
         'is_non_goods',

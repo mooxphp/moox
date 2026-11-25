@@ -148,10 +148,13 @@ public function __construct(
     public ?Contact $contact,
     public ?string $legal_registration_id = null,
     public ?string $additional_legal_information = null,
+    public ?string $electronic_address = null,
 )
 ```
 
 `legal_registration_id` (seller BT-30, e.g. the commercial register number) and `additional_legal_information` (seller BT-33, e.g. register court and managing directors) are optional. `toArray()` includes them only when set; a delivery party never carries them.
+
+`electronic_address` (seller BT-34, the e-mail address for the document, e.g. a shared mailbox) is optional and separate from the contact e-mail (BT-43). `toArray()` includes it only when set, so stored parties keep their shape; a delivery party never carries it.
 
 ### `BankAccount`
 
@@ -197,6 +200,7 @@ The `Invoice` model (`Moox\Invoice\Models\Invoice`) stores the invoice header. I
 -   `project_reference` (string, nullable) - The buyer's project identifier (EN 16931 **BT-11**)
 -   `project_name` (string, nullable) - Name of that project
 -   `delivery_date` (string, nullable) - Actual delivery date for the document (EN 16931 **BT-72**)
+-   `delivery_note_number` (string, nullable) - Delivery note of the whole document (EN 16931 **BT-16**, despatch advice reference). Migration stub `add_delivery_note_number_to_invoices_table` (hosts must publish/run it). `InvoiceBuilder` writes it only when set
 -   `payment_terms` (text, nullable) - Payment terms free text (EN 16931 **BT-20**)
 -   `shipping_method` (string, nullable) - Shipping / delivery method as shown on the document
 -   `delivery_terms` (string, nullable) - Delivery terms / freight bearer (e.g. ex works; free text; serialized as note in e-billing / ZUGFeRD layer; not payment terms)
@@ -237,6 +241,7 @@ The `InvoiceLine` model (`Moox\Invoice\Models\InvoiceLine`) stores a single invo
 -   `description_detail` (text, nullable) - Extended line description
 -   `article_number` (string, nullable) - Seller article / SKU (BT-155)
 -   `buyer_article_number` (string, nullable) - Buyer article number (BT-156). Migration stub `add_buyer_article_number_to_invoice_lines_table` (hosts must publish/run it). `InvoiceBuilder` writes it only when set, so a host without the column keeps working.
+-   `origin_country` (string 2, nullable) - Country of origin as ISO 3166-1 alpha-2 code (EN 16931 **BT-159**). Migration stub `add_origin_country_to_invoice_lines_table` (hosts must publish/run it). `InvoiceBuilder` writes it only when set. The model stores it trimmed and upper case (`InvoiceLine::originCountry()` set-mutator), an empty value as `null`, also for review corrections (`cn` → `CN`)
 -   `customs_tariff_number` (string, nullable) - Customs tariff number
 -   `unit_price` (decimal 12,2, default: `0`) - Net unit price
 -   `line_total` (decimal 12,2, default: `0`) - Net line total
