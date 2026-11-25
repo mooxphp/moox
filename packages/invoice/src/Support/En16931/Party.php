@@ -61,7 +61,9 @@ readonly class Party
             name: $name,
             vat_id: isset($data['vat_id']) ? (string) $data['vat_id'] : null,
             tax_number: isset($data['tax_number']) ? (string) $data['tax_number'] : null,
-            address: Address::fromArray($data['address']),
+            // As read from the document: a party keeps its name and address when the country is missing; the
+            // country (BR-11 / BR-57) is required when the document is emitted, not when it is stored.
+            address: Address::fromDocumentArray($data['address']),
             contact: $contact,
             legal_registration_id: isset($data['legal_registration_id']) ? (string) $data['legal_registration_id'] : null,
             additional_legal_information: isset($data['additional_legal_information'])

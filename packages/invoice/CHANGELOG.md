@@ -22,6 +22,7 @@
 - Nullable `vat_category` on invoices (`InvoiceDraft` / `InvoiceBuilder` / model / create-table stub) for the EN 16931 VAT category stamp (BT-118).
 
 ### Changed
+- `Support\En16931\Party::fromArray()` reads its address with `Address::fromDocumentArray()` (empty country allowed) instead of `Address::fromArray()`. A stored buyer or seller party without a country can be read back through `PartyCast`; the country (BR-11 / BR-57) is enforced when the document is emitted, not when it is stored. `Address::fromArray()` itself still throws `IncompleteInvoiceDataException` without a country.
 - **Breaking:** `invoices.notes` is stored as a list of `{text, subject_code}` objects (`subject_code` is `null` when none), no longer as a list of strings. `Casts\InvoiceNotesCast` always reads and writes the object shape, also for rows that still hold strings, and keeps texts and indexes as stored; an empty list is stored as `null`. Code that reads `Invoice::$notes` as strings must read `text` instead.
 - Default `invoice.audit` attributes for `Invoice` now also include `supplier_number`, `notes`, `preceding_invoices` and `vat_category`, so consumers such as moox/e-billing can correct them. Invoices created before this change have no parsed value recorded for these attributes.
 - The Invoice audit registration moved here from moox/e-billing; its entries use log name `invoice` instead of `e-billing`.
