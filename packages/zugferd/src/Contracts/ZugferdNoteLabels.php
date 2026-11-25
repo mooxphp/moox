@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Moox\Zugferd\Contracts;
 
 /**
- * Labels the converter prefixes to the free-text line notes (BT-127) it composes, and how a date is
- * written in them. Bind your own implementation to emit them in the invoice language.
+ * Labels the converter prefixes to the free-text notes it composes (line notes BT-127, the REG note with the
+ * commercial register), and how a date is written in them. Bind your own implementation to emit them in the
+ * invoice language.
  */
 interface ZugferdNoteLabels
 {
@@ -27,4 +28,7 @@ interface ZugferdNoteLabels
     public function despatchAdvice(): string;
 
     public function consignee(): string;
+
+    /** Prefix of the REG note that repeats the seller legal registration identifier (BT-30). */
+    public function legalRegistration(): string;
 }

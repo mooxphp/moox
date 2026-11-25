@@ -24,6 +24,8 @@ Glossary for structured e-invoice **emission** (`packages/zugferd`, `moox/zugfer
 
 - **Incomplete invoice** — an emission view missing a field the converter requires for a valid EN 16931 document (e.g. seller/buyer postal address, seller electronic address, bank account with IBAN). Convert fails closed rather than inventing values. *Avoid:* silent defaults for missing fiscal parties or accounts.
 
+- **Seller electronic address** — BT-34, written with scheme `EM`. Separate from the seller **contact** e-mail (BT-43, with phone BT-42 and name BT-41). `supplierElectronicAddress` carries it; when empty, `supplierEmail` is used. *Avoid:* treating the two as one field.
+- **Country of origin** — BT-159 on a line, ISO 3166-1 alpha-2, written as `OriginTradeCountry/ID`. Free text about the origin belongs in the item description (BT-154), not here.
 - **Seller identifier** — BT-29 on the emission view. When non-empty (after trim) it is written as an unschemed seller id; when empty it is omitted. Meaning and persistence live with the invoice / e-billing glossaries. *Avoid:* inventing an ISO 6523 scheme the document never carried; conflating with VAT id (BT-31).
 
 - **Preceding invoice reference** — BG-3 on the emission view (BT-25 number, optional BT-26 date). One referenced document per entry. Document-type rules for when it applies live in e-billing / invoice. *Avoid:* treating it as this document’s own number.

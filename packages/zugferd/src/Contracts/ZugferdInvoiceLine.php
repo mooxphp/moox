@@ -52,6 +52,9 @@ interface ZugferdInvoiceLine
 
     public ?string $purchaseOrderDate { get; }
 
+    /** BT-159 item country of origin, ISO 3166-1 alpha-2; null/empty → do not emit. */
+    public ?string $originCountry { get; }
+
     /** @var list<ZugferdItemAttribute> */
     public array $itemAttributes { get; }
 

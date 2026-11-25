@@ -37,4 +37,9 @@ final class EnglishNoteLabels implements ZugferdNoteLabels
     {
         return 'Consignee';
     }
+
+    public function legalRegistration(): string
+    {
+        return 'Commercial register number';
+    }
 }
