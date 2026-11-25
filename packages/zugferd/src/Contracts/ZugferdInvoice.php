@@ -96,6 +96,12 @@ interface ZugferdInvoice
 
     public float $grossTotal { get; }
 
+    /**
+     * BT-113 paid amount (already paid in advance).
+     * Null or 0 → not emitted; the amount due (BT-115) is then the gross total.
+     */
+    public ?float $paidAmount { get; }
+
     /** @var list<ZugferdAllowanceCharge> */
     public array $allowanceCharges { get; }
 
