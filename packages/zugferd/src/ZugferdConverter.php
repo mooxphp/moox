@@ -979,14 +979,19 @@ class ZugferdConverter
             }
         }
 
+        // BT-113 is left out when nothing was paid; BR-CO-16: BT-115 = BT-112 − BT-113 (no rounding amount BT-114).
+        $paidAmount = round($invoice->paidAmount ?? 0.0, 2);
+
         $doc->setDocumentSummation(
             $invoice->grossTotal,          // grandTotalAmount (BT-112)
-            $invoice->grossTotal,          // duePayableAmount (BT-115)
+            round($invoice->grossTotal - $paidAmount, 2), // duePayableAmount (BT-115)
             $lineTotalSum,                 // lineTotalAmount (BT-106)
             $chargeTotal,                  // chargeTotalAmount (BT-108)
             $allowanceTotal,               // allowanceTotalAmount (BT-107)
             $invoice->netTotal,            // taxBasisTotalAmount (BT-109)
             $invoice->vatAmount,           // taxTotalAmount (BT-110)
+            null,                          // roundingAmount (BT-114)
+            $paidAmount != 0.0 ? $paidAmount : null, // totalPrepaidAmount (BT-113)
         );
 
         $doc->addDocumentTax($invoice->vatCategoryCode, 'VAT', $invoice->netTotal, $invoice->vatAmount, $invoice->vatRate);
