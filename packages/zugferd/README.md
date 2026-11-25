@@ -118,6 +118,8 @@ Header, parties, totals, `lines`, `bankAccounts`, and `allowanceCharges`.
 
 - Non-null `supplierAddress` and `customerAddress`
 - Non-empty trimmed `supplierEmail` (seller contact e-mail, BT-43; also the BT-34 fallback)
+- Non-empty seller country (`supplierAddress` country, BT-40); otherwise `Missing required field: supplierAddress country (BT-40).`
+- Non-empty buyer country (`customerAddress` country, BT-55); otherwise `Missing required field: customerAddress country (BT-55).`
 - Consistent tax figures: for VAT category `S` with a rate above 0 and a non-zero net total the `vatAmount` must not be 0, and `grossTotal` must equal `netTotal + vatAmount` (tolerance below 0.005); otherwise `Inconsistent VAT: ...` / `Inconsistent totals: ...`
 - Non-empty `bankAccounts` with non-empty IBAN on each account
 

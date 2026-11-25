@@ -379,6 +379,9 @@ class ZugferdConverter
         if ($invoice->supplierAddress === null) {
             throw new IncompleteInvoiceException('Missing required field: supplierAddress (BG-5 seller postal address).');
         }
+        if (trim((string) $invoice->supplierAddress->country) === '') {
+            throw new IncompleteInvoiceException('Missing required field: supplierAddress country (BT-40).');
+        }
 
         [$s1, $s2, $s3] = $this->buildAddressLines($invoice->supplierAddress);
         $doc->setDocumentSellerAddress(
@@ -427,6 +430,9 @@ class ZugferdConverter
 
         if ($invoice->customerAddress === null) {
             throw new IncompleteInvoiceException('Missing required field: customerAddress (BG-8 buyer postal address).');
+        }
+        if (trim((string) $invoice->customerAddress->country) === '') {
+            throw new IncompleteInvoiceException('Missing required field: customerAddress country (BT-55).');
         }
 
         [$b1, $b2, $b3] = $this->buildAddressLines($invoice->customerAddress);
