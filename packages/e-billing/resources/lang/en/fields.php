@@ -66,6 +66,7 @@ return [
     'material_test_certificate' => 'Material test certificate',
     'material_test_certificate_price' => 'Material test certificate (price)',
     'customs_tariff_number' => 'Customs tariff number',
+    'origin_country' => 'Country of origin',
     'weight_kg_total' => 'Total weight (kg)',
     'weight_kg_net' => 'Weight per unit (kg)',
     'weight' => 'Weight',
@@ -445,6 +446,7 @@ return [
     'hint_review_master_data_unavailable' => 'Master data could not be consulted — please check the value.',
     'hint_review_unrecognized' => 'Printed as “:printed”, which was not recognised as a value — please check.',
     'hint_review_printed_differs_from_config' => 'Printed as “:printed”, which differs from the configured seller data — please check.',
+    'hint_review_unknown_country_code' => '“:printed” is not a known ISO country code — please check.',
     'hint_review_default' => 'This field should be reviewed manually.',
     // Field hints — informational (no validation status)
     'hint_info_buyer_email' => 'Delivery recipient — not checked against master data.',

@@ -1007,6 +1007,7 @@ return [
 
             // Buyer reference
             'customer_reference' => 'could', // BT-10
+            'delivery_note_number' => 'could', // BT-16 (head delivery note; lines carry their own)
             'order_number' => 'should',  // BT-13
             'order_date' => 'could',   // [GAP] no EN 16931 BT; not BT-13
 
@@ -1067,6 +1068,7 @@ return [
             'buyer_article_number' => 'could',  // BT-156
             'material' => 'should',  // BG-32 / BT-160–161 (host-specific)
             'customs_tariff_number' => 'could', // BT-158
+            'origin_country' => 'could', // BT-159
 
             'description_detail' => 'could',  // BT-154
             'material_test_certificate' => 'could',  // BG-32 / BT-160–161
@@ -1189,6 +1191,7 @@ return [
 
             // Buyer reference
             'customer_reference' => 'could', // BT-10
+            'delivery_note_number' => 'could', // BT-16 (head delivery note; lines carry their own)
             'order_number' => 'should',  // BT-13
             'order_date' => 'could',   // [GAP] no EN 16931 BT; not BT-13
 
@@ -1249,6 +1252,7 @@ return [
             'buyer_article_number' => 'could',  // BT-156
             'material' => 'should',  // BG-32 / BT-160–161 (host-specific)
             'customs_tariff_number' => 'could', // BT-158
+            'origin_country' => 'could', // BT-159
 
             'description_detail' => 'could',  // BT-154
             'material_test_certificate' => 'could',  // BG-32 / BT-160–161
@@ -1316,6 +1320,7 @@ return [
 
             // Buyer reference
             'customer_reference' => 'could', // BT-10
+            'delivery_note_number' => 'could', // BT-16 (head delivery note; lines carry their own)
             'order_number' => 'should',  // BT-13
             'order_date' => 'could',   // [GAP] no EN 16931 BT; not BT-13
 
@@ -1376,6 +1381,7 @@ return [
             'buyer_article_number' => 'could',  // BT-156
             'material' => 'should',  // BG-32 / BT-160–161 (host-specific)
             'customs_tariff_number' => 'could', // BT-158
+            'origin_country' => 'could', // BT-159
 
             'description_detail' => 'could',  // BT-154
             'material_test_certificate' => 'could',  // BG-32 / BT-160–161

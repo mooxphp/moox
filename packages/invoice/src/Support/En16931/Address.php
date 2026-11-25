@@ -47,8 +47,16 @@ readonly class Address
             city: (string) ($data['city'] ?? ''),
             postal_code: (string) ($data['postal_code'] ?? ''),
             subdivision: isset($data['subdivision']) ? (string) $data['subdivision'] : null,
-            country_code: trim((string) ($data['country_code'] ?? '')),
+            country_code: self::normalizeCountryCode((string) ($data['country_code'] ?? '')),
         );
+    }
+
+    /**
+     * ISO 3166-1 alpha-2 codes are upper case (BT-40, BT-55, BT-80), also when parsed or typed in lower case.
+     */
+    public static function normalizeCountryCode(string $countryCode): string
+    {
+        return strtoupper(trim($countryCode));
     }
 
     public function hasCountry(): bool
@@ -75,7 +83,7 @@ readonly class Address
             'city' => $this->city,
             'postal_code' => $this->postal_code,
             'subdivision' => $this->subdivision,
-            'country_code' => $this->country_code,
+            'country_code' => self::normalizeCountryCode($this->country_code),
         ];
     }
 }
