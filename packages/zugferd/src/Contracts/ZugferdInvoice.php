@@ -43,10 +43,16 @@ interface ZugferdInvoice
 
     public ?ZugferdAddress $supplierAddress { get; }
 
+    /** BT-42 seller contact telephone. */
     public ?string $supplierPhone { get; }
 
+    /** BT-43 seller contact e-mail; also BT-34 when {@see $supplierElectronicAddress} is empty. */
     public ?string $supplierEmail { get; }
 
+    /** BT-34 seller electronic address (scheme EM), e.g. a shared mailbox; null/empty → {@see $supplierEmail}. */
+    public ?string $supplierElectronicAddress { get; }
+
+    /** BT-41 seller contact point, e.g. the person handling the document. */
     public ?string $agent { get; }
 
     public ?string $supplierVatId { get; }
@@ -68,6 +74,7 @@ interface ZugferdInvoice
 
     public ?string $purchaseOrderReference { get; }
 
+    /** BT-16 despatch advice (delivery note) reference; null/empty → a delivery note shared by all lines. */
     public ?string $despatchAdviceReference { get; }
 
     /** Unstructured only (BT-22); never OrderReference IssueDate. */

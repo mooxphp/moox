@@ -287,6 +287,31 @@ class ZugferdConverter
 
             $doc->addDocumentNote($note['text'], null, $subjectCode);
         }
+
+        $this->addSellerRegistrationNotes($doc, $invoice);
+    }
+
+    /**
+     * The FeRD examples repeat the seller's legal data (BT-30, BT-33) as REG notes (BT-21), so viewers that show
+     * notes but no party details still print them. A document that brings its own REG note keeps only that one.
+     */
+    private function addSellerRegistrationNotes(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
+    {
+        foreach ($invoice->documentNotes as $note) {
+            if (is_array($note) && ($note['subject_code'] ?? null) === 'REG') {
+                return;
+            }
+        }
+
+        $legalInformation = trim((string) $invoice->supplierAdditionalLegalInformation);
+        if ($legalInformation !== '') {
+            $doc->addDocumentNote($legalInformation, null, 'REG');
+        }
+
+        $legalRegistrationId = trim((string) $invoice->supplierLegalRegistrationId);
+        if ($legalRegistrationId !== '') {
+            $doc->addDocumentNote($this->noteLabels->legalRegistration().': '.$legalRegistrationId, null, 'REG');
+        }
     }
 
     /**
@@ -339,7 +364,12 @@ class ZugferdConverter
             $invoice->supplierAddress->country ?? '',
         );
 
-        if ($invoice->supplierEmail === null || trim($invoice->supplierEmail) === '') {
+        $contactEmail = trim((string) $invoice->supplierEmail);
+        $electronicAddress = trim((string) $invoice->supplierElectronicAddress);
+        if ($electronicAddress === '') {
+            $electronicAddress = $contactEmail;
+        }
+        if ($electronicAddress === '') {
             throw new IncompleteInvoiceException('Missing required field: supplierEmail (BT-34 seller electronic address).');
         }
 
@@ -348,10 +378,10 @@ class ZugferdConverter
             '',
             $invoice->supplierPhone ?? '',
             '',
-            $invoice->supplierEmail,
+            $contactEmail !== '' ? $contactEmail : $electronicAddress,
         );
 
-        $doc->setDocumentSellerCommunication('EM', $invoice->supplierEmail);
+        $doc->setDocumentSellerCommunication('EM', $electronicAddress);
 
         if ($invoice->supplierVatId) {
             $doc->addDocumentSellerTaxRegistration('VA', $invoice->supplierVatId);
@@ -365,7 +395,9 @@ class ZugferdConverter
 
     private function setBuyer(ZugferdDocumentBuilder $doc, ZugferdInvoice $invoice): void
     {
-        $doc->setDocumentBuyer($invoice->customerName);
+        // BT-46: the seller's number for the buyer, so the buyer's system can match the document to its account.
+        $buyerId = trim($invoice->customerNumber);
+        $doc->setDocumentBuyer($invoice->customerName, $buyerId !== '' ? $buyerId : null);
 
         if ($invoice->customerAddress === null) {
             throw new IncompleteInvoiceException('Missing required field: customerAddress (BG-8 buyer postal address).');
@@ -809,6 +841,10 @@ class ZugferdConverter
                 $line->articleNumber,
                 $buyerArticleNumber !== '' ? $buyerArticleNumber : null,
             );
+            $originCountry = strtoupper(trim((string) $line->originCountry));
+            if ($originCountry !== '') {
+                $doc->setDocumentPositionProductOriginTradeCountry($originCountry);
+            }
             $doc->setDocumentPositionNetPrice($line->unitPrice);
             $doc->setDocumentPositionQuantity(
                 $line->quantity,
