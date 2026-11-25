@@ -215,6 +215,7 @@ The `Invoice` model (`Moox\Invoice\Models\Invoice`) stores the invoice header. I
 -   `vat_rate` (decimal 5,2, default: `19.00`) - VAT rate percentage
 -   `vat_amount` (decimal 12,2, default: `0`) - VAT amount
 -   `gross_total` (decimal 12,2, default: `0`) - Gross total including VAT
+-   `paid_amount` (decimal 12,2, nullable) - Amount already paid in advance (EN 16931 **BT-113**); the amount due (BT-115) is `gross_total - paid_amount`. Migration stub `add_paid_amount_to_invoices_table` (hosts must publish and run it). Not part of `InvoiceDraft` / `InvoiceBuilder`; set it on the stored invoice. Audited by default
 -   `created_at` (datetime) - Creation timestamp
 -   `updated_at` (datetime) - Last update timestamp
 -   `deleted_at` (datetime, nullable) - Soft-delete timestamp
