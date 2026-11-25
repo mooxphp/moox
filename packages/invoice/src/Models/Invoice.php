@@ -38,6 +38,7 @@ use Moox\Invoice\Support\InvoiceNotes;
  * @property string|null $project_reference BT-11 the buyer's project identifier
  * @property string|null $project_name name of the BT-11 project
  * @property string|null $delivery_note_number BT-16 the delivery note (despatch advice) of the whole document
+ * @property string|null $paid_amount BT-113 amount already paid in advance; null means nothing was paid
  */
 class Invoice extends BaseItemModel
 {
@@ -83,6 +84,7 @@ class Invoice extends BaseItemModel
         'vat_rate',
         'vat_amount',
         'gross_total',
+        'paid_amount',
     ];
 
     /**
@@ -104,6 +106,7 @@ class Invoice extends BaseItemModel
             'vat_rate' => 'decimal:2',
             'vat_amount' => 'decimal:2',
             'gross_total' => 'decimal:2',
+            'paid_amount' => 'decimal:2',
         ];
     }
 

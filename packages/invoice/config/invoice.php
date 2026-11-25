@@ -72,6 +72,7 @@ return [
                     'vat_rate',
                     'vat_amount',
                     'gross_total',
+                    'paid_amount',
                 ],
             ],
             InvoiceLine::class => [
