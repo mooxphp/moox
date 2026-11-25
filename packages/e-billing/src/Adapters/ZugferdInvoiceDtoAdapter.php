@@ -104,6 +104,9 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
 
     public float $grossTotal;
 
+    /** Parsed data carries no paid amount (BT-113); it is entered on the stored invoice. */
+    public ?float $paidAmount = null;
+
     /** @var list<ZugferdAllowanceCharge> */
     public array $allowanceCharges;
 

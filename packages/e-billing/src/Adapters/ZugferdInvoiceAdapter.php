@@ -258,6 +258,10 @@ final class ZugferdInvoiceAdapter implements ZugferdInvoice
         get => (float) $this->model->gross_total;
     }
 
+    public ?float $paidAmount {
+        get => $this->model->paid_amount !== null ? (float) $this->model->paid_amount : null;
+    }
+
     /** @var list<ZugferdAllowanceCharge> */
     public array $allowanceCharges {
         get {

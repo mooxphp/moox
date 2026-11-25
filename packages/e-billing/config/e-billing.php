@@ -1042,6 +1042,7 @@ return [
             'vat_rate' => 'must',    // BT-119
             'vat_amount' => 'must',    // BT-110
             'gross_total' => 'must',    // BT-112
+            'paid_amount' => 'could',  // BT-113 (amount due BT-115 = BT-112 − BT-113)
 
             // Optional amounts
             'discount_percent' => 'could',  // BG-20 / BT-94
@@ -1522,9 +1523,10 @@ return [
         ],
         'invoice_line_fields_hidden' => [],
         // Profiles from field_validation.document_type_profiles; fall back to invoice_* when omitted (ADR 0009).
-        'credit_note_fields_hidden' => [],
+        // The paid amount (BT-113) is entered on invoices only; there is no step that records a paid credit note.
+        'credit_note_fields_hidden' => ['paid_amount'],
         'credit_note_line_fields_hidden' => [],
-        'corrected_invoice_fields_hidden' => [],
+        'corrected_invoice_fields_hidden' => ['paid_amount'],
         'corrected_invoice_line_fields_hidden' => [],
         'field_groups' => [
             'document' => ['default_open' => true],
