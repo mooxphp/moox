@@ -9,11 +9,20 @@ use Moox\Invoice\Exceptions\IncompleteInvoiceDataException;
 readonly class Party
 {
     /** @var list<string> */
-    private const DELIVERY_FORBIDDEN_KEYS = ['vat_id', 'tax_number', 'contact', 'legal_registration_id', 'additional_legal_information'];
+    private const DELIVERY_FORBIDDEN_KEYS = [
+        'vat_id',
+        'tax_number',
+        'contact',
+        'legal_registration_id',
+        'additional_legal_information',
+        'electronic_address',
+    ];
 
     /**
      * @param  string|null  $legal_registration_id  Legal registration identifier, e.g. the commercial register number (seller: BT-30).
      * @param  string|null  $additional_legal_information  Free-text legal information, e.g. register court and managing directors (seller: BT-33).
+     * @param  string|null  $electronic_address  The party's e-mail address for the document, e.g. a shared mailbox
+     *                                           (seller: BT-34); the contact's e-mail is the person's own (BT-43).
      */
     public function __construct(
         public string $name,
@@ -23,6 +32,7 @@ readonly class Party
         public ?Contact $contact,
         public ?string $legal_registration_id = null,
         public ?string $additional_legal_information = null,
+        public ?string $electronic_address = null,
     ) {
     }
 
@@ -57,6 +67,7 @@ readonly class Party
             additional_legal_information: isset($data['additional_legal_information'])
                 ? (string) $data['additional_legal_information']
                 : null,
+            electronic_address: isset($data['electronic_address']) ? (string) $data['electronic_address'] : null,
         );
     }
 
@@ -172,6 +183,9 @@ readonly class Party
         }
         if ($this->additional_legal_information !== null) {
             $data['additional_legal_information'] = $this->additional_legal_information;
+        }
+        if ($this->electronic_address !== null) {
+            $data['electronic_address'] = $this->electronic_address;
         }
 
         return $data;

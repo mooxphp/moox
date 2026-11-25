@@ -36,6 +36,8 @@ class InvoiceServiceProvider extends MooxServiceProvider
                 'add_payment_discounts_to_invoices_table',
                 'add_project_reference_to_invoices_table',
                 'add_buyer_article_number_to_invoice_lines_table',
+                'add_delivery_note_number_to_invoices_table',
+                'add_origin_country_to_invoice_lines_table',
             ])
             ->hasCommands();
 

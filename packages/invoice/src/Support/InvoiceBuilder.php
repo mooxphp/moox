@@ -43,6 +43,10 @@ class InvoiceBuilder
         $invoice->order_date = $draft->order_date;
         $invoice->project_reference = $draft->project_reference;
         $invoice->project_name = $draft->project_name;
+        // Written only when set, so hosts that have not published the column yet keep working.
+        if ($draft->delivery_note_number !== null) {
+            $invoice->delivery_note_number = $draft->delivery_note_number;
+        }
         $invoice->delivery_date = $draft->delivery_date;
         $invoice->payment_terms = $draft->payment_terms;
         $invoice->shipping_method = $draft->shipping_method;
@@ -96,6 +100,9 @@ class InvoiceBuilder
             $line->buyer_article_number = $lineDraft->buyer_article_number;
         }
         $line->customs_tariff_number = $lineDraft->customs_tariff_number;
+        if ($lineDraft->origin_country !== null) {
+            $line->origin_country = $lineDraft->origin_country;
+        }
         $line->unit_price = (string) $lineDraft->unit_price;
         $line->line_total = (string) $lineDraft->line_total;
         $line->is_non_goods = $lineDraft->is_non_goods;
