@@ -41,6 +41,8 @@ final class ZugferdInvoiceLineAdapter implements ZugferdInvoiceLine
 
     public readonly ?string $buyerArticleNumber;
 
+    public readonly ?string $originCountry;
+
     /** @var list<ZugferdItemAttribute> */
     public readonly array $itemAttributes;
 
@@ -67,6 +69,7 @@ final class ZugferdInvoiceLineAdapter implements ZugferdInvoiceLine
         $this->deliveryDate = self::resolveDeliveryDate($this->line, $this->emitLineDeliveryDate);
         $this->purchaseOrderLineReference = null;
         $this->buyerArticleNumber = $this->line->buyer_article_number;
+        $this->originCountry = self::trimOrNull($this->line->origin_country ?? null);
 
         $delivery = $this->line->delivery;
         if ($delivery instanceof Party) {

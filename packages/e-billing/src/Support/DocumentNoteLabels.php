@@ -41,4 +41,9 @@ final class DocumentNoteLabels implements ZugferdNoteLabels
     {
         return DocumentEmissionLabels::note('consignee');
     }
+
+    public function legalRegistration(): string
+    {
+        return DocumentEmissionLabels::note('legal_registration');
+    }
 }

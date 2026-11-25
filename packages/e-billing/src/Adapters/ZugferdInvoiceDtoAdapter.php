@@ -60,6 +60,8 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
 
     public ?string $supplierEmail;
 
+    public ?string $supplierElectronicAddress;
+
     public ?string $agent;
 
     public ?string $supplierVatId;
@@ -136,8 +138,11 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
         $this->customerTaxNumber = $invoice->customerTaxNumber;
         $this->supplierName = $invoice->supplierName;
         $this->supplierAddress = $invoice->supplierAddress;
-        $this->supplierPhone = $invoice->supplierPhone;
-        $this->supplierEmail = $invoice->supplierEmail;
+        // The agent's own phone and e-mail, where printed, are the contact point (BT-42/43); the supplier's
+        // e-mail stays the seller's electronic address (BT-34).
+        $this->supplierPhone = self::filled($invoice->agentPhone) ?? $invoice->supplierPhone;
+        $this->supplierEmail = self::filled($invoice->agentEmail) ?? $invoice->supplierEmail;
+        $this->supplierElectronicAddress = $invoice->supplierEmail;
         $this->agent = $invoice->agent;
         $this->supplierVatId = $invoice->supplierVatId;
         $this->supplierTaxNumber = $invoice->supplierTaxNumber;
@@ -155,7 +160,7 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
         );
         $orderRef = $invoice->orderNumber !== null ? trim($invoice->orderNumber) : '';
         $this->purchaseOrderReference = $orderRef !== '' ? $orderRef : null;
-        $this->despatchAdviceReference = null;
+        $this->despatchAdviceReference = self::filled($invoice->deliveryNoteNumber);
         $orderDate = $invoice->orderDate !== null ? trim($invoice->orderDate) : '';
         $this->purchaseOrderDate = $orderDate !== '' ? $orderDate : null;
         $projectReference = trim((string) $invoice->projectReference);
@@ -193,5 +198,12 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
         $this->documentNotes = InvoiceDocumentNotes::fromDto($invoice);
         $this->precedingInvoices = $invoice->precedingInvoices;
         $this->paymentDiscounts = PaymentDiscounts::forEmission($invoice->paymentDiscounts);
+    }
+
+    private static function filled(?string $value): ?string
+    {
+        $value = $value !== null ? trim($value) : '';
+
+        return $value !== '' ? $value : null;
     }
 }

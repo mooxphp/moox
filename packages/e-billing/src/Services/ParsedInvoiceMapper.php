@@ -138,6 +138,7 @@ class ParsedInvoiceMapper
             payment_discounts: $dto->paymentDiscounts,
             project_reference: $dto->projectReference,
             project_name: $dto->projectName,
+            delivery_note_number: $dto->deliveryNoteNumber,
         );
     }
 
@@ -212,6 +213,7 @@ class ParsedInvoiceMapper
             article_number: $dto->articleNumber,
             buyer_article_number: $dto->buyerArticleNumber,
             customs_tariff_number: $dto->customsTariffNumber,
+            origin_country: $dto->originCountry,
             unit_price: $dto->unitPrice,
             line_total: $dto->lineTotal,
             is_non_goods: $dto->isNonGoods,
@@ -242,6 +244,7 @@ class ParsedInvoiceMapper
             contact: $this->mapSellerContact($dto),
             legalRegistrationId: $dto->supplierLegalRegistrationId,
             additionalLegalInformation: $dto->supplierAdditionalLegalInformation,
+            electronicAddress: $dto->supplierEmail,
         );
     }
 
@@ -275,21 +278,28 @@ class ParsedInvoiceMapper
         );
     }
 
+    /**
+     * The agent's own phone and e-mail, where the document prints them, are the contact point (BT-42/43);
+     * otherwise the supplier's. The supplier's e-mail always stays the seller's electronic address (BT-34).
+     */
     private function mapSellerContact(InvoiceDto $dto): ?Contact
     {
-        $hasAgent = $dto->agent !== null && trim($dto->agent) !== '';
-        $hasPhone = $dto->supplierPhone !== null && trim($dto->supplierPhone) !== '';
-        $hasEmail = $dto->supplierEmail !== null && trim($dto->supplierEmail) !== '';
+        $agent = $dto->agent !== null ? trim($dto->agent) : '';
+        $phone = $this->filled($dto->agentPhone) ?? $dto->supplierPhone;
+        $email = $this->filled($dto->agentEmail) ?? $dto->supplierEmail;
 
-        if (! $hasAgent && ! $hasPhone && ! $hasEmail) {
+        if ($agent === '' && $this->filled($phone) === null && $this->filled($email) === null) {
             return null;
         }
 
-        return new Contact(
-            name: $hasAgent ? trim($dto->agent) : '',
-            phone: $dto->supplierPhone,
-            email: $dto->supplierEmail,
-        );
+        return new Contact(name: $agent, phone: $phone, email: $email);
+    }
+
+    private function filled(?string $value): ?string
+    {
+        $value = $value !== null ? trim($value) : '';
+
+        return $value !== '' ? $value : null;
     }
 
     private function mapEn16931Party(
@@ -300,6 +310,7 @@ class ParsedInvoiceMapper
         ?Contact $contact,
         ?string $legalRegistrationId = null,
         ?string $additionalLegalInformation = null,
+        ?string $electronicAddress = null,
     ): ?Party {
         $trimmedName = trim($name);
         if ($trimmedName === '') {
@@ -319,6 +330,7 @@ class ParsedInvoiceMapper
             contact: $contact,
             legal_registration_id: $legalRegistrationId,
             additional_legal_information: $additionalLegalInformation,
+            electronic_address: $this->filled($electronicAddress),
         );
     }
 
