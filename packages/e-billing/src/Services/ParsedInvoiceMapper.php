@@ -317,8 +317,7 @@ class ParsedInvoiceMapper
             return null;
         }
 
-        $en16931Address = $address?->toEn16931Address();
-        if ($en16931Address === null) {
+        if ($address === null) {
             return null;
         }
 
@@ -326,7 +325,7 @@ class ParsedInvoiceMapper
             name: $trimmedName,
             vat_id: $vatId,
             tax_number: $taxNumber,
-            address: $en16931Address,
+            address: $address->toEn16931Address(),
             contact: $contact,
             legal_registration_id: $legalRegistrationId,
             additional_legal_information: $additionalLegalInformation,

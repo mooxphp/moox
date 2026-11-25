@@ -63,14 +63,12 @@ class Address implements ZugferdAddress
     /**
      * Buyer/seller postal address (BG-5 / BG-8). The first printed line after the name is BT-50: the street,
      * or — when there is none, e.g. a PO box — the next address line. Without any, BT-50 stays empty: the
-     * company is the party name, not an address line. Null without a country.
+     * company is the party name, not an address line. Without a country the address is kept with an empty country
+     * code, so the party keeps its name and address and only the country goes to review (BT-40 / BT-55).
      */
-    public function toEn16931Address(): ?En16931Address
+    public function toEn16931Address(): En16931Address
     {
         $countryCode = $this->country !== null ? strtoupper(trim($this->country)) : '';
-        if ($countryCode === '') {
-            return null;
-        }
 
         $lines = array_values(array_filter(
             [
