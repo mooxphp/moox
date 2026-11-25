@@ -82,7 +82,7 @@ final class InvoiceViewModel
                 'subtitle' => 'BG-21 / BG-22',
                 'fields' => $this->buildFields([
                     'net_total', 'totals_reconciliation', 'allowance_charge_reason_codes',
-                    'vat_category', 'vat_rate', 'vat_amount', 'gross_total',
+                    'vat_category', 'vat_rate', 'vat_amount', 'gross_total', 'paid_amount',
                     'discount_percent', 'discount_amount', 'discount_reason',
                     'shipping_cost', 'freight_flat_rate', 'packaging_cost', 'minimum_quantity_surcharge',
                     'certificate_cost', 'customs_cost',
@@ -471,7 +471,7 @@ final class InvoiceViewModel
         }
 
         if (in_array($field, [
-            'net_total', 'vat_amount', 'gross_total', 'discount_amount',
+            'net_total', 'vat_amount', 'gross_total', 'paid_amount', 'discount_amount',
             'shipping_cost', 'freight_flat_rate', 'packaging_cost', 'minimum_quantity_surcharge',
             'certificate_cost', 'customs_cost', 'totals_reconciliation',
         ], true) && is_numeric($value)) {

@@ -63,6 +63,7 @@ final class ReviewFieldCatalog
         'vat_rate' => ['vat_rate' => 'decimal'],
         'vat_amount' => ['vat_amount' => 'decimal'],
         'gross_total' => ['gross_total' => 'decimal'],
+        'paid_amount' => ['paid_amount' => 'decimal'],
     ];
 
     /**

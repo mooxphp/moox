@@ -342,8 +342,31 @@ class InvoiceFieldValidator
             'totals_reconciliation' => $this->validateTotalsReconciliationField($invoice),
             'preceding_invoice_number' => $this->validatePrecedingInvoiceNumberField($invoice, $priority),
             'payment_terms' => $this->validatePaymentTermsField($invoice, $priority),
+            'paid_amount' => $this->validatePaidAmountField($invoice, $priority),
             default => $this->validateGenericInvoiceField($invoice, $field, $priority),
         };
+    }
+
+    /**
+     * BT-113 may not exceed the gross total (BT-112) or carry the opposite sign: the amount due (BT-115)
+     * would turn negative or flip its sign, which is almost always a typing error.
+     *
+     * @return array{status: string, reason?: string}
+     */
+    private function validatePaidAmountField(Invoice $invoice, string $priority): array
+    {
+        if ($invoice->paid_amount === null) {
+            return $this->validateGenericInvoiceField($invoice, 'paid_amount', $priority);
+        }
+
+        $paid = (float) $invoice->paid_amount;
+        $gross = (float) $invoice->gross_total;
+
+        if (abs($paid) > abs($gross) || $paid * $gross < 0) {
+            return ['status' => 'needs_review', 'reason' => 'paid_amount_exceeds_gross'];
+        }
+
+        return ['status' => 'parsed'];
     }
 
     /**
@@ -379,7 +402,8 @@ class InvoiceFieldValidator
                 continue;
             }
 
-            $base = $discount['base_amount'] ?? (float) $invoice->gross_total;
+            // Without its own base a tier applies to the amount due (BT-115 = BT-112 − BT-113).
+            $base = $discount['base_amount'] ?? (float) $invoice->gross_total - (float) $invoice->paid_amount;
             $expected = $cents($base * $discount['percent'] / 100);
 
             if (abs($expected - $cents($discount['amount'])) > 1) {

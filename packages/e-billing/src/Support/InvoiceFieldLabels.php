@@ -49,6 +49,7 @@ final class InvoiceFieldLabels
             'vat_rate' => __('e-billing::fields.vat_rate'),
             'vat_amount' => __('e-billing::fields.vat_amount'),
             'gross_total' => __('e-billing::fields.gross_total'),
+            'paid_amount' => __('e-billing::fields.paid_amount'),
             'discount_percent' => __('e-billing::fields.discount_percent'),
             'discount_amount' => __('e-billing::fields.discount_amount'),
             'discount_reason' => __('e-billing::fields.discount_reason'),
@@ -204,6 +205,7 @@ final class InvoiceFieldLabels
             'net_total' => 'BT-109',
             'vat_amount' => 'BT-110',
             'gross_total' => 'BT-112',
+            'paid_amount' => 'BT-113',
             'discount_amount' => 'BG-20 / BT-92',
             'discount_percent' => 'BG-20 / BT-94',
             'discount_reason' => 'BG-20 / BT-97',
@@ -293,6 +295,10 @@ final class InvoiceFieldLabels
             return __('e-billing::fields.hint_review_unknown_country_code', [
                 'printed' => (string) ($validation['printed'] ?? ''),
             ]);
+        }
+
+        if ($status === 'needs_review' && ($validation['reason'] ?? null) === 'paid_amount_exceeds_gross') {
+            return __('e-billing::fields.hint_review_paid_amount_exceeds_gross');
         }
 
         if ($status === 'needs_review' && ($validation['reason'] ?? null) === 'consignee_address_missing') {

@@ -40,6 +40,7 @@ return [
     'vat_rate' => 'Steuersatz',
     'vat_amount' => 'Steuerbetrag',
     'gross_total' => 'Bruttobetrag',
+    'paid_amount' => 'Bereits gezahlt',
     'gross_total_short' => 'Brutto',
     'discount_percent' => 'Rabatt (%)',
     'discount_amount' => 'Rabattbetrag',
@@ -482,6 +483,8 @@ return [
     'hint_review_master_data_unavailable' => 'Stammdaten waren nicht abrufbar — bitte den Wert prüfen.',
     'hint_review_unrecognized' => 'Gedruckt steht „:printed“, das wurde nicht als Wert erkannt — bitte prüfen.',
     'hint_review_printed_differs_from_config' => 'Gedruckt steht „:printed“, abweichend von den hinterlegten Verkäuferdaten — bitte prüfen.',
+    'hint_review_paid_amount_exceeds_gross' => 'Der gezahlte Betrag ist höher als der Bruttobetrag oder hat ein '
+        .'anderes Vorzeichen — bitte prüfen.',
     'hint_review_unknown_country_code' => '„:printed“ ist kein bekannter ISO-Ländercode — bitte prüfen.',
     'hint_review_default' => 'Dieses Feld sollte manuell überprüft werden.',
 

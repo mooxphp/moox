@@ -39,6 +39,7 @@ return [
     'vat_rate' => 'Tax rate',
     'vat_amount' => 'Tax amount',
     'gross_total' => 'Gross amount',
+    'paid_amount' => 'Paid amount',
     'gross_total_short' => 'Gross',
     'discount_percent' => 'Discount (%)',
     'discount_amount' => 'Discount amount',
@@ -446,6 +447,8 @@ return [
     'hint_review_master_data_unavailable' => 'Master data could not be consulted — please check the value.',
     'hint_review_unrecognized' => 'Printed as “:printed”, which was not recognised as a value — please check.',
     'hint_review_printed_differs_from_config' => 'Printed as “:printed”, which differs from the configured seller data — please check.',
+    'hint_review_paid_amount_exceeds_gross' => 'The paid amount exceeds the gross amount or has the opposite sign '
+        .'— please check.',
     'hint_review_unknown_country_code' => '“:printed” is not a known ISO country code — please check.',
     'hint_review_default' => 'This field should be reviewed manually.',
     // Field hints — informational (no validation status)
