@@ -75,6 +75,7 @@ final class InvoiceFieldLabels
             'material_test_certificate' => __('e-billing::fields.material_test_certificate'),
             'material_test_certificate_price' => __('e-billing::fields.material_test_certificate_price'),
             'customs_tariff_number' => __('e-billing::fields.customs_tariff_number'),
+            'origin_country' => __('e-billing::fields.origin_country'),
             'weight_kg_total' => __('e-billing::fields.weight_kg_total'),
             'weight_kg_net' => __('e-billing::fields.weight_kg_net'),
             'weight' => __('e-billing::fields.weight'),
@@ -225,6 +226,7 @@ final class InvoiceFieldLabels
             'article_number' => 'BT-155',
             'buyer_article_number' => 'BT-156',
             'customs_tariff_number' => 'BT-158',
+            'origin_country' => 'BT-159',
             'material_test_certificate' => 'BG-32 / BT-160–161',
             'delivery_note_number' => 'BT-16',
             default => null,
@@ -283,6 +285,12 @@ final class InvoiceFieldLabels
 
         if ($status === 'needs_review' && ($validation['reason'] ?? null) === 'printed_differs_from_config') {
             return __('e-billing::fields.hint_review_printed_differs_from_config', [
+                'printed' => (string) ($validation['printed'] ?? ''),
+            ]);
+        }
+
+        if ($status === 'needs_review' && ($validation['reason'] ?? null) === 'unknown_country_code') {
+            return __('e-billing::fields.hint_review_unknown_country_code', [
                 'printed' => (string) ($validation['printed'] ?? ''),
             ]);
         }

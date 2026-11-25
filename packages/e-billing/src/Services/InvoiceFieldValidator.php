@@ -6,6 +6,7 @@ namespace Moox\EBilling\Services;
 
 use Moox\Data\Models\StaticAllowanceReason;
 use Moox\Data\Models\StaticChargeReason;
+use Moox\Data\Models\StaticCountry;
 use Moox\EBilling\Actions\RecordAttributionAction;
 use Moox\EBilling\Adapters\ZugferdAddressAdapter;
 use Moox\EBilling\Data\BuyerLookup;
@@ -54,6 +55,13 @@ class InvoiceFieldValidator
     private ?string $profileDocumentType = null;
 
     /**
+     * The moox/data alpha-2 country codes, read once per validation run.
+     *
+     * @var array<string, true>|null
+     */
+    private ?array $knownCountryCodes = null;
+
+    /**
      * Populate field_validations on the document (invoice-level + lines sub-structure) and,
      * when the buyer resolver matched, attribute the document to the returned reference (ADR 0020).
      * Without a match an existing attribution is left alone.
@@ -63,6 +71,7 @@ class InvoiceFieldValidator
     public function fillFieldValidations(EbillingDocument $document): void
     {
         $this->guardAgainstRevalidation($document);
+        $this->knownCountryCodes = null;
 
         $invoice = $this->resolveInvoice($document);
 
@@ -317,11 +326,13 @@ class InvoiceFieldValidator
                 $document,
             ),
             'buyer_email' => $this->validateBuyerEmailField($document, $priority),
-            'delivery_address' => $this->validateDeliveryAddressField(
-                $invoice->delivery,
-                null,
-                $invoice->buyer,
-                $buyer,
+            'delivery_address' => $this->flagUnknownCountry(
+                $this->validateDeliveryAddressField($invoice->delivery, null, $invoice->buyer, $buyer),
+                $invoice->delivery?->address->country_code,
+            ),
+            'supplier_address' => $this->flagUnknownCountry(
+                $this->validateGenericInvoiceField($invoice, $field, $priority),
+                $invoice->seller?->address->country_code,
             ),
             'shipping_cost', 'packaging_cost', 'minimum_quantity_surcharge', 'freight_flat_rate',
             'certificate_cost', 'customs_cost',
@@ -503,6 +514,11 @@ class InvoiceFieldValidator
             : $this->isScalarEmpty($value);
         if ($isEmpty) {
             return $this->entryForEmptyField($field, $priority, false);
+        }
+
+        // The code check needs no master data, so it runs before the master-data guards.
+        if ($field === 'country' && ! $this->isKnownCountryCode((string) $value)) {
+            return $this->unknownCountryCodeEntry((string) $value);
         }
 
         if ($masterData->isUnavailable()) {
@@ -1090,17 +1106,21 @@ class InvoiceFieldValidator
         ?BuyerMasterData $masterDataBuyer,
     ): array {
         $validation = match ($field) {
-            'delivery_address' => $this->validateDeliveryAddressField(
-                $line->delivery,
-                $invoice->delivery,
-                $invoice->buyer,
-                $masterDataBuyer,
+            'delivery_address' => $this->flagUnknownCountry(
+                $this->validateDeliveryAddressField(
+                    $line->delivery,
+                    $invoice->delivery,
+                    $invoice->buyer,
+                    $masterDataBuyer,
+                ),
+                $line->delivery?->address->country_code,
             ),
             'vat_category' => $this->validateGenericInvoiceField($invoice, 'vat_category', $priority),
             'surcharge_amount', 'surcharge_description' => $this->validateLineSurchargeField($line, $field, $priority),
             'material_test_certificate_price' => $this->validateLineMaterialTestCertificatePriceField($line, $priority),
             'quantity' => $this->validateLineQuantityField($line, $priority),
             'weight_kg_net' => $this->validateLineNetWeightField($line, $priority),
+            'origin_country' => $this->validateLineOriginCountryField($line, $priority),
             default => $this->validateGenericInvoiceLineField($line, $field, $priority),
         };
 
@@ -1162,6 +1182,60 @@ class InvoiceFieldValidator
         }
 
         return $this->validateGenericInvoiceLineField($line, 'weight_kg_net', $priority);
+    }
+
+    /**
+     * BT-159 must be an ISO 3166-1 alpha-2 code from the moox/data country list.
+     *
+     * @return array{status: string, reason?: string, printed?: string}
+     */
+    private function validateLineOriginCountryField(InvoiceLine $line, string $priority): array
+    {
+        $code = $line->origin_country;
+
+        if ($this->isScalarEmpty($code)) {
+            return $this->entryForEmptyField('origin_country', $priority, true);
+        }
+
+        return $this->isKnownCountryCode((string) $code)
+            ? ['status' => 'parsed']
+            : $this->unknownCountryCodeEntry((string) $code);
+    }
+
+    private function isKnownCountryCode(string $code): bool
+    {
+        $this->knownCountryCodes ??= array_fill_keys(
+            array_map(strtoupper(...), StaticCountry::query()->pluck('alpha2')->all()),
+            true,
+        );
+
+        return isset($this->knownCountryCodes[Address::normalizeCountryCode($code)]);
+    }
+
+    /**
+     * An address whose country code moox/data does not know needs review. An entry that is not applicable,
+     * missing or already in review keeps its own status and reason.
+     *
+     * @param  array<string, mixed>  $entry
+     * @return array<string, mixed>
+     */
+    private function flagUnknownCountry(array $entry, ?string $code): array
+    {
+        if (in_array($entry['status'] ?? null, ['not_applicable', 'missing', 'needs_review'], true)
+            || $this->isScalarEmpty($code)
+            || $this->isKnownCountryCode((string) $code)) {
+            return $entry;
+        }
+
+        return $this->unknownCountryCodeEntry((string) $code);
+    }
+
+    /**
+     * @return array{status: string, reason: string, printed: string}
+     */
+    private function unknownCountryCodeEntry(string $code): array
+    {
+        return ['status' => 'needs_review', 'reason' => 'unknown_country_code', 'printed' => $code];
     }
 
     /**

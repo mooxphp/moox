@@ -67,6 +67,7 @@ return [
     'material_test_certificate' => 'Werksprüfzeugnis',
     'material_test_certificate_price' => 'Werksprüfzeugnis (Preis)',
     'customs_tariff_number' => 'Zolltarifnummer',
+    'origin_country' => 'Ursprungsland',
     'weight_kg_total' => 'Gesamtgewicht (kg)',
     'weight_kg_net' => 'Gewicht je Einheit (kg)',
     'weight' => 'Gewicht',
@@ -481,6 +482,7 @@ return [
     'hint_review_master_data_unavailable' => 'Stammdaten waren nicht abrufbar — bitte den Wert prüfen.',
     'hint_review_unrecognized' => 'Gedruckt steht „:printed“, das wurde nicht als Wert erkannt — bitte prüfen.',
     'hint_review_printed_differs_from_config' => 'Gedruckt steht „:printed“, abweichend von den hinterlegten Verkäuferdaten — bitte prüfen.',
+    'hint_review_unknown_country_code' => '„:printed“ ist kein bekannter ISO-Ländercode — bitte prüfen.',
     'hint_review_default' => 'Dieses Feld sollte manuell überprüft werden.',
 
     // Field hints — informational (no validation status)

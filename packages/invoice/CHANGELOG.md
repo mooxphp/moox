@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `Support\En16931\Address::normalizeCountryCode()` (trim + upper-case). `fromDocumentArray()` (so also `fromArray()`) and `toArray()` use it, so address country codes (BT-40, BT-55, BT-80) are read and stored upper-case, also when parsed or corrected in lower case. Before they were only trimmed and a lower-case code reached the XML.
 - `InvoiceLine::originCountry()` set-mutator stores `origin_country` upper-case and trimmed, an empty value as `null` (also for review corrections), so `cn` becomes `CN`.
 - Nullable `delivery_note_number` (string, EN 16931 BT-16 despatch advice reference: the delivery note of the whole document) on invoices. `InvoiceDraft::$delivery_note_number` (default `null`); `InvoiceBuilder` writes it only when set, so a host that has not published the column keeps working. In `$fillable` and in the default `invoice.audit` attributes. Migration stub `add_delivery_note_number_to_invoices_table` (registered in `InvoiceServiceProvider`; hosts must publish/run it).
 - Nullable `origin_country` (string, 2 characters, ISO 3166-1 alpha-2, EN 16931 BT-159) on invoice lines. `InvoiceLineDraft::$origin_country` (default `null`); `InvoiceBuilder` writes it only when set. In `$fillable` and in the audited line attributes. Migration stub `add_origin_country_to_invoice_lines_table` (registered in `InvoiceServiceProvider`; hosts must publish/run it).

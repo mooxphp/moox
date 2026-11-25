@@ -74,7 +74,7 @@ final class InvoiceViewModel
                 'title' => __('e-billing::fields.section_delivery'),
                 'subtitle' => 'BG-13',
                 'fields' => $this->buildFields([
-                    'delivery_address', 'delivery_date',
+                    'delivery_address', 'delivery_date', 'delivery_note_number',
                 ]),
             ],
             'totals' => [

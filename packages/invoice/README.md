@@ -112,7 +112,7 @@ $invoice = (new InvoiceBuilder)->build($draft);
 
 Structured party, address, contact, and payment-means data for EN 16931 (ZUGFeRD/XRechnung) lives under `Moox\Invoice\Support\En16931\*` (e.g. `Party`, `Address`, `PaymentMeans`). The sub-namespace keeps short class names while preserving the standard as context; other standards can be added alongside later (e.g. a future `Peppol\` namespace).
 
-All value objects are `readonly` and expose `fromArray(array $data): self` and `toArray(): array` for serialization. `Address::fromArray()` requires a country code (ready to emit / BR-57). `Address::fromDocumentArray()` keeps an address as read, including an empty country; `hasCountry()` and `isEmpty()` describe that stored shape.
+All value objects are `readonly` and expose `fromArray(array $data): self` and `toArray(): array` for serialization. `Address::fromArray()` requires a country code (ready to emit / BR-57). `Address::fromDocumentArray()` keeps an address as read, including an empty country; `hasCountry()` and `isEmpty()` describe that stored shape. `Address::normalizeCountryCode(string): string` trims and upper-cases a country code; `fromDocumentArray()` (so also `fromArray()`) and `toArray()` use it, so address country codes (BT-40, BT-55, BT-80) are read and stored upper case, also when parsed or corrected in lower case.
 
 ### `Address`
 
