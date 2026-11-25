@@ -18,5 +18,6 @@ return [
         'order_date' => 'Order date',
         'despatch_advice' => 'Despatch advice',
         'consignee' => 'Consignee',
+        'legal_registration' => 'Commercial register number',
     ],
 ];

@@ -202,6 +202,10 @@ Parser notes:
 - A parser that returns no document type (empty code and label) for a manual upload gets the upload's declared type applied, with the amounts as printed. Report `unrecognized_fields['document_type']` to keep it a review finding.
 - Line `buyerArticleNumber` (BT-156) sits next to `articleNumber` (BT-155) on `Data\InvoiceLine`.
 - Line extras (`material`, `materialTestCertificate`, `weightKgTotal`, `weightKgNet`) reach the line model only when the parser fills them, so the host line model needs columns only for what it fills.
+- `Data\Invoice::$deliveryNoteNumber` (`bill_data.delivery_note_number`): the delivery note printed in the head of the whole document; `ParsedInvoiceMapper` stores it in `invoices.delivery_note_number` and the adapters emit it as despatch advice reference (BT-16). Line delivery notes stay on the lines.
+- Line `Data\InvoiceLine::$originCountry` (`origin_country`, ISO 3166-1 alpha-2): stored in `invoice_lines.origin_country`, emitted as BT-159, and checked against the moox/data countries in review (see the `field_validation` country check row in Config keys).
+- `Data\Invoice::$agentPhone` / `$agentEmail` (`agent_phone`, `agent_email`): the agent's own phone and e-mail where the document prints them; they become the seller contact (BT-42 / BT-43) instead of `supplierPhone` / `supplierEmail`. `supplierEmail` stays the seller electronic address (BT-34, stored as the seller party's `electronic_address`). Sellers stored before this have no `electronic_address`; BT-34 then falls back to the contact e-mail.
+- The two columns need the moox/invoice migrations `add_delivery_note_number_to_invoices_table` and `add_origin_country_to_invoice_lines_table`; a host publishes and runs them (the builder writes the values only when set, so a host without the columns keeps working while the parser leaves them empty).
 
 ## Buyer master data
 
@@ -667,6 +671,8 @@ Scheduled scan for documents still `approval_status = pending` past configured t
 | `updated_at` | `timestamp` | NOT NULL | |
 | `invoice_id` | `uuid` FK | nullable | References `invoices.id` (`nullOnDelete`) |
 | `scope` | `string` | nullable | Tenant / mailbox scope (indexed) |
+
+Generation also ends in `generation_failed` when the tax figures contradict each other (VAT category `S` with a rate above 0 but VAT amount 0, or gross total ≠ net + VAT). moox/zugferd throws `IncompleteInvoiceException` with the reason, and the document can be fixed in the "Failed" tab.
 
 ### Relationships
 

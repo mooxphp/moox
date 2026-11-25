@@ -120,6 +120,13 @@ class Invoice
 
         /** BT-33 seller additional legal information, e.g. register court and managing directors. */
         public ?string $supplierAdditionalLegalInformation = null,
+
+        /** BT-16 the delivery note of the whole document as printed in its head. */
+        public ?string $deliveryNoteNumber = null,
+
+        /** BT-42 / BT-43 the agent's own telephone and e-mail where the document prints them; else the supplier's. */
+        public ?string $agentPhone = null,
+        public ?string $agentEmail = null,
     ) {
         $this->customerVatId = VatIdNormalizer::normalize($this->customerVatId);
         $this->supplierVatId = VatIdNormalizer::normalize($this->supplierVatId);
@@ -360,6 +367,9 @@ class Invoice
             supplierAdditionalLegalInformation: is_string($data['supplier_additional_legal_information'] ?? null)
                 ? $data['supplier_additional_legal_information']
                 : null,
+            deliveryNoteNumber: is_string($data['delivery_note_number'] ?? null) ? $data['delivery_note_number'] : null,
+            agentPhone: is_string($data['agent_phone'] ?? null) ? $data['agent_phone'] : null,
+            agentEmail: is_string($data['agent_email'] ?? null) ? $data['agent_email'] : null,
         );
 
         $invoice->applyDefaultCustomerCountry();
@@ -450,6 +460,7 @@ class Invoice
             'order_date' => $this->orderDate,
             'project_reference' => $this->projectReference,
             'project_name' => $this->projectName,
+            'delivery_note_number' => $this->deliveryNoteNumber,
             'delivery_date' => $this->deliveryDate,
             'delivery_address' => $this->deliveryAddress?->toArray(),
 
@@ -465,6 +476,8 @@ class Invoice
             'supplier_bank_accounts' => $this->supplierBankAccounts,
 
             'agent' => $this->agent,
+            'agent_phone' => $this->agentPhone,
+            'agent_email' => $this->agentEmail,
             'payment_terms' => $this->paymentTerms,
             'pricing_basis' => $this->pricingBasis,
             'delivery_terms' => $this->deliveryTerms,

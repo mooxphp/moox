@@ -69,6 +69,8 @@ class InvoiceLine implements ZugferdInvoiceLine
         public array $unrecognizedFields = [],
         /** BT-156 the buyer's article number, next to the seller's in `articleNumber` (BT-155). */
         public ?string $buyerArticleNumber = null,
+        /** BT-159 the item's country of origin, ISO 3166-1 alpha-2. */
+        public ?string $originCountry = null,
     ) {
         $this->partialDeliveries = PartialDeliveries::normalize($this->partialDeliveries);
 
@@ -148,6 +150,7 @@ class InvoiceLine implements ZugferdInvoiceLine
             isNonGoods: ($data['is_non_goods'] ?? false) === true,
             unrecognizedFields: UnrecognizedFields::normalize($data['unrecognized_fields'] ?? null),
             buyerArticleNumber: is_string($data['buyer_article_number'] ?? null) ? $data['buyer_article_number'] : null,
+            originCountry: is_string($data['origin_country'] ?? null) ? $data['origin_country'] : null,
         );
     }
 
@@ -166,6 +169,7 @@ class InvoiceLine implements ZugferdInvoiceLine
             'material_test_certificate' => $this->materialTestCertificate,
             'material_test_certificate_price' => $this->materialTestCertificatePrice,
             'customs_tariff_number' => $this->customsTariffNumber,
+            'origin_country' => $this->originCountry,
             'weight_kg_total' => $this->weightKgTotal,
             'weight_kg_net' => $this->weightKgNet,
             'unit_price' => $this->unitPrice,

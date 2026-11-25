@@ -18,5 +18,6 @@ return [
         'order_date' => 'Bestelldatum',
         'despatch_advice' => 'Lieferschein',
         'consignee' => 'Warenempfänger',
+        'legal_registration' => 'Handelsregisternummer',
     ],
 ];

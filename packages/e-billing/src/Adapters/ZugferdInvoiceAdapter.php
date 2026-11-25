@@ -111,6 +111,11 @@ final class ZugferdInvoiceAdapter implements ZugferdInvoice
         get => $this->model->seller?->contact?->email;
     }
 
+    /** Null for sellers stored before it was kept separately; the converter then uses the contact e-mail (BT-34). */
+    public ?string $supplierElectronicAddress {
+        get => $this->model->seller?->electronic_address;
+    }
+
     public ?string $agent {
         get {
             $name = $this->model->seller?->contact?->name;
@@ -173,7 +178,11 @@ final class ZugferdInvoiceAdapter implements ZugferdInvoice
     }
 
     public ?string $despatchAdviceReference {
-        get => null;
+        get {
+            $value = trim((string) ($this->model->delivery_note_number ?? ''));
+
+            return $value !== '' ? $value : null;
+        }
     }
 
     public ?string $projectReference {
