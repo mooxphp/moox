@@ -124,6 +124,9 @@ class Invoice
         /** BT-16 the delivery note of the whole document as printed in its head. */
         public ?string $deliveryNoteNumber = null,
 
+        /** BT-113 the amount already paid, where the document prints that it was paid; null when nothing was paid. */
+        public ?float $paidAmount = null,
+
         /** BT-42 / BT-43 the agent's own telephone and e-mail where the document prints them; else the supplier's. */
         public ?string $agentPhone = null,
         public ?string $agentEmail = null,
@@ -368,6 +371,7 @@ class Invoice
                 ? $data['supplier_additional_legal_information']
                 : null,
             deliveryNoteNumber: is_string($data['delivery_note_number'] ?? null) ? $data['delivery_note_number'] : null,
+            paidAmount: is_numeric($data['paid_amount'] ?? null) ? (float) $data['paid_amount'] : null,
             agentPhone: is_string($data['agent_phone'] ?? null) ? $data['agent_phone'] : null,
             agentEmail: is_string($data['agent_email'] ?? null) ? $data['agent_email'] : null,
         );
@@ -487,6 +491,7 @@ class Invoice
             'vat_rate' => $this->vatRate,
             'vat_amount' => $this->vatAmount,
             'gross_total' => $this->grossTotal,
+            'paid_amount' => $this->paidAmount,
             'discount_percent' => $this->discountPercent,
             'discount_amount' => $this->discountAmount,
             'discount_reason' => $this->discountReason,

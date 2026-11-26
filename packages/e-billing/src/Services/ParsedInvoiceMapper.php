@@ -139,6 +139,7 @@ class ParsedInvoiceMapper
             project_reference: $dto->projectReference,
             project_name: $dto->projectName,
             delivery_note_number: $dto->deliveryNoteNumber,
+            paid_amount: $dto->paidAmount,
         );
     }
 

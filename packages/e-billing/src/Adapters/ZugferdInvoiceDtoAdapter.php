@@ -104,8 +104,7 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
 
     public float $grossTotal;
 
-    /** Parsed data carries no paid amount (BT-113); it is entered on the stored invoice. */
-    public ?float $paidAmount = null;
+    public ?float $paidAmount;
 
     /** @var list<ZugferdAllowanceCharge> */
     public array $allowanceCharges;
@@ -181,6 +180,7 @@ final class ZugferdInvoiceDtoAdapter implements ZugferdInvoice
         $this->netTotal = $invoice->netTotal;
         $this->vatAmount = $invoice->vatAmount;
         $this->grossTotal = $invoice->grossTotal;
+        $this->paidAmount = $invoice->paidAmount;
         $this->allowanceCharges = $invoice->allowanceCharges();
         $emitLineDeliveryDate = DeliveryDateTransmission::shouldEmitLineDeliveryDate(
             $invoice->deliveryDate,
