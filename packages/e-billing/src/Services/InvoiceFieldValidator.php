@@ -560,8 +560,8 @@ class InvoiceFieldValidator
                 ! $buyer->isReviewable && ! $this->customerNumberDiffers($value, $buyer),
                 $buyer->party->id,
             ),
-            'customer_name' => $this->matchedEntry(
-                $corroborator->corroborateName((string) $value, $buyer),
+            'customer_name' => $this->buyerNameEntry(
+                $corroborator->nameDivergence((string) $value, $buyer),
                 $buyer->party->id,
             ),
             'customer_vat_id' => $this->comparedEntry(
@@ -629,6 +629,19 @@ class InvoiceFieldValidator
             'source' => AttributionSource::Auto->value,
             'matched_id' => $matchedId,
         ];
+    }
+
+    /**
+     * A buyer name that differs from master data needs review, with the reason the corroborator found.
+     *
+     * @param  array{reason: string, printed?: string, expected?: string}|null  $divergence
+     * @return array{
+     *     status: string, source: string, matched_id: string, reason?: string, printed?: string, expected?: string
+     * }
+     */
+    private function buyerNameEntry(?array $divergence, string $matchedId): array
+    {
+        return $this->matchedEntry($divergence === null, $matchedId) + ($divergence ?? []);
     }
 
     /**
