@@ -63,6 +63,10 @@ class InvoiceBuilder
         $invoice->vat_rate = $draft->vat_rate;
         $invoice->vat_amount = $draft->vat_amount;
         $invoice->gross_total = $draft->gross_total;
+        // Written only when set, so hosts that have not published the column yet keep working.
+        if ($draft->paid_amount !== null) {
+            $invoice->paid_amount = $draft->paid_amount;
+        }
         $invoice->save();
 
         foreach ($draft->headerCharges as $chargeDraft) {
