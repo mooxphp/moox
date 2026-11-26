@@ -19,17 +19,43 @@ use Moox\Invoice\Support\En16931\Party;
  *
  * @phpstan-type AddressDivergence array{city?: string, additional_lines?: string}
  * @phpstan-type AddressMatch array{exists: bool, matched_id: string, divergence?: AddressDivergence}
+ * @phpstan-type NameDivergence array{reason: string, printed?: string, expected?: string}
  */
 final class AttributionCorroborator
 {
     /**
-     * Names corroborate when they share a significant token. When either side has none ("ABC GmbH": every part is
-     * short or a legal form), the full names must be equal instead, short parts included and a trailing legal form
-     * ignored (#108).
+     * How the buyer name differs from master data; null when it equals one of the buyer's names: the name, the
+     * alternative names, or the name kept on a billing address, alone or followed by its additional line. Names are
+     * compared word for word, ignoring case, punctuation, spacing, transliteration and a trailing legal form.
+     * Sharing a word is not enough: a name that took in a number printed beside it ("… GmbH & Co. KG 7750") shares
+     * all of its words. A number no candidate contains, or the buyer's customer number, is reported as such; any
+     * other difference names the buyer's first name as expected value, when it has one.
+     *
+     * @return NameDivergence|null
      */
-    public function corroborateName(?string $invoiceName, BuyerMasterData $buyer): bool
+    public function nameDivergence(?string $invoiceName, BuyerMasterData $buyer): ?array
     {
-        return $this->nameMatchesAny($invoiceName, [$buyer->name, ...$buyer->alternativeNames]);
+        $candidates = $this->buyerNames($buyer);
+        $invoiceFullName = $this->withoutLegalFormSuffix($this->nameParts($invoiceName ?? ''));
+
+        foreach ($candidates as $candidate) {
+            $candidateFullName = $this->withoutLegalFormSuffix($this->nameParts($candidate));
+            if ($invoiceFullName !== [] && $invoiceFullName === $candidateFullName) {
+                return null;
+            }
+        }
+
+        preg_match_all('/\d+/', implode(' ', $candidates), $knownNumbers);
+        preg_match_all('/\d+/', (string) $invoiceName, $printedNumbers);
+        $customerNumber = trim((string) $buyer->customerNumber);
+        foreach ($printedNumbers[0] as $number) {
+            if ($number === $customerNumber || ! in_array($number, $knownNumbers[0], true)) {
+                return ['reason' => 'name_contains_unknown_number', 'printed' => $number];
+            }
+        }
+
+        return ['reason' => 'name_differs_from_master_data']
+            + ($candidates !== [] ? ['expected' => $candidates[0]] : []);
     }
 
     /**
@@ -74,6 +100,28 @@ final class AttributionCorroborator
         };
 
         return $this->findAddressAmongTiers($consignee->address, $buyer, $tiers, $acceptsName);
+    }
+
+    /**
+     * The buyer's non-empty names in order: name, alternative names, then each billing address name alone and with
+     * its additional line.
+     *
+     * @return list<string>
+     */
+    private function buyerNames(BuyerMasterData $buyer): array
+    {
+        $names = [$buyer->name, ...$buyer->alternativeNames];
+        foreach ($buyer->billingAddresses as $address) {
+            $names[] = $address->name;
+            if (filled($address->name) && filled($address->line2)) {
+                $names[] = $address->name.' '.$address->line2;
+            }
+        }
+
+        return array_values(array_unique(array_filter(
+            array_map(static fn (?string $name): string => trim((string) $name), $names),
+            static fn (string $name): bool => $name !== '',
+        )));
     }
 
     /**

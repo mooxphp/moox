@@ -15,7 +15,7 @@ Master data is often synchronised from another system on a schedule. An invoice 
 
 ## Decision
 
-- **One rule for every separate consignee.** Its address must be corroborated (ADR 0019) against one of the buyer's addresses of the configured roles, and its name must pass the buyer name check (token overlap, #108) against the name kept on that master-data address or against the buyer's own names. The special path for a consignee carrying the buyer's name goes away.
+- **One rule for every separate consignee.** Its address must be corroborated (ADR 0019) against one of the buyer's addresses of the configured roles, and its name must pass the name check used for consignees (token overlap, #108; the buyer's own BT-44 check became an exact comparison in ADR 0025) against the name kept on that master-data address or against the buyer's own names. The special path for a consignee carrying the buyer's name goes away.
 - **`BuyerMasterDataAddress` gets an optional `name`.** The resolver fills it from master data; an address without a name can only match through the buyer's names.
 - **Configurable, defaults as above** — `e-billing.master_data.consignee_corroboration`:
   - `address_roles`: `['delivery']`; `['delivery', 'billing']` restores the billing fallback.
