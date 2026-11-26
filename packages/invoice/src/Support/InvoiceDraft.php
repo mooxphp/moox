@@ -22,6 +22,7 @@ readonly class InvoiceDraft
      * @param  ?string  $project_reference  BT-11 the buyer's project identifier
      * @param  ?string  $project_name  Name of the BT-11 project
      * @param  ?string  $delivery_note_number  BT-16 the delivery note of the whole document
+     * @param  ?float  $paid_amount  BT-113 the amount already paid
      */
     public function __construct(
         public string $invoice_number,
@@ -55,6 +56,7 @@ readonly class InvoiceDraft
         public ?string $project_reference = null,
         public ?string $project_name = null,
         public ?string $delivery_note_number = null,
+        public ?float $paid_amount = null,
     ) {
     }
 }
