@@ -35,6 +35,11 @@ final class AttributionCorroborator
      */
     public function nameDivergence(?string $invoiceName, BuyerMasterData $buyer): ?array
     {
+        $ending = $this->incompleteNameEnding((string) $invoiceName);
+        if ($ending !== null) {
+            return ['reason' => 'name_incomplete', 'printed' => $ending];
+        }
+
         $candidates = $this->buyerNames($buyer);
         $invoiceFullName = $this->withoutLegalFormSuffix($this->nameParts($invoiceName ?? ''));
 
@@ -100,6 +105,23 @@ final class AttributionCorroborator
         };
 
         return $this->findAddressAmongTiers($consignee->address, $buyer, $tiers, $acceptsName);
+    }
+
+    /**
+     * The last word of a name that broke off (`e-billing.corroboration.name_incomplete_endings`, or a trailing
+     * hyphen): master data may hold the same cut name, so this check does not depend on it.
+     */
+    private function incompleteNameEnding(string $name): ?string
+    {
+        $name = trim($name);
+        if (str_ends_with($name, '-')) {
+            return '-';
+        }
+
+        $lastWord = mb_strtolower(Str::afterLast($name, ' '));
+        $endings = array_map(mb_strtolower(...), config('e-billing.corroboration.name_incomplete_endings'));
+
+        return in_array($lastWord, $endings, true) ? $lastWord : null;
     }
 
     /**
