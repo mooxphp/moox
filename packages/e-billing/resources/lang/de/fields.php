@@ -460,6 +460,8 @@ return [
     'hint_review_customer_name' => 'Kundenname stimmt nicht mit den Stammdaten überein.',
     'hint_review_name_differs_from_master_data' => 'Kundenname weicht von den Stammdaten ab '
         .'(hinterlegt: „:expected“) — bitte prüfen.',
+    'hint_review_name_incomplete' => 'Kundenname endet auf „:printed“ und ist vermutlich abgeschnitten '
+        .'— bitte vollständigen Namen prüfen.',
     'hint_review_name_contains_unknown_number' => 'Kundenname enthält „:printed“, das in keinem Stammdaten-Namen '
         .'vorkommt — vermutlich eine angehängte Nummer, bitte prüfen.',
     'hint_review_article_number' => 'Artikelnummer nicht in den Stammdaten gefunden.',

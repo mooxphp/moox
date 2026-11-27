@@ -309,6 +309,12 @@ final class InvoiceFieldLabels
             return __('e-billing::fields.hint_review_consignee_not_in_master_data');
         }
 
+        if ($status === 'needs_review' && ($validation['reason'] ?? null) === 'name_incomplete') {
+            return __('e-billing::fields.hint_review_name_incomplete', [
+                'printed' => (string) ($validation['printed'] ?? ''),
+            ]);
+        }
+
         if ($status === 'needs_review' && ($validation['reason'] ?? null) === 'name_contains_unknown_number') {
             return __('e-billing::fields.hint_review_name_contains_unknown_number', [
                 'printed' => (string) ($validation['printed'] ?? ''),

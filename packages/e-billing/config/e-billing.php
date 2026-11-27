@@ -946,6 +946,13 @@ return [
             'srl',
             'sas',
         ],
+
+        /*
+        | Last words that cannot end a buyer name: a name ending in one of them
+        | (or in a hyphen) broke off and needs review, whatever master data
+        | holds. Matched case-insensitively against the last word.
+        */
+        'name_incomplete_endings' => ['and', 'of', 'for', 'the', '&', '+'],
     ],
 
     /*

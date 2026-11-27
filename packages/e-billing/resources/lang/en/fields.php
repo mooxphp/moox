@@ -424,6 +424,8 @@ return [
     'hint_review_customer_name' => 'Customer name does not match master data.',
     'hint_review_name_differs_from_master_data' => 'Customer name differs from master data (on file: “:expected”) '
         .'— please check.',
+    'hint_review_name_incomplete' => 'Customer name ends in “:printed” and is probably cut off '
+        .'— please check the full name.',
     'hint_review_name_contains_unknown_number' => 'Customer name contains “:printed”, which no master-data name '
         .'contains — probably an appended number, please check.',
     'hint_review_article_number' => 'Article number not found in master data.',
