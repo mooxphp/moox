@@ -22,8 +22,6 @@ class ApiEndpointRunner
     // Max. Anzahl Elemente pro Chunk, wenn das Payload ein Listen-Array ist
     private const MAX_ITEMS_PER_CHUNK = 50;
 
-    private const LOG_PREVIEW_ITEMS = 10;
-
     private const IMPORT_RECORD_PREVIEW_ITEMS = 5;
 
     /**
@@ -110,15 +108,10 @@ class ApiEndpointRunner
                         'trigger' => 'SYSTEM',
                         'status_code' => (string) $retried->status(),
                         'request_data' => [
-                            'type' => 'endpoint_auth_retry',
-                            'url' => $url,
                             'method' => $method,
-                            'retry_after_auth_error' => true,
-                            'initial_status' => $response->status(),
+                            'url' => $url,
                         ],
-                        'response_data' => [
-                            'body' => $retried->json() ?? $retried->body(),
-                        ],
+                        'response_data' => null,
                         'error_message' => $retried->successful()
                             ? null
                             : 'Auth retry failed (status '.$retried->status().')',
@@ -197,11 +190,8 @@ class ApiEndpointRunner
                 'endpoint_id' => $endpoint->id,
                 'trigger' => 'USER',
                 'request_data' => [
-                    'type' => 'endpoint_run',
-                    'url' => $url,
                     'method' => $method,
-                    'headers' => $headers,
-                    'variables' => $endpoint->variables ?? [],
+                    'url' => $url,
                 ],
                 'response_data' => null,
                 'status_code' => '0',
@@ -290,24 +280,6 @@ class ApiEndpointRunner
         }
 
         $totalBytes = strlen($normalizedPayloadJson);
-
-        $isListPayload = is_array($normalizedPayload)
-            && (function_exists('array_is_list')
-                ? array_is_list($normalizedPayload)
-                : array_keys($normalizedPayload) === range(0, count($normalizedPayload) - 1));
-        $totalListItems = $isListPayload ? count($normalizedPayload) : null;
-        $chunkStrategy = null;
-        $chunkCount = 0;
-
-        if ($totalBytes > self::MAX_INLINE_BYTES) {
-            if ($isListPayload && $totalListItems > self::MAX_ITEMS_PER_CHUNK) {
-                $chunkStrategy = 'list';
-                $chunkCount = (int) ceil($totalListItems / self::MAX_ITEMS_PER_CHUNK);
-            } else {
-                $chunkStrategy = 'bytes';
-                $chunkCount = (int) ceil($totalBytes / (256 * 1024));
-            }
-        }
 
         DB::transaction(function () use ($importRecord, $normalizedPayload, $normalizedPayloadJson, $totalBytes): void {
             // Bei Updates alte Chunks physisch entfernen (soft delete reicht wegen unique-index nicht).
@@ -415,21 +387,10 @@ class ApiEndpointRunner
             'endpoint_id' => $endpoint->id,
             'trigger' => 'USER',
             'request_data' => [
-                'type' => 'endpoint_run',
-                'url' => $url,
                 'method' => $method,
-                'headers' => $headers,
-                'variables' => $endpoint->variables ?? [],
+                'url' => $url,
             ],
-            'response_data' => $totalBytes <= self::MAX_INLINE_BYTES
-                ? $normalizedPayload
-                : $this->buildChunkedResponseLogData(
-                    $normalizedPayload,
-                    $totalBytes,
-                    $totalListItems,
-                    $chunkCount,
-                    (string) $chunkStrategy,
-                ),
+            'response_data' => null,
             'status_code' => (string) $response->status(),
             'error_message' => $response->successful() ? null : $shortError,
         ]);
@@ -443,26 +404,6 @@ class ApiEndpointRunner
             'headers' => $response->headers(),
             'body' => $body,
             'import_record_id' => $importRecord->id,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function buildChunkedResponseLogData(
-        array $normalizedPayload,
-        int $totalBytes,
-        ?int $totalItems,
-        int $chunkCount,
-        string $strategy,
-    ): array {
-        return [
-            'chunked' => true,
-            'strategy' => $strategy,
-            'total_items' => $totalItems,
-            'total_bytes' => $totalBytes,
-            'chunks' => $chunkCount,
-            'preview' => array_slice($normalizedPayload, 0, self::LOG_PREVIEW_ITEMS, true),
         ];
     }
 

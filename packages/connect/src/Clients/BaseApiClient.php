@@ -105,16 +105,23 @@ abstract class BaseApiClient implements ApiClientInterface
                 $response = $this->executeRequest($request);
 
                 // Log the interaction
+                $errorMessage = null;
+                if (! $response->isSuccessful()) {
+                    $rawError = $response->json()['error'] ?? null;
+                    $errorMessage = is_string($rawError) ? mb_substr($rawError, 0, 240) : null;
+                }
+
                 ApiLog::create([
                     'api_connection_id' => $this->api->id,
                     'endpoint_id' => $this->endpoint->id,
                     'trigger' => $this->context ?? 'SYSTEM',
-                    'request_data' => $request->toArray(),
-                    'response_data' => $response->json(),
+                    'request_data' => [
+                        'method' => $request->getMethod(),
+                        'url' => $request->getFullUrl(),
+                    ],
+                    'response_data' => null,
                     'status_code' => $response->getStatusCode(),
-                    'error_message' => ! $response->isSuccessful()
-                        ? ($response->json()['error'] ?? null)
-                        : null,
+                    'error_message' => $errorMessage,
                 ]);
 
                 if (! $response->isSuccessful()) {

@@ -251,11 +251,10 @@ final class FetchImportRecordsJob implements ShouldQueue
             'endpoint_id' => $endpoint->id,
             'trigger' => 'SYSTEM',
             'request_data' => [
-                'type' => 'job',
-                'job' => self::class,
-                'parameters' => $this->parameters,
+                'method' => (string) $endpoint->method,
+                'url' => (string) $endpoint->path,
             ],
-            'response_data' => $payload,
+            'response_data' => null,
             'status_code' => (string) max($status, 0),
             'error_message' => 'Fetch endpoint returned a non-success HTTP status.',
         ]);
