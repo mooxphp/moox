@@ -57,13 +57,14 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
 class Product extends Model implements HasMedia, TranslatableContract
 {
     use HasActive;
-
     use HasArchive;
     use HasAudit;
     use HasData;
     use HasExternal;
+
     /** @use HasFactory<ProductFactory> */
     use HasFactory;
+
     use HasIdentifier;
     use HasMediaUsable;
     use HasPublish;

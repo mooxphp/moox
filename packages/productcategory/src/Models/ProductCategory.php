@@ -58,11 +58,11 @@ class ProductCategory extends Model implements HasMedia, TranslatableContract
     use HasAudit;
     use HasData;
     use HasExternal;
+
     /** @use HasFactory<ProductCategoryFactory> */
     use HasFactory;
 
     use HasIdentifier;
-
     use HasMediaUsable;
     use HasPublish;
     use HasRelations;

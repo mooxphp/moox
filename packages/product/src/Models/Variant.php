@@ -58,11 +58,11 @@ class Variant extends Model implements HasMedia, InheritsCustomFields, Translata
     use HasAudit;
     use HasData;
     use HasExternal;
+
     /** @use HasFactory<VariantFactory> */
     use HasFactory;
 
     use HasIdentifier;
-
     use HasMediaUsable;
     use HasPublish;
     use HasRelations;
