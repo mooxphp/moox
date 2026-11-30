@@ -70,6 +70,16 @@ enum EBillingAttachmentProcessingStatus: string
         ];
     }
 
+    /**
+     * The stored values of {@see ignoredCases()}, for query constraints.
+     *
+     * @return list<string>
+     */
+    public static function ignoredValues(): array
+    {
+        return array_map(fn (self $status): string => $status->value, self::ignoredCases());
+    }
+
     public function isIgnored(): bool
     {
         return in_array($this, self::ignoredCases(), true);

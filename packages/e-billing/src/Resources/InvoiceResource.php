@@ -19,6 +19,7 @@ use Moox\Core\Traits\InteractsWithAuditResourceRelations;
 use Moox\Core\Traits\Relations\HasResourceRelations;
 use Moox\Core\Traits\SoftDelete\SingleSoftDeleteInResource;
 use Moox\EBilling\Enums\DispatchStatus;
+use Moox\EBilling\Enums\EBillingAttachmentProcessingStatus;
 use Moox\EBilling\Resources\Concerns\ReadsEBillingResourceConfig;
 use Moox\EBilling\Resources\InvoiceResource\Actions\ManualUploadActions;
 use Moox\EBilling\Resources\InvoiceResource\Pages\ListInvoices;
@@ -239,6 +240,22 @@ class InvoiceResource extends BaseItemResource
     }
 
     /**
+     * Ignored documents (e.g. marked foreign after parsing) keep their invoice row but are listed under
+     * {@see IgnoredDocumentResource} only. Applied to the list tabs, not {@see modifyEloquentQuery()}, so the
+     * detail page stays reachable from notifications and the activity log.
+     */
+    protected static function excludeIgnoredDocuments(Builder $query): Builder
+    {
+        return $query->whereDoesntHave(
+            'ebillingDocument',
+            fn (Builder $documentQuery) => $documentQuery->whereIn(
+                'gateway_status',
+                EBillingAttachmentProcessingStatus::ignoredValues(),
+            ),
+        );
+    }
+
+    /**
      * Tab badge/filter queries do not go through {@see modifyEloquentQuery()};
      * they must apply the same document-type scope as the table.
      *
@@ -246,7 +263,7 @@ class InvoiceResource extends BaseItemResource
      */
     public static function applyListTabConditions(Builder $query, array $conditions): Builder
     {
-        $query = static::constrainToDocumentTypes($query);
+        $query = static::excludeIgnoredDocuments(static::constrainToDocumentTypes($query));
 
         $isNeedsReviewTab = false;
         $isDeletedTab = false;
