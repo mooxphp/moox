@@ -23,4 +23,23 @@ return [
     'redirect_after_login' => '/',
     // If you keep the default '/login', the middleware will automatically redirect to Filament's login URL.
     'redirect_if_guest' => '/login',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Except from frontend auth gate
+    |--------------------------------------------------------------------------
+    |
+    | Skip the gate when the request matches any entry (OR). Use hosts for
+    | production panel subdomains, paths for local path-based panels, and
+    | route_names for named routes / wildcards (Str::is).
+    |
+    | Livewire update/upload has no panel path or route name — the middleware
+    | also matches the Referer host/path against hosts and paths.
+    |
+    */
+    'except' => [
+        'hosts' => [],
+        'paths' => [],
+        'route_names' => [],
+    ],
 ];

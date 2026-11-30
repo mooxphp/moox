@@ -9,6 +9,7 @@ use Filament\Facades\Filament;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Moox\User\Models\User;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -26,6 +27,10 @@ class FrontendAuthMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if (! moox_frontend_auth_enabled()) {
+            return $next($request);
+        }
+
+        if ($this->isExceptedRequest($request)) {
             return $next($request);
         }
 
@@ -65,6 +70,10 @@ class FrontendAuthMiddleware
             return $next($request);
         }
 
+        if ($this->isLivewireRequest($request) && $this->isExceptedReferer($request)) {
+            return $next($request);
+        }
+
         $redirectAfterLogin = config('moox-frontend-auth.redirect_after_login', '/');
         session()->put('url.intended', $redirectAfterLogin);
 
@@ -78,6 +87,129 @@ class FrontendAuthMiddleware
         }
 
         return redirect()->to($targetLoginUrl);
+    }
+
+    private function isExceptedRequest(Request $request): bool
+    {
+        if ($this->hostMatchesExcept($request->getHost())) {
+            return true;
+        }
+
+        if ($this->pathMatchesExcept($request)) {
+            return true;
+        }
+
+        $routeName = $request->route()?->getName();
+
+        return is_string($routeName) && $this->routeNameMatchesExcept($routeName);
+    }
+
+    private function isExceptedReferer(Request $request): bool
+    {
+        $referer = (string) $request->header('referer');
+        if ($referer === '') {
+            return false;
+        }
+
+        $refererHost = parse_url($referer, PHP_URL_HOST);
+        if (is_string($refererHost) && $this->hostMatchesExcept($refererHost)) {
+            return true;
+        }
+
+        $refererPath = parse_url($referer, PHP_URL_PATH);
+        if (! is_string($refererPath) || $refererPath === '') {
+            return false;
+        }
+
+        $path = ltrim($refererPath, '/');
+
+        return $this->pathStringMatchesExcept($path === '' ? '/' : $path);
+    }
+
+    private function hostMatchesExcept(string $host): bool
+    {
+        $hosts = config('moox-frontend-auth.except.hosts', []);
+        if (! is_array($hosts) || $hosts === []) {
+            return false;
+        }
+
+        $host = strtolower($host);
+
+        foreach ($hosts as $exceptHost) {
+            if (! is_string($exceptHost) || $exceptHost === '') {
+                continue;
+            }
+
+            if (strtolower($exceptHost) === $host) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function pathMatchesExcept(Request $request): bool
+    {
+        $paths = $this->exceptPaths();
+        if ($paths === []) {
+            return false;
+        }
+
+        return $request->is(...$paths);
+    }
+
+    private function pathStringMatchesExcept(string $path): bool
+    {
+        $paths = $this->exceptPaths();
+        if ($paths === []) {
+            return false;
+        }
+
+        $normalized = ltrim($path, '/');
+
+        foreach ($paths as $pattern) {
+            if (Str::is($pattern, $normalized) || Str::is($pattern, $path)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function exceptPaths(): array
+    {
+        $paths = config('moox-frontend-auth.except.paths', []);
+        if (! is_array($paths)) {
+            return [];
+        }
+
+        $normalized = [];
+        foreach ($paths as $path) {
+            if (is_string($path) && $path !== '') {
+                $normalized[] = $path;
+            }
+        }
+
+        return $normalized;
+    }
+
+    private function routeNameMatchesExcept(string $routeName): bool
+    {
+        $patterns = config('moox-frontend-auth.except.route_names', []);
+        if (! is_array($patterns) || $patterns === []) {
+            return false;
+        }
+
+        foreach ($patterns as $pattern) {
+            if (is_string($pattern) && $pattern !== '' && Str::is($pattern, $routeName)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function getFilamentLoginUrlSafely(): ?string
