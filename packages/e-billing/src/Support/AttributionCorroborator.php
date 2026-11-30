@@ -119,7 +119,7 @@ final class AttributionCorroborator
         }
 
         $lastWord = mb_strtolower(Str::afterLast($name, ' '));
-        $endings = array_map(mb_strtolower(...), config('e-billing.corroboration.name_incomplete_endings'));
+        $endings = array_map(mb_strtolower(...), config('e-billing.corroboration.name_incomplete_endings', []));
 
         return in_array($lastWord, $endings, true) ? $lastWord : null;
     }
