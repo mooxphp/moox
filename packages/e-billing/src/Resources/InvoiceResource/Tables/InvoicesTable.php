@@ -259,7 +259,9 @@ final class InvoicesTable
         return [
             SelectFilter::make('dispatch_status')
                 ->label(__('e-billing::fields.dispatch_status'))
+                // Documents marked foreign are listed under ignored documents, never in this list.
                 ->options(collect(DispatchStatus::cases())
+                    ->reject(fn (DispatchStatus $case): bool => $case === DispatchStatus::MarkedForeign)
                     ->mapWithKeys(fn (DispatchStatus $case): array => [$case->value => $case->label()])
                     ->all())
                 ->query(function (Builder $query, array $data): Builder {

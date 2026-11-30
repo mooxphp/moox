@@ -393,7 +393,7 @@ Recommended operator workflow: run with `--dry-run`, pick the ids, then run with
 
 ### Dispatch status
 
-The invoice list shows a **Dispatch status** column (`DispatchStatus`, derived, never stored): `sent` (at least one successful delivery attempt), `delivery_failed` (attempts, none successful), `held` (pending approval and held), `awaiting_approval` (pending, not held), `rejected`, or `—` while the document is not ready to send. A select filter offers the same states (`DispatchStatus::constrain()`). Two list tabs use it: **Awaiting approval** (`approval_status` in `pending`, held documents included) and **Sent** (`delivered`). The detail page's status banner says when a pending document is held.
+The invoice list shows a **Dispatch status** column (`DispatchStatus`, derived, never stored): `sent` (at least one successful delivery attempt), `delivery_failed` (attempts, none successful), `held` (pending approval and held), `awaiting_approval` (pending, not held), `rejected`, or `—` while the document is not ready to send. A select filter offers the same states except `marked_foreign`, because documents marked foreign are hidden from the list (`DispatchStatus::constrain()`). Two list tabs use it: **Awaiting approval** (`approval_status` in `pending`, held documents included) and **Sent** (`delivered`). The detail page's status banner says when a pending document is held.
 
 ### Re-parse documents
 
@@ -700,7 +700,7 @@ $panel->plugins([
 
 ### Ignored documents
 
-Documents the gateway deliberately does not turn into an invoice (`gateway_status` `ignored_foreign`, `ignored_before_cutoff` or `ignored_identical_duplicate`) have an `EbillingDocument` but no `Invoice`, so the invoice list cannot show them. `EBillingPlugin` also registers the read-only `IgnoredDocumentResource` (slug `ignored-documents`, list page only; no create, view, edit or delete). Set `e-billing.resources.ignored_documents.enabled` to `false` to hide it from the navigation. It has no navigation count badge.
+Documents the gateway deliberately does not turn into an invoice (`gateway_status` `ignored_foreign`, `ignored_before_cutoff` or `ignored_identical_duplicate`) have an `EbillingDocument` but usually no `Invoice` (a document a reviewer marked foreign keeps its invoice row), and none of them appears in the invoice or credit note list tabs (`InvoiceResource::excludeIgnoredDocuments()`; the detail page stays reachable). `EBillingPlugin` also registers the read-only `IgnoredDocumentResource` (slug `ignored-documents`, list page only; no create, view, edit or delete). Set `e-billing.resources.ignored_documents.enabled` to `false` to hide it from the navigation. It has no navigation count badge.
 
 - **Tabs** (`e-billing.tabs.ignored_documents`): all, foreign, before cutoff, identical duplicate, and *relay failed*, where the latest Source-PDF relay attempt failed (a later successful attempt clears it). Every tab is limited to ignored documents.
 - **Columns**: received at (default sort, newest first), source filename, reason, reason detail (detected country or "net amount only" for foreign; invoice date against the cutoff; a link to the matched original invoice for an identical duplicate), invoice number and customer when known (toggleable), and the latest relay attempt (recipient, success or failure badge, failure reason as tooltip).

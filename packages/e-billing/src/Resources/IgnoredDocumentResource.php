@@ -20,8 +20,9 @@ use Moox\MailInbox\Models\InboxAttachment;
 
 /**
  * Read-only list of documents the gateway deliberately did not turn into an invoice
- * ({@see EBillingAttachmentProcessingStatus::ignoredCases()}). They have no invoice row,
- * so the invoice list cannot show them.
+ * ({@see EBillingAttachmentProcessingStatus::ignoredCases()}). Most have no invoice row; one a reviewer marked
+ * foreign after parsing keeps it, and the invoice list leaves it out
+ * ({@see InvoiceResource::excludeIgnoredDocuments()}).
  */
 class IgnoredDocumentResource extends BaseItemResource
 {
@@ -59,10 +60,7 @@ class IgnoredDocumentResource extends BaseItemResource
     {
         return $query->whereIn(
             $query->getModel()->qualifyColumn('gateway_status'),
-            array_map(
-                fn (EBillingAttachmentProcessingStatus $status): string => $status->value,
-                EBillingAttachmentProcessingStatus::ignoredCases(),
-            ),
+            EBillingAttachmentProcessingStatus::ignoredValues(),
         );
     }
 
