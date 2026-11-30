@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Moox\Support\Active\Models;
 
+use Astrotomic\Translatable\Contracts\Translatable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Moox\Support\Active\Exceptions\ActiveException;
 use Moox\Support\Filament\FeatureFields;
 use Moox\Support\Models\MergesColumns;
 
@@ -39,31 +38,32 @@ trait HasActive
 
     public function activate(): void
     {
-        if ($this instanceof \Astrotomic\Translatable\Contracts\Translatable) {
+        if ($this instanceof Translatable) {
             if (! $this->translations()->where('is_active', true)->exists()) {
                 $translation = $this->translateOrDefault()
                     ?? $this->translateOrNew();
-    
+
                 $translation->is_active = true;
                 $translation->save();
             }
         }
-    
+
         $this->is_active = true;
         $this->save();
     }
-    
+
     public function deactivate(): void
     {
         $this->is_active = false;
         $this->save();
-    
-        if ($this instanceof \Astrotomic\Translatable\Contracts\Translatable) {
+
+        if ($this instanceof Translatable) {
             $this->translations->each(function ($translation): void {
                 $translation->deactivate();
             });
         }
     }
+
     public static function activeLabel(): string
     {
         $translation = method_exists(static::class, 'getResourceName')
@@ -73,4 +73,3 @@ trait HasActive
         return FeatureFields::label($translation, 'is_active', 'active', 'models');
     }
 }
-

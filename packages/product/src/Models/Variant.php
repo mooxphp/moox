@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Validation\ValidationException;
+use Moox\Builder\Concerns\InteractsWithTranslatedCustomFields;
 use Moox\Builder\Contracts\InheritsCustomFields;
 use Moox\Core\Traits\Relations\HasRelations;
 use Moox\Media\Models\Media;
@@ -18,18 +19,17 @@ use Moox\Media\Traits\HasMediaUsable;
 use Moox\Product\Database\Factories\VariantFactory;
 use Moox\Product\Enums\ProductType;
 use Moox\Support\Active\Models\HasActive;
-use Moox\Builder\Concerns\InteractsWithTranslatedCustomFields;
+use Moox\Support\Archive\Models\HasArchive;
 use Moox\Support\Audit\Models\HasAudit;
+use Moox\Support\Data\Models\HasData;
+use Moox\Support\External\Models\HasExternal;
 use Moox\Support\Identity\Models\HasIdentifier;
+use Moox\Support\Publish\Models\HasPublish;
+use Moox\Support\SoftDelete\Models\HasSoftDelete;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
-use Moox\Support\SoftDelete\Models\HasSoftDelete;
-use Moox\Support\Publish\Models\HasPublish;
-use Moox\Support\External\Models\HasExternal;
-use Moox\Support\Data\Models\HasData;
-use Moox\Support\Archive\Models\HasArchive;
 
 /**
  * @property int $product_id
@@ -55,20 +55,20 @@ class Variant extends Model implements HasMedia, InheritsCustomFields, Translata
 {
     use HasActive;
     use HasArchive;
+    use HasAudit;
     use HasData;
     use HasExternal;
-    use HasAudit;
-    use HasPublish;
-
     /** @use HasFactory<VariantFactory> */
     use HasFactory;
 
     use HasIdentifier;
+
     use HasMediaUsable;
+    use HasPublish;
     use HasRelations;
-    use InteractsWithTranslatedCustomFields;
-    use InteractsWithMedia;
     use HasSoftDelete;
+    use InteractsWithMedia;
+    use InteractsWithTranslatedCustomFields;
 
     protected $table = 'variants';
 

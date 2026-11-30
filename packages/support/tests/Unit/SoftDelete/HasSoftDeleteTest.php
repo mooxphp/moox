@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-use Moox\Support\Tests\Fixtures\SoftDeleteModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-uses(RefreshDatabase::class);   
+use Moox\Support\Tests\Fixtures\SoftDeleteModel;
+
+uses(RefreshDatabase::class);
 
 it('makes soft delete columns fillable', function (): void {
-    $model = new SoftDeleteModel();
+    $model = new SoftDeleteModel;
 
     expect($model->getFillable())->toContain(
         'deleted_at',
@@ -20,7 +21,7 @@ it('makes soft delete columns fillable', function (): void {
 });
 
 it('registers the expected casts', function (): void {
-    $model = new SoftDeleteModel();
+    $model = new SoftDeleteModel;
 
     expect($model->getCasts())->toMatchArray([
         'deleted_at' => 'datetime',

@@ -18,17 +18,17 @@ use Moox\Media\Models\Media;
 use Moox\Media\Traits\HasMediaUsable;
 use Moox\ProductCategory\Database\Factories\ProductCategoryFactory;
 use Moox\Support\Active\Models\HasActive;
+use Moox\Support\Archive\Models\HasArchive;
 use Moox\Support\Audit\Models\HasAudit;
+use Moox\Support\Data\Models\HasData;
+use Moox\Support\External\Models\HasExternal;
 use Moox\Support\Identity\Models\HasIdentifier;
+use Moox\Support\Publish\Models\HasPublish;
+use Moox\Support\SoftDelete\Models\HasSoftDelete;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
-use Moox\Support\SoftDelete\Models\HasSoftDelete;
-use Moox\Support\Publish\Models\HasPublish;
-use Moox\Support\External\Models\HasExternal;
-use Moox\Support\Data\Models\HasData;
-use Moox\Support\Archive\Models\HasArchive;
 
 /**
  * @property int|null $parent_id
@@ -55,19 +55,19 @@ class ProductCategory extends Model implements HasMedia, TranslatableContract
 {
     use HasActive;
     use HasArchive;
+    use HasAudit;
     use HasData;
     use HasExternal;
-    use HasAudit;
-    use HasPublish;
-
     /** @use HasFactory<ProductCategoryFactory> */
     use HasFactory;
 
     use HasIdentifier;
+
     use HasMediaUsable;
+    use HasPublish;
     use HasRelations;
-    use InteractsWithMedia;
     use HasSoftDelete;
+    use InteractsWithMedia;
     use Translatable;
 
     protected $table = 'product_categories';
@@ -245,7 +245,7 @@ class ProductCategory extends Model implements HasMedia, TranslatableContract
             ])
             ->values()
             ->all();
-    
+
         foreach (self::bounds($nodes) as $id => $bounds) {
             static::query()->whereKey($id)->update($bounds);
         }

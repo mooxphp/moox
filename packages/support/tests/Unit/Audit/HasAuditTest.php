@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Carbon;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Moox\Support\Tests\Fixtures\AuditModel;
 use Moox\Support\Tests\Fixtures\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+
 uses(RefreshDatabase::class);
 
 it('adds audit casts to the model', function () {
-    $model = new AuditModel();
+    $model = new AuditModel;
 
     expect($model->getCasts())
         ->toHaveKey('created_by_id', 'integer')

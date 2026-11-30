@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Moox\Support\Tests\Fixtures\DataModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-uses(RefreshDatabase::class);
+use Moox\Support\Tests\Fixtures\DataModel;
 
+uses(RefreshDatabase::class);
 
 it('registers the data column as an array cast', function () {
     $model = new DataModel;

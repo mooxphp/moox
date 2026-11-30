@@ -381,12 +381,12 @@ class ProductResource extends Resource
         return $table
             ->columns([
                 CustomImageColumn::make('image')
-                ->label(FeatureFields::label($translation, 'image'))
-                ->conversion('thumbnail')
-                ->stacked()
-                ->limit(3)
-                ->limitedRemainingText()
-                ->height(40),
+                    ->label(FeatureFields::label($translation, 'image'))
+                    ->conversion('thumbnail')
+                    ->stacked()
+                    ->limit(3)
+                    ->limitedRemainingText()
+                    ->height(40),
                 ...static::titleColumns(),
                 TextColumn::make('sku')
                     ->label(FeatureFields::label($translation, 'sku'))

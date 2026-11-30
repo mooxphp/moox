@@ -202,4 +202,3 @@ class PersonResource extends Resource
         return config('person.navigationgroup.label');
     }
 }
-

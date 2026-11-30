@@ -3,9 +3,10 @@
 declare(strict_types=1);
 
 use Filament\Forms\Components\TextInput;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Lang;
 use Moox\Support\Filament\FeatureFields;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+
 uses(RefreshDatabase::class);
 
 beforeEach(function (): void {

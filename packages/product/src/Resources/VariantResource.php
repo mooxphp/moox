@@ -56,12 +56,12 @@ class VariantResource extends Resource
     use HasDataForm;
     use HasExternalForm;
     use HasIdentityForm;
+    use HasOptionalTitleSlugForm;
     use HasPublishForm;
     use HasResourceRelations;
     use HasSoftDeleteForm;
-    use HasTitleForm;
     use HasTitleDescriptionForm;
-    use HasOptionalTitleSlugForm;
+    use HasTitleForm;
 
     protected static ?string $model = Variant::class;
 

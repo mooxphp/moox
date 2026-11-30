@@ -11,7 +11,6 @@ use Filament\Schemas\Components\Section;
 use Illuminate\Support\Facades\Schema;
 use Moox\Support\Filament\FeatureFields;
 use Moox\Support\Title\Columns\HasTitleColumns;
-use Moox\Support\Title\Forms\HasOptionalTitleSlugForm;
 
 trait HasTitleForm
 {
@@ -66,21 +65,21 @@ trait HasTitleForm
         );
     }
 
-   /**
- * @return list<Component>
- */
-protected static function titleTranslationExtraFields(): array
-{
-    if (! in_array(
-        HasTitleDescriptionForm::class,
-        class_uses_recursive(static::class),
-        true,
-    )) {
-        return [];
-    }
+    /**
+     * @return list<Component>
+     */
+    protected static function titleTranslationExtraFields(): array
+    {
+        if (! in_array(
+            HasTitleDescriptionForm::class,
+            class_uses_recursive(static::class),
+            true,
+        )) {
+            return [];
+        }
 
-    return static::titleDescriptionFields();
-}
+        return static::titleDescriptionFields();
+    }
 
     /**
      * @return array<string, string>

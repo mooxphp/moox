@@ -2,16 +2,14 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-use Moox\Support\Tests\Fixtures\MorphOwnerModel;
-use Moox\Support\Tests\Fixtures\RelationTestResource;
-use Moox\Support\Tests\Fixtures\RelatedModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Moox\Support\Tests\Fixtures\MorphOwnerModel;
+use Moox\Support\Tests\Fixtures\RelatedModel;
+use Moox\Support\Tests\Fixtures\RelationTestResource;
+
 uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
-
     config([
         'relation.relations' => [],
         'relation.owner_types' => [],
@@ -160,8 +158,7 @@ it('returns morph owner options matching the search term', function (): void {
 
     expect(RelationTestResource::morphOwnerOptionsForTest('Example'))
         ->toBe([
-            MorphOwnerModel::class.'|'.$matchingOwner->getKey()
-                => 'Example Owner',
+            MorphOwnerModel::class.'|'.$matchingOwner->getKey() => 'Example Owner',
         ]);
 });
 
@@ -215,7 +212,7 @@ it('returns null for an unknown morph owner label', function (): void {
 });
 
 it('uses the owner key as fallback label', function (): void {
-    $owner = new RelatedModel();
+    $owner = new RelatedModel;
 
     $owner->setAttribute('id', 123);
 

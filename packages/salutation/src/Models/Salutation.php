@@ -8,18 +8,18 @@ use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Moox\Support\Active\Models\HasActive;
+use Moox\Support\Archive\Models\HasArchive;
 use Moox\Support\Audit\Models\HasAudit;
+use Moox\Support\Data\Models\HasData;
 use Moox\Support\Identity\Models\HasIdentifier;
 use Moox\Support\SoftDelete\Models\HasSoftDelete;
-use Moox\Support\Data\Models\HasData;
-use Moox\Support\Archive\Models\HasArchive;
 
 class Salutation extends Model implements TranslatableContract
 {
     use HasActive;
     use HasArchive;
-    use HasData;
     use HasAudit;
+    use HasData;
     use HasIdentifier;
     use HasSoftDelete;
     use Translatable;

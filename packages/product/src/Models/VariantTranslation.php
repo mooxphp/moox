@@ -6,9 +6,9 @@ namespace Moox\Product\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Moox\Support\Active\Models\HasActive;
 use Moox\Support\Audit\Models\HasAudit;
 use Moox\Support\Publish\Models\HasPublish;
-use Moox\Support\Active\Models\HasActive;
 use Moox\Support\SoftDelete\Models\HasSoftDelete;
 
 /**
@@ -24,9 +24,9 @@ use Moox\Support\SoftDelete\Models\HasSoftDelete;
  */
 class VariantTranslation extends Model
 {
+    use HasActive;
     use HasAudit;
     use HasPublish;
-    use HasActive;
     use HasSoftDelete;
 
     protected $table = 'variant_translations';

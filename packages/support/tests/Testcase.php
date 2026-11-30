@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Moox\Support\Tests;
 
+use Astrotomic\Translatable\TranslatableServiceProvider;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
@@ -18,11 +19,11 @@ abstract class TestCase extends OrchestraTestCase
     }
 
     protected function getPackageProviders($app): array
-{
-    return [
-        \Astrotomic\Translatable\TranslatableServiceProvider::class,
-    ];
-}
+    {
+        return [
+            TranslatableServiceProvider::class,
+        ];
+    }
 
     protected function setUpDatabase(): void
     {
@@ -49,13 +50,13 @@ abstract class TestCase extends OrchestraTestCase
         Schema::create('audit_models', function (Blueprint $table): void {
             $table->id();
             $table->string('name')->nullable();
-        
+
             $table->unsignedBigInteger('created_by_id')->nullable();
             $table->string('created_by_type')->nullable();
-        
+
             $table->unsignedBigInteger('updated_by_id')->nullable();
             $table->string('updated_by_type')->nullable();
-        
+
             $table->timestamps();
         });
         Schema::create('data_models', function (Blueprint $table): void {
@@ -64,9 +65,9 @@ abstract class TestCase extends OrchestraTestCase
             $table->timestamps();
         });
         Schema::create('external_models', function (Blueprint $table): void {
-        $table->id();
-        $table->string('external_reference')->nullable();
-        $table->text('external_info')->nullable();
+            $table->id();
+            $table->string('external_reference')->nullable();
+            $table->text('external_info')->nullable();
             $table->string('external_status')->nullable();
             $table->timestamps();
         });
@@ -104,19 +105,19 @@ abstract class TestCase extends OrchestraTestCase
             $table->unsignedBigInteger('owner_id')->nullable();
             $table->timestamps();
         });
-    
+
         Schema::create('related_models', function (Blueprint $table): void {
             $table->id();
             $table->string('name')->nullable();
             $table->timestamps();
         });
-    
+
         Schema::create('morph_owner_models', function (Blueprint $table): void {
             $table->id();
             $table->string('name')->nullable();
             $table->timestamps();
         });
-        
+
         Schema::create('soft_delete_models', function (Blueprint $table): void {
             $table->id();
             $table->string('name')->nullable();
@@ -140,7 +141,7 @@ abstract class TestCase extends OrchestraTestCase
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
-    
+
         Schema::create('product_translations', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('product_id')->constrained()->cascadeOnDelete();
@@ -155,9 +156,8 @@ abstract class TestCase extends OrchestraTestCase
             $table->timestamp('unpublished_at')->nullable();
             $table->unsignedBigInteger('unpublished_by_id')->nullable();
             $table->string('unpublished_by_type')->nullable();
-    
+
             $table->unique(['product_id', 'locale']);
         });
-
     }
 }

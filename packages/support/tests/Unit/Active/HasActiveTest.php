@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-use Moox\Support\Tests\Fixtures\ActiveModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Moox\Support\Tests\Fixtures\ActiveModel;
+
 uses(RefreshDatabase::class);
 
 it('adds the boolean cast', function () {
-    $model = new ActiveModel();
+    $model = new ActiveModel;
 
     expect($model->getCasts())
         ->toHaveKey('is_active', 'boolean');

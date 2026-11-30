@@ -56,7 +56,7 @@ class RelationTestResource
         return static::morphOwnerLabel($key);
     }
 
-    public static function ownerRecordLabelForTest(\Illuminate\Database\Eloquent\Model $owner): string
+    public static function ownerRecordLabelForTest(Model $owner): string
     {
         return static::ownerRecordLabel($owner);
     }
@@ -65,18 +65,20 @@ class RelationTestResource
     {
         return static::featureResourceName();
     }
-    public static function labelForOwner(Model $owner): ?string
-{
-    $name = $owner->getAttribute('name');
 
-    return is_string($name) && $name !== ''
-        ? $name
-        : null;
-}
-protected static function isListedBelongsTo(string $relation, mixed $configured): bool
-{
-    return $relation !== ''
-        && is_array($configured)
-        && ($configured['kind'] ?? null) === 'belongs_to';
-}
+    public static function labelForOwner(Model $owner): ?string
+    {
+        $name = $owner->getAttribute('name');
+
+        return is_string($name) && $name !== ''
+            ? $name
+            : null;
+    }
+
+    protected static function isListedBelongsTo(string $relation, mixed $configured): bool
+    {
+        return $relation !== ''
+            && is_array($configured)
+            && ($configured['kind'] ?? null) === 'belongs_to';
+    }
 }

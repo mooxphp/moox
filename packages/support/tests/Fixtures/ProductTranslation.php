@@ -10,8 +10,9 @@ use Moox\Support\Publish\Models\HasPublish;
 
 class ProductTranslation extends Model
 {
-    use HasPublish;
     use HasActive;
+    use HasPublish;
+
     protected $table = 'product_translations';
 
     protected $guarded = [];

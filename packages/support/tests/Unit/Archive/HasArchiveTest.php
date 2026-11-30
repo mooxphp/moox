@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Moox\Support\Tests\Fixtures\ArchiveModel;
 use Moox\Support\Tests\Fixtures\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+
 uses(RefreshDatabase::class);
 
 it('adds archive columns to the model', function () {
-    $model = new ArchiveModel();
+    $model = new ArchiveModel;
 
     expect($model->getCasts())
         ->toBeArray()

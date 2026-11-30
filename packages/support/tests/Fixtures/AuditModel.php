@@ -14,5 +14,6 @@ class AuditModel extends Model
     protected $table = 'audit_models';
 
     protected $guarded = [];
+
     protected $fillable = ['name'];
 }

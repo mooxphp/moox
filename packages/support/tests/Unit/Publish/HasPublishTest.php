@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Moox\Support\Tests\Fixtures\PublishModel;
 use Moox\Support\Tests\Fixtures\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+
 uses(RefreshDatabase::class);
 
 it('registers publish casts', function () {

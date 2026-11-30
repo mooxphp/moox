@@ -7,20 +7,20 @@ namespace Moox\Department\Models;
 use Illuminate\Database\Eloquent\Model;
 use Moox\Core\Traits\Relations\HasRelations;
 use Moox\Support\Active\Models\HasActive;
+use Moox\Support\Archive\Models\HasArchive;
 use Moox\Support\Audit\Models\HasAudit;
+use Moox\Support\Data\Models\HasData;
+use Moox\Support\External\Models\HasExternal;
 use Moox\Support\Identity\Models\HasIdentifier;
 use Moox\Support\SoftDelete\Models\HasSoftDelete;
-use Moox\Support\External\Models\HasExternal;
-use Moox\Support\Data\Models\HasData;
-use Moox\Support\Archive\Models\HasArchive;
 
 class Department extends Model
 {
     use HasActive;
     use HasArchive;
+    use HasAudit;
     use HasData;
     use HasExternal;
-    use HasAudit;
     use HasIdentifier;
     use HasRelations;
     use HasSoftDelete;

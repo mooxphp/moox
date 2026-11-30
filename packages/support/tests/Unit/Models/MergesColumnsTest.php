@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-use Moox\Support\Tests\Fixtures\MergesColumnsModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Moox\Support\Tests\Fixtures\MergesColumnsModel;
+
 uses(RefreshDatabase::class);
 
 it('merges fillable columns', function () {
@@ -58,4 +59,3 @@ it('does not remove existing fillable columns or casts', function () {
         ->toHaveKey('enabled', 'boolean')
         ->toHaveKey('data', 'array');
 });
-

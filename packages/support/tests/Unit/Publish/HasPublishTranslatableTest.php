@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Moox\Support\Tests\Fixtures\Product;
 

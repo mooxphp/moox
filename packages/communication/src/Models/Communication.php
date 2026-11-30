@@ -12,17 +12,17 @@ use Moox\Communication\Support\CommunicationValueValidator;
 use Moox\Core\Traits\Relations\HasRelations;
 use Moox\Support\Active\Models\HasActive;
 use Moox\Support\Audit\Models\HasAudit;
+use Moox\Support\Data\Models\HasData;
+use Moox\Support\External\Models\HasExternal;
 use Moox\Support\Identity\Models\HasIdentifier;
 use Moox\Support\SoftDelete\Models\HasSoftDelete;
-use Moox\Support\External\Models\HasExternal;
-use Moox\Support\Data\Models\HasData;
 
 class Communication extends Model
 {
     use HasActive;
+    use HasAudit;
     use HasData;
     use HasExternal;
-    use HasAudit;
     use HasIdentifier;
     use HasRelations;
     use HasSoftDelete;

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Moox\Support\Tests\Fixtures\IdentifierModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-uses(RefreshDatabase::class);
+use Moox\Support\Tests\Fixtures\IdentifierModel;
 
+uses(RefreshDatabase::class);
 
 it('generates a ulid and uuid when creating a model', function () {
     $model = IdentifierModel::create();

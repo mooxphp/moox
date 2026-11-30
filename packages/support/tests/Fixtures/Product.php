@@ -12,7 +12,6 @@ use Moox\Support\Publish\Models\HasPublish;
 
 class Product extends Model implements TranslatableContract
 {
-    
     use HasActive;
     use HasPublish;
     use Translatable;

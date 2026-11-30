@@ -12,13 +12,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Validation\ValidationException;
+use Moox\Builder\Concerns\InteractsWithTranslatedCustomFields;
 use Moox\Core\Traits\Relations\HasRelations;
 use Moox\Media\Models\Media;
 use Moox\Media\Traits\HasMediaUsable;
 use Moox\Product\Database\Factories\ProductFactory;
 use Moox\Product\Enums\ProductType;
 use Moox\Support\Active\Models\HasActive;
-use Moox\Builder\Concerns\InteractsWithTranslatedCustomFields;
 use Moox\Support\Archive\Models\HasArchive;
 use Moox\Support\Audit\Models\HasAudit;
 use Moox\Support\Data\Models\HasData;
@@ -56,21 +56,21 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
  */
 class Product extends Model implements HasMedia, TranslatableContract
 {
-    /** @use HasFactory<ProductFactory> */
-    use HasFactory;
-
     use HasActive;
+
     use HasArchive;
     use HasAudit;
     use HasData;
     use HasExternal;
+    /** @use HasFactory<ProductFactory> */
+    use HasFactory;
     use HasIdentifier;
     use HasMediaUsable;
     use HasPublish;
     use HasRelations;
     use HasSoftDelete;
-    use InteractsWithTranslatedCustomFields;
     use InteractsWithMedia;
+    use InteractsWithTranslatedCustomFields;
 
     protected $table = 'products';
 
@@ -113,6 +113,7 @@ class Product extends Model implements HasMedia, TranslatableContract
     {
         return 'product';
     }
+
     protected static function booted(): void
     {
         static::saving(function (Product $product): void {
@@ -311,5 +312,4 @@ class Product extends Model implements HasMedia, TranslatableContract
             $current = is_int($next) ? $next : (is_string($next) && ctype_digit($next) ? (int) $next : null);
         }
     }
-
 }

@@ -16,9 +16,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Builder;
@@ -59,8 +57,8 @@ class ProductCategoryResource extends Resource
     use HasPublishForm;
     use HasResourceRelations;
     use HasSoftDeleteForm;
-    use HasTitleForm;
     use HasTitleDescriptionForm;
+    use HasTitleForm;
 
     protected static ?string $model = ProductCategory::class;
 

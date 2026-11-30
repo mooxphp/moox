@@ -3,8 +3,7 @@
 declare(strict_types=1);
 
 return [
-  'forms' => 
-  [
-    'relation' => 'Beziehung',
-  ],
+    'forms' => [
+        'relation' => 'Beziehung',
+    ],
 ];

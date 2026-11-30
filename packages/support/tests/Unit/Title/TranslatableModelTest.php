@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Astrotomic\Translatable\Translatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\App;
 use Moox\Support\Tests\Fixtures\Product;
@@ -17,7 +18,7 @@ it('implements the translatable contract', function (): void {
 
 it('uses the translatable trait', function (): void {
     expect(class_uses_recursive(Product::class))
-        ->toContain(Astrotomic\Translatable\Translatable::class);
+        ->toContain(Translatable::class);
 });
 
 it('defines the translated attributes', function (): void {
@@ -101,7 +102,6 @@ it('stores different translations independently', function (): void {
     ] as $locale) {
         expect($product->translate($locale)->title)
             ->toBe("Title {$locale}");
-            
     }
 
     expect($product->translations)->toHaveCount(7);

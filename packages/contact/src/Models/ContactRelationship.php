@@ -6,17 +6,17 @@ namespace Moox\Contact\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Moox\Core\Traits\Relations\HasRelations;
+use Moox\Support\Archive\Models\HasArchive;
 use Moox\Support\Audit\Models\HasAudit;
+use Moox\Support\Data\Models\HasData;
+use Moox\Support\External\Models\HasExternal;
 use Moox\Support\Identity\Models\HasIdentifier;
 use Moox\Support\SoftDelete\Models\HasSoftDelete;
-use Moox\Support\External\Models\HasExternal;
-use Moox\Support\Data\Models\HasData;
-use Moox\Support\Archive\Models\HasArchive;
 
 class ContactRelationship extends Model
 {
-    use HasAudit;
     use HasArchive;
+    use HasAudit;
     use HasData;
     use HasExternal;
     use HasIdentifier;

@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-use Moox\Support\Tests\Fixtures\ExternalModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Moox\Support\Tests\Fixtures\ExternalModel;
+
 uses(RefreshDatabase::class);
 
 it('registers the external columns', function () {

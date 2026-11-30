@@ -19,7 +19,8 @@ final class EvidentLegalFormIndex
     private function __construct(
         private array $byCountry,
         private array $global,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array<string, int>  $legalFormIdsByCountryAndCode  Keys are "DE|2HBR".

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Moox\Support\Publish\Models;
 
+use Astrotomic\Translatable\Contracts\Translatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
-use Moox\Support\Publish\Exceptions\PublishException;
 use Moox\Support\Models\MergesColumns;
+use Moox\Support\Publish\Exceptions\PublishException;
 
 trait HasPublish
 {
@@ -34,19 +35,20 @@ trait HasPublish
             ],
         );
     }
+
     public function publish(): bool
     {
-        if ($this instanceof \Astrotomic\Translatable\Contracts\Translatable) {
+        if ($this instanceof Translatable) {
             if (! $this->translations()->published()->exists()) {
                 $translation = $this->translateOrDefault()
                     ?? $this->translateOrNew();
-    
+
                 $translation->publish();
             }
         }
-    
+
         $user = Auth::user();
-    
+
         return $this->forceFill([
             'published_at' => now(),
             'published_by_id' => $user?->getAuthIdentifier(),
@@ -56,11 +58,12 @@ trait HasPublish
             'unpublished_by_type' => null,
         ])->save();
     }
+
     public function unpublish(): bool
     {
         if (method_exists($this, 'getTranslationParent')) {
             $parent = $this->getTranslationParent();
-    
+
             if (
                 $parent !== null
                 && $parent->isPublished()
@@ -75,15 +78,16 @@ trait HasPublish
                 );
             }
         }
-    
+
         $user = Auth::user();
-    
+
         return $this->forceFill([
             'unpublished_at' => now(),
             'unpublished_by_id' => $user?->getAuthIdentifier(),
             'unpublished_by_type' => $user?->getMorphClass(),
         ])->save();
     }
+
     public function isPublished(): bool
     {
         return $this->published_at !== null
