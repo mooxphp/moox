@@ -306,8 +306,10 @@ return [
     'action_confirm' => 'Confirm invoice',
     'action_confirm_with_attention' => 'Confirm invoice (:count fields need attention)',
     'action_confirm_modal_heading' => 'Confirm invoice',
-    'action_confirm_modal_description' => 'By confirming, you attest that all fields on this invoice are correct. This step cannot be undone.',
-    'action_confirm_modal_description_with_versions' => 'You confirm version :version as the valid document. :count older version(s) with the same number are kept but no longer marked as current.',
+    'action_confirm_modal_description' => 'By confirming, you attest that all fields on this invoice are correct. '
+        .'This step cannot be undone.',
+    'action_confirm_modal_description_with_versions' => 'You confirm version :version as the valid document. '
+        .':count older version(s) with the same number are kept but no longer marked as current.',
     'action_confirm_submit' => 'Yes, confirm',
     'document_version' => 'Version',
     'document_version_label' => 'v:version',
@@ -318,23 +320,31 @@ return [
     'action_start_review_edit' => 'Edit',
     'action_finish_review_edit' => 'Finish editing',
     'action_finish_review_edit_modal_heading' => 'Finish editing?',
-    'action_finish_review_edit_modal_description' => 'The customer match and the field checks run again. If you changed anything, the e-invoice is also regenerated and validated again. A manually set customer is kept. If the document was already confirmed, it must be confirmed again. Approval is possible once validation has passed.',
+    'action_finish_review_edit_modal_description' => 'The customer match and the field checks run again. '
+        .'If you changed anything, the e-invoice is also regenerated and validated again. '
+        .'A manually set customer is kept. If the document was already confirmed, it must be confirmed again. '
+        .'Approval is possible once validation has passed.',
     'action_finish_review_edit_submit' => 'Finish and re-check',
     'review_mode_title' => 'Editing',
-    'review_mode_hint' => 'Correct values to what the source document says. Each field is saved on its own; the checks run again when you finish editing.',
+    'review_mode_hint' => 'Correct values to what the source document says. Each field is saved on its own; '
+        .'the checks run again when you finish editing.',
     'review_no_customer' => 'Not assigned',
     'review_change_customer' => 'Change customer',
-    'review_change_customer_description' => 'Choose the customer this document belongs to. The master-data suggestions follow the new customer; values already on the document are kept.',
+    'review_change_customer_description' => 'Choose the customer this document belongs to. '
+        .'The master-data suggestions follow the new customer; values already on the document are kept.',
     'review_edit_field' => 'Edit field',
-    'review_edit_description' => 'Enter what the source document says. The value is changed on this document only, never in master data.',
+    'review_edit_description' => 'Enter what the source document says. '
+        .'The value is changed on this document only, never in master data.',
     'review_edit_submit' => 'Save field',
     'review_note' => 'Note',
     'review_note_hint' => 'Optional, e.g. why the parser got it wrong.',
-    'review_master_data_hint' => 'Suggestions come from the master data of the assigned customer. You can also enter a value that is not in the list.',
+    'review_master_data_hint' => 'Suggestions come from the master data of the assigned customer. '
+        .'You can also enter a value that is not in the list.',
     'review_master_data_none' => 'The assigned customer has no master-data value for this field.',
     'review_master_data_address' => 'Address from master data',
     'review_master_data_address_hint' => 'Fills the fields below with an address of the assigned customer.',
-    'review_master_data_address_strict_hint' => 'Choose an address of the assigned customer. Leave empty to clear the address.',
+    'review_master_data_address_strict_hint' => 'Choose an address of the assigned customer. '
+        .'Leave empty to clear the address.',
     'review_recipient_inbox_hint' => 'Leave empty to deliver to the inbox address :email.',
     'review_not_in_master_data' => 'Not in the master data of the assigned customer — please check.',
     'review_corrected_parsed' => 'Corrected. Parsed value: :value',
@@ -358,7 +368,8 @@ return [
     'approval_blocked_prefix' => 'Approval not possible yet:',
     'approval_blocked' => [
         'pipeline_running' => 'The e-invoice is being regenerated and validated.',
-        'artifact_failed' => 'Generating or validating the e-invoice failed. Correct the document and finish editing to try again.',
+        'artifact_failed' => 'Generating or validating the e-invoice failed. '
+            .'Correct the document and finish editing to try again.',
         'artifact_not_validated' => 'The e-invoice has not been validated yet.',
         'human_review_required' => 'Correct these fields or confirm the document:',
         'credit_note_negative_total' => 'The credit note has a negative total.',
@@ -367,29 +378,37 @@ return [
     'review_fields_to_check' => 'Fields to review:',
     'review_not_editable' => [
         'not_configured' => 'Not editable: this field is not in the configured correctable set.',
-        'not_audited' => 'Not editable: this field is not recorded in the audit log, so its parsed value could not be kept.',
+        'not_audited' => 'Not editable: this field is not recorded in the audit log, '
+            .'so its parsed value could not be kept.',
         'unknown_key' => 'Not editable: the document has no such value.',
         'unknown_field' => 'Not editable in review.',
-        'no_charge_row' => 'Not editable: the document has no such charge or allowance. Adding one is not supported in review.',
+        'no_charge_row' => 'Not editable: the document has no such charge or allowance. '
+            .'Adding one is not supported in review.',
         'several_charges' => 'Sum of several charges: correct the single charges below.',
         'document_level' => 'Not editable here: this is a document-level value — correct it under Amounts.',
-        'not_classifiable' => 'Not editable: only the configured credit note and corrected invoice types can be switched.',
+        'not_classifiable' => 'Not editable: only the configured credit note and '
+            .'corrected invoice types can be switched.',
     ],
 
     // Notifications
     'notification_confirmed_title' => 'Invoice confirmed',
     'notification_confirmed_body' => 'The invoice was marked as manually reviewed.',
-    'notification_confirmed_body_with_versions' => 'Version :version is now current. :count previous current version(s) remain stored as older versions.',
+    'notification_confirmed_body_with_versions' => 'Version :version is now current. '
+        .':count previous current version(s) remain stored as older versions.',
     'notification_confirm_failed_title' => 'Confirmation not possible',
     'notification_confirm_failed_body' => 'The invoice is not in status "Automatically pre-reviewed".',
-    'notification_confirm_failed_missing_must_body' => 'Confirmation is not possible because required fields are missing: :fields.',
+    'notification_confirm_failed_missing_must_body' => 'Confirmation is not possible because required fields '
+        .'are missing: :fields.',
     'notification_attribution_updated_title' => 'Attribution updated',
     'notification_attribution_updated_body' => 'The document attribution was saved as a manual match.',
     'notification_review_finished_title' => 'Editing finished',
-    'notification_review_finished_body' => 'The customer match and the field checks ran again. The e-invoice is being regenerated and validated; the status is shown on this page.',
-    'notification_review_finished_unchanged_body' => 'The customer match and the field checks ran again. Nothing was changed, so the e-invoice was not regenerated.',
+    'notification_review_finished_body' => 'The customer match and the field checks ran again. '
+        .'The e-invoice is being regenerated and validated; the status is shown on this page.',
+    'notification_review_finished_unchanged_body' => 'The customer match and the field checks ran again. '
+        .'Nothing was changed, so the e-invoice was not regenerated.',
     'notification_review_finish_failed_title' => 'Re-check not started',
-    'notification_review_finish_failed_body' => 'Matching, regeneration and validation could not be started for this document.',
+    'notification_review_finish_failed_body' => 'Matching, regeneration and validation could not be started '
+        .'for this document.',
     'notification_review_saved_title' => 'Field saved',
     'notification_review_unchanged_title' => 'No change',
     'notification_review_save_failed_title' => 'Field not saved',
@@ -412,9 +431,11 @@ return [
     'notification_bulk_upload_title' => 'Bulk upload received',
     'notification_bulk_upload_body' => ':created created, :failed failed. Processing continues in the background.',
     'notification_identical_duplicate_title' => 'Identical file detected',
-    'notification_identical_duplicate_body' => 'An identical file for document :number already exists. No new version was created.',
+    'notification_identical_duplicate_body' => 'An identical file for document :number already exists. '
+        .'No new version was created.',
     'notification_foreign_upload_title' => 'Foreign document: no e-invoice',
-    'notification_foreign_upload_body' => 'Document :number (:country) is a foreign document. No e-invoice is created. Send the original PDF the usual way.',
+    'notification_foreign_upload_body' => 'Document :number (:country) is a foreign document. '
+        .'No e-invoice is created. Send the original PDF the usual way.',
 
     // Downloads & preview
     'download_zugferd_pdf' => 'ZUGFeRD PDF',
@@ -483,7 +504,8 @@ return [
         .'and name — please compare name and address with the PDF.',
     'hint_review_master_data_unavailable' => 'Master data could not be consulted — please check the value.',
     'hint_review_unrecognized' => 'Printed as “:printed”, which was not recognised as a value — please check.',
-    'hint_review_printed_differs_from_config' => 'Printed as “:printed”, which differs from the configured seller data — please check.',
+    'hint_review_printed_differs_from_config' => 'Printed as “:printed”, which differs from the configured '
+        .'seller data — please check.',
     'hint_review_paid_amount_exceeds_gross' => 'The paid amount exceeds the gross amount or has the opposite sign '
         .'— please check.',
     'hint_review_unknown_country_code' => '“:printed” is not a known ISO country code — please check.',
@@ -557,7 +579,9 @@ return [
     'activity_escalation_level' => 'Escalation level',
     'action_redispatch_delivery' => 'Re-dispatch',
     'action_redispatch_delivery_modal_heading' => 'Re-dispatch document',
-    'action_redispatch_delivery_modal_description' => 'Choose which configured channels to queue again. Previous attempts are kept. Mail goes to the usual recipients unless you enter a different recipient for this run.',
+    'action_redispatch_delivery_modal_description' => 'Choose which configured channels to queue again. '
+        .'Previous attempts are kept. Mail goes to the usual recipients unless you enter a different '
+        .'recipient for this run.',
     'notification_redispatch_success_title' => 'Delivery queued',
     'notification_redispatch_success_body' => 'The document was queued for delivery.',
     'redispatch_channels' => 'Channels',
@@ -569,7 +593,8 @@ return [
     'redispatch_override_no_resolved_recipient' => 'no resolved recipient',
     'redispatch_recipient_override' => 'Different recipient',
     'redispatch_recipient_override_placeholder' => 'Add e-mail address',
-    'redispatch_recipient_override_hint' => 'Only for this run; master data stays unchanged. Leave empty to send to: :recipients',
+    'redispatch_recipient_override_hint' => 'Only for this run; master data stays unchanged. '
+        .'Leave empty to send to: :recipients',
     // Ignored documents
     'tab_ignored_foreign' => 'Foreign',
     'tab_ignored_before_cutoff' => 'Before cutoff',
