@@ -22,10 +22,12 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Moox\Connect\Filament\Resources\ApiEndpointResource\Pages;
 use Moox\Connect\Filament\Resources\ApiEndpointResource\RelationManagers\ApiImportRecordsRelationManager;
+use Moox\Connect\Jobs\PurgeEndpointImportRecordsJob;
 use Moox\Connect\Jobs\RunDetailForListJob;
 use Moox\Connect\Jobs\RunEndpointJob;
 use Moox\Connect\Models\ApiEndpoint;
 use Moox\Connect\Models\ApiImportRecord;
+use Moox\Connect\Support\JobStatusManager;
 use Moox\Core\Entities\Items\Item\BaseItemResource;
 
 class ApiEndpointResource extends BaseItemResource
@@ -223,6 +225,22 @@ class ApiEndpointResource extends BaseItemResource
                             ->success()
                             ->send();
                     }),
+                Action::make('purgeImportRecords')
+                    ->label('Purge records')
+                    ->icon('heroicon-o-trash')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalHeading('Import-Records löschen?')
+                    ->modalDescription('Löscht alle Import-Records und Payload-Chunks dieses Endpoints unwiderruflich. Der Job läuft auf der Queue default.')
+                    ->action(function (ApiEndpoint $record): void {
+                        static::dispatchPurgeImportRecords($record);
+
+                        Notification::make()
+                            ->title('Purge gestartet')
+                            ->body("Endpoint #{$record->getKey()}: Löschen läuft auf der Queue default.")
+                            ->success()
+                            ->send();
+                    }),
             ])
             ->bulkActions([...static::getBulkActions()])
             ->filters([
@@ -318,6 +336,15 @@ class ApiEndpointResource extends BaseItemResource
                     ->placeholder(__('core::core.filter').' Status')
                     ->options(__('connect::enums/status')),
             ]);
+    }
+
+    protected static function dispatchPurgeImportRecords(ApiEndpoint $endpoint): void
+    {
+        $statuses = app(JobStatusManager::class);
+        $statusJobId = (string) str()->uuid();
+        $statuses->create($statusJobId);
+
+        PurgeEndpointImportRecordsJob::dispatch((int) $endpoint->getKey(), $statusJobId);
     }
 
     protected static function canRunEndpoint(ApiEndpoint $endpoint): bool

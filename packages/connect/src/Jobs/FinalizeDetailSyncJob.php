@@ -12,7 +12,6 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Bus;
 use Moox\Connect\Models\ApiEndpoint;
 use Moox\Connect\Models\ApiLog;
-use Moox\Connect\Support\EndpointListToDetailOrchestrator;
 use Moox\Connect\Traits\ConfiguresConnectQueue;
 
 final class FinalizeDetailSyncJob implements ShouldQueue
@@ -36,7 +35,7 @@ final class FinalizeDetailSyncJob implements ShouldQueue
         $this->configureConnectQueue('finalize_detail', $this->detailEndpointId);
     }
 
-    public function handle(EndpointListToDetailOrchestrator $orchestrator): void
+    public function handle(): void
     {
         $batch = Bus::findBatch($this->batchId);
 
@@ -74,7 +73,11 @@ final class FinalizeDetailSyncJob implements ShouldQueue
             return;
         }
 
-        $orchestrator->pruneMissingDetailRecords($endpoint, $this->seenKeysByScope);
+        PruneMissingDetailRecordsJob::dispatch(
+            $this->detailEndpointId,
+            $this->seenKeysByScope,
+            $this->batchId,
+        );
 
         ApiLog::create([
             'api_connection_id' => $endpoint->api_connection_id,
@@ -86,10 +89,10 @@ final class FinalizeDetailSyncJob implements ShouldQueue
                 'batch_id' => $this->batchId,
             ],
             'response_data' => [
-                'event' => 'detail_sync_prune_completed',
+                'event' => 'detail_sync_prune_queued',
                 'scopes' => count($this->seenKeysByScope),
             ],
-            'status_code' => '200',
+            'status_code' => '202',
             'error_message' => null,
         ]);
     }

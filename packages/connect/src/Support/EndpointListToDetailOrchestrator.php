@@ -350,7 +350,25 @@ class EndpointListToDetailOrchestrator
                 $query->where('sync_scope_hash', $scopeKey);
             }
 
-            $query->whereNotIn('external_key', $keys)->delete();
+            $seen = array_fill_keys($keys, true);
+
+            $query->select(['id', 'external_key'])
+                ->orderBy('id')
+                ->chunkById(200, function ($records) use ($seen): void {
+                    $ids = [];
+
+                    foreach ($records as $record) {
+                        if (! isset($seen[(string) $record->external_key])) {
+                            $ids[] = $record->id;
+                        }
+                    }
+
+                    if ($ids === []) {
+                        return;
+                    }
+
+                    ApiImportRecord::query()->whereIn('id', $ids)->delete();
+                });
         }
     }
 
