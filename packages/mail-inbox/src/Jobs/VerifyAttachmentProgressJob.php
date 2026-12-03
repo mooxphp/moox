@@ -14,6 +14,7 @@ use Moox\MailInbox\Enums\InboxAttachmentProcessingStatus;
 use Moox\MailInbox\Enums\SettlementOutcome;
 use Moox\MailInbox\InboxDriverManager;
 use Moox\MailInbox\Models\InboxAttachment;
+use Moox\MailInbox\Support\MailInboxQueue;
 
 class VerifyAttachmentProgressJob implements ShouldQueue
 {
@@ -27,6 +28,7 @@ class VerifyAttachmentProgressJob implements ShouldQueue
     public function __construct(
         public int $attachmentId,
     ) {
+        $this->onQueue(MailInboxQueue::name());
     }
 
     public function handle(InboxDriverManager $drivers): void

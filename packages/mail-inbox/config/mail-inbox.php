@@ -38,6 +38,18 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Queue
+    |--------------------------------------------------------------------------
+    |
+    | Queue name for all mail-inbox jobs (fetch, store attachments, parse,
+    | verify, failure handling). Workers must listen on it. Defaults to
+    | "default", so existing workers keep running the jobs.
+    |
+    */
+    'queue' => env('MAIL_INBOX_QUEUE', 'default'),
+
     'poll_interval' => env('MAIL_INBOX_POLL_INTERVAL', 5),
 
     'delta_max_pages_per_poll' => (int) env('MAIL_INBOX_DELTA_MAX_PAGES_PER_POLL', 50),

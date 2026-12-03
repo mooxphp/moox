@@ -92,6 +92,12 @@ The sync-state table stores an opaque cursor (`delta_link`), a `driver` column, 
 
 When a driver rejects a stored cursor as expired, `FetchMailsJob` clears it and starts a fresh sync. That reset is bounded by `cursor_reset_max_per_run` (default `1`). Repeated resets within `cursor_reset_warning_minutes` (default `60`) are logged as a warning.
 
+### Queue
+
+All pipeline jobs (`FetchMailsJob`, `StoreAttachmentsJob`, `ParsePdfJob`, `VerifyAttachmentProgressJob`, `HandleFailedJob`) run on one queue, set in `mail-inbox.queue` (env `MAIL_INBOX_QUEUE`, default `default`). Only the queue name is configurable, not connection, timeout or tries.
+
+To separate them, set a name, for example `MAIL_INBOX_QUEUE=mail-inbox`, and make a worker listen on it, for example `php artisan queue:work --queue=mail-inbox`; otherwise the jobs stay pending. An empty value uses the connection's default queue. A published `config/mail-inbox.php` without the `queue` key keeps working with the package default.
+
 ### Filament operator UI
 
 When Filament is installed, register `Moox\MailInbox\Plugins\MailInboxPlugin` on your panel (the Moox installer can do this automatically). The plugin adds two readonly resources:
