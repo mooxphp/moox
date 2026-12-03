@@ -7,6 +7,7 @@
 - **Breaking:** PHP namespace corrected from `Moox\Msgraph` to `Moox\MsGraph` (ADR casing).
 - `GraphDeltaFetcher::fetch()` returns a **single** Graph delta page; per-run page budget moved to `moox/mail-inbox` (`delta_max_pages_per_poll`). Removed `msgraph.mail.delta_max_pages_per_poll`.
 - `CursorHostGuard` raises `InvalidSyncCursorException` with `$rejectedHost` so a tampered cursor is recoverable via the inbox reset path.
+- `moox/mail-inbox` is now optional (moved from `require` to `suggest`): install it only for the Graph inbox driver; the outbound `microsoftgraph` transport works without it.
 
 ### Added
 

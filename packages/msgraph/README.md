@@ -44,6 +44,10 @@ php artisan moox:install
 
 Learn more about the [Moox Installer or common requirements](https://moox.org/docs/getting-started/installation).
 
+### Requirements
+
+`moox/mail-inbox` is optional. Install it only if you use the Graph inbox driver (Exchange Online mailboxes). Sending mail through the `microsoftgraph` transport (and the default `msgraph` mailer) works without it.
+
 ## Screenshot
 ![Moox Msgraph screenshot](screenshot/main.jpg)
 
