@@ -14,6 +14,7 @@ use Moox\EBilling\Enums\EBillingAttachmentProcessingStatus;
 use Moox\EBilling\Models\EbillingDocument;
 use Moox\EBilling\Services\EBilling;
 use Moox\EBilling\Support\DocumentClassification;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\EBilling\Support\SourceContentHasher;
 use Moox\Jobs\Traits\JobProgress;
 use Moox\MailInbox\Enums\InboxAttachmentProcessingStatus;
@@ -42,6 +43,7 @@ final class StoreBillDataJob implements ShouldQueue
     public function __construct(
         public string $ebillingDocumentId,
     ) {
+        $this->onQueue(EBillingQueues::processing());
     }
 
     public function handle(EBilling $eBilling): void

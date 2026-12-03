@@ -1610,6 +1610,32 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Queues
+    |--------------------------------------------------------------------------
+    |
+    | Queue names for the e-billing jobs. Workers must listen on every name
+    | used here, otherwise jobs stay pending.
+    |
+    | processing: StoreBillDataJob, FilterForeignInvoiceJob, RecheckMasterDataJob
+    | validation: GenerateArtifactJob, ValidateArtifactJob
+    | delivery: DispatchDocumentJob
+    | notifications: NotifyDocumentsNeedReviewJob, FlushReviewNotificationBatchJob,
+    |                ScanOverdueApprovalEscalationJob
+    |
+    | All groups default to "default", so existing workers keep running every
+    | job. Point a group at its own name to give it a separate worker.
+    |
+    */
+
+    'queues' => [
+        'processing' => env('EBILLING_QUEUE_PROCESSING', 'default'),
+        'validation' => env('EBILLING_QUEUE_VALIDATION', 'default'),
+        'delivery' => env('EBILLING_QUEUE_DELIVERY', 'default'),
+        'notifications' => env('EBILLING_QUEUE_NOTIFICATIONS', 'default'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Delivery dispatch
     |--------------------------------------------------------------------------
     |

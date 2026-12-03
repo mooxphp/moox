@@ -27,6 +27,7 @@ use Moox\EBilling\Models\EbillingDocument;
 use Moox\EBilling\Services\InboxMessagePipelineFinalizer;
 use Moox\EBilling\Support\ArtifactValidationPersister;
 use Moox\EBilling\Support\EBillingArtifactNaming;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\Jobs\Traits\JobProgress;
 use Moox\KositValidator\Actions\RecordKositValidation;
 use Moox\KositValidator\DTOs\KositResult;
@@ -59,6 +60,7 @@ class ValidateArtifactJob implements ShouldQueue
     public function __construct(
         public string $ebillingDocumentId,
     ) {
+        $this->onQueue(EBillingQueues::validation());
     }
 
     public function handle(

@@ -109,6 +109,21 @@ Published as `config/e-billing.php`.
 | `delivery` | Dispatch: `enabled`, `mailer` (optional mailer name), `recipients` (`mail_source` / `manual_upload` strategies), `channels` (FQCN list) |
 | `morph_relations` | Morph pivot config for KoSIT and veraPDF validations (`kosit_validatables`, `verapdf_validatables`) |
 
+### Queues
+
+The pipeline jobs run on the queues named in `e-billing.queues`. Every group defaults to `default`, so nothing changes until you set a name:
+
+| Key | Env variable | Default | Jobs |
+| --- | --- | --- | --- |
+| `queues.processing` | `EBILLING_QUEUE_PROCESSING` | `default` | `StoreBillDataJob`, `FilterForeignInvoiceJob`, `RecheckMasterDataJob` |
+| `queues.validation` | `EBILLING_QUEUE_VALIDATION` | `default` | `GenerateArtifactJob`, `ValidateArtifactJob` |
+| `queues.delivery` | `EBILLING_QUEUE_DELIVERY` | `default` | `DispatchDocumentJob` |
+| `queues.notifications` | `EBILLING_QUEUE_NOTIFICATIONS` | `default` | `NotifyDocumentsNeedReviewJob`, `FlushReviewNotificationBatchJob`, `ScanOverdueApprovalEscalationJob` |
+
+To separate a group, point it at its own name and make a worker listen on it, for example `EBILLING_QUEUE_VALIDATION=e-billing-validation` and `php artisan queue:work --queue=e-billing-validation,default`. Jobs on a queue without a worker stay pending. An empty value uses the connection's default queue. Only the queue name is configurable, not connection, timeout or tries. Read the names through `Moox\EBilling\Support\EBillingQueues::processing()`, `validation()`, `delivery()` and `notifications()`.
+
+A published `config/e-billing.php` without the `queues` key keeps working with the package defaults.
+
 ### Environment variables
 
 Mailbox credentials, driver registration, and folder names belong to `moox/mail-inbox` and your inbox driver package (for example `moox/msgraph` — foreign invoices settle as `SettlementOutcome::Ignored`, folder `msgraph.mail.folders.ignored` / `MSGRAPH_MAIL_IGNORED_FOLDER`).
