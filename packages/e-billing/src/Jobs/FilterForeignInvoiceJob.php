@@ -18,6 +18,7 @@ use Moox\EBilling\Enums\ForeignDisposition;
 use Moox\EBilling\Enums\InvoiceOriginRule;
 use Moox\EBilling\Models\EbillingDocument;
 use Moox\EBilling\Models\UploadedPdfSource;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\EBilling\Support\ForeignInvoiceClassifier;
 use Moox\EBilling\Support\ForeignUploadNotifier;
 use Moox\EBilling\Support\IntakeCutoff;
@@ -57,6 +58,7 @@ final class FilterForeignInvoiceJob implements ShouldQueue
     public function __construct(
         public string $ebillingDocumentId,
     ) {
+        $this->onQueue(EBillingQueues::processing());
     }
 
     public function handle(

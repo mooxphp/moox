@@ -12,6 +12,7 @@ use Moox\EBilling\Actions\RevalidateDocumentAction;
 use Moox\EBilling\Actions\ScheduleMasterDataRecheckAction;
 use Moox\EBilling\Actions\TryAutoApproveDocumentAction;
 use Moox\EBilling\Models\EbillingDocument;
+use Moox\EBilling\Support\EBillingQueues;
 
 /**
  * Regenerates a document whose master-data recheck is due (ADR 0023), through the revalidate path so review
@@ -31,6 +32,7 @@ final class RecheckMasterDataJob implements ShouldQueue
         public string $ebillingDocumentId,
         public int $attempt,
     ) {
+        $this->onQueue(EBillingQueues::processing());
     }
 
     public function handle(

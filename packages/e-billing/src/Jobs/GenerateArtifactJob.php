@@ -35,6 +35,7 @@ use Moox\EBilling\Support\ConfiguredEn16931CodeResolver;
 use Moox\EBilling\Support\DocumentTypeCodeResolver;
 use Moox\EBilling\Support\EBillingArtifactNaming;
 use Moox\EBilling\Support\EBillingFormatResolver;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\EBilling\Support\InvoiceNumberDuplicateChecker;
 use Moox\EBilling\Support\SourceContentHasher;
 use Moox\Invoice\Models\Invoice;
@@ -62,6 +63,7 @@ class GenerateArtifactJob implements ShouldQueue
     public function __construct(
         public string $ebillingDocumentId,
     ) {
+        $this->onQueue(EBillingQueues::validation());
     }
 
     public function handle(

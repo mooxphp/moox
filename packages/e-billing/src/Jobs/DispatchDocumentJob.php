@@ -12,6 +12,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Moox\EBilling\Actions\DispatchDocumentAction;
 use Moox\EBilling\Models\EbillingDocument;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\Jobs\Traits\JobProgress;
 use Throwable;
 
@@ -41,6 +42,7 @@ final class DispatchDocumentJob implements ShouldQueue
         public ?array $channelKeys = null,
         public ?array $recipientOverride = null,
     ) {
+        $this->onQueue(EBillingQueues::delivery());
     }
 
     public function handle(DispatchDocumentAction $action): void

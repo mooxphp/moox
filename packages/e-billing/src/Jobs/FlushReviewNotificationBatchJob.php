@@ -11,6 +11,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\EBilling\Support\ReviewNotificationCache;
 use Moox\EBilling\Support\ReviewNotificationDispatcher;
 use Moox\Jobs\Traits\JobProgress;
@@ -37,6 +38,11 @@ final class FlushReviewNotificationBatchJob implements ShouldQueue
      * @var list<int>
      */
     public array $backoff = [60, 300];
+
+    public function __construct()
+    {
+        $this->onQueue(EBillingQueues::notifications());
+    }
 
     public function handle(): void
     {

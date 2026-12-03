@@ -19,6 +19,7 @@ use Moox\EBilling\Contracts\ReviewNotificationStrategyInterface;
 use Moox\EBilling\Enums\DocumentApprovalStatus;
 use Moox\EBilling\Models\EbillingDocument;
 use Moox\EBilling\Support\ApprovalEscalation;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\EBilling\Support\ReviewNotificationCache;
 use Moox\EBilling\Support\ReviewNotificationDispatcher;
 use Moox\Jobs\Traits\JobProgress;
@@ -47,6 +48,11 @@ final class ScanOverdueApprovalEscalationJob implements ShouldBeUnique, ShouldQu
     public array $backoff = [60, 300];
 
     public int $uniqueFor = 300;
+
+    public function __construct()
+    {
+        $this->onQueue(EBillingQueues::notifications());
+    }
 
     public function uniqueId(): string
     {

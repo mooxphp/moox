@@ -10,6 +10,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Moox\EBilling\Support\EBillingQueues;
 use Moox\Jobs\Traits\JobProgress;
 use Throwable;
 
@@ -41,6 +42,7 @@ final class NotifyDocumentsNeedReviewJob implements ShouldQueue
     public function __construct(
         public array $documents,
     ) {
+        $this->onQueue(EBillingQueues::notifications());
     }
 
     public function handle(): void
