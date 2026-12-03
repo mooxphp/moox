@@ -26,6 +26,7 @@ class RecordSentMailJob implements ShouldQueue
     public function __construct(
         public ?RecordedSentMailSnapshot $snapshot,
     ) {
+        $this->onQueue(app(MailOutboxConfig::class)->queue());
     }
 
     public function tries(): int

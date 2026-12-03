@@ -46,6 +46,7 @@ class SendMailJob implements ShouldQueue
         public string $mailer,
         public ?Model $related = null,
     ) {
+        $this->onQueue(app(MailOutboxConfig::class)->queue());
     }
 
     public function tries(): int

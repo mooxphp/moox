@@ -25,6 +25,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Queue
+    |--------------------------------------------------------------------------
+    |
+    | Queue name for SendMailJob and RecordSentMailJob. Workers must listen
+    | on it. Defaults to "default", so existing workers keep running the jobs.
+    |
+    */
+    'queue' => env('MAIL_OUTBOX_QUEUE', 'default'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Retry
     |--------------------------------------------------------------------------
     |

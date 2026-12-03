@@ -10,6 +10,11 @@ final class MailOutboxConfig
 
     public const DEFAULT_CORRELATION_HEADER = 'X-Moox-Mail-Correlation-Id';
 
+    public function queue(): string
+    {
+        return (string) config('mail-outbox.queue', 'default');
+    }
+
     public function maxMessageBytes(): int
     {
         return max(1, (int) config('mail-outbox.max_message_bytes', 10 * 1024 * 1024));
