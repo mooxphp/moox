@@ -18,6 +18,7 @@ use Moox\MailInbox\InboxDriverManager;
 use Moox\MailInbox\Models\InboxAttachment;
 use Moox\MailInbox\Models\InboxMessage;
 use Moox\MailInbox\Services\MailInboxService;
+use Moox\MailInbox\Support\MailInboxQueue;
 use Throwable;
 
 class StoreAttachmentsJob implements ShouldQueue
@@ -40,6 +41,7 @@ class StoreAttachmentsJob implements ShouldQueue
     public function __construct(
         public int $inboxMessageId,
     ) {
+        $this->onQueue(MailInboxQueue::name());
     }
 
     public function handle(InboxDriverManager $drivers, MailInboxService $inbox): void

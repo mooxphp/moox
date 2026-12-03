@@ -16,6 +16,7 @@ use Moox\MailInbox\Exceptions\InvalidSyncCursorException;
 use Moox\MailInbox\InboxDriverManager;
 use Moox\MailInbox\Models\MailInboxSyncState;
 use Moox\MailInbox\Services\MailInboxService;
+use Moox\MailInbox\Support\MailInboxQueue;
 use Throwable;
 
 class FetchMailsJob implements ShouldQueue
@@ -38,6 +39,7 @@ class FetchMailsJob implements ShouldQueue
     public function __construct(
         public string $scope = 'default',
     ) {
+        $this->onQueue(MailInboxQueue::name());
     }
 
     public function handle(InboxDriverManager $drivers, MailInboxService $inbox): void

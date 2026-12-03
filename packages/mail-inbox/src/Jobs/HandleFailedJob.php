@@ -14,6 +14,7 @@ use Moox\Jobs\Traits\JobProgress;
 use Moox\MailInbox\Enums\SettlementOutcome;
 use Moox\MailInbox\InboxDriverManager;
 use Moox\MailInbox\Models\InboxMessage;
+use Moox\MailInbox\Support\MailInboxQueue;
 use Throwable;
 
 class HandleFailedJob implements ShouldQueue
@@ -32,6 +33,7 @@ class HandleFailedJob implements ShouldQueue
         public ?int $inboxMessageId,
         public string $errorMessage = '',
     ) {
+        $this->onQueue(MailInboxQueue::name());
     }
 
     public function handle(InboxDriverManager $drivers): void

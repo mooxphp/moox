@@ -15,6 +15,7 @@ use Moox\MailInbox\Enums\InboxAttachmentProcessingStatus;
 use Moox\MailInbox\Events\InboxAttachmentProcessed;
 use Moox\MailInbox\Models\InboxAttachment;
 use Moox\MailInbox\Services\MailInboxService;
+use Moox\MailInbox\Support\MailInboxQueue;
 use Throwable;
 
 class ParsePdfJob implements ShouldQueue
@@ -32,6 +33,7 @@ class ParsePdfJob implements ShouldQueue
     public function __construct(
         public int $inboxAttachmentId,
     ) {
+        $this->onQueue(MailInboxQueue::name());
     }
 
     public function handle(MailInboxService $inbox): void
