@@ -62,6 +62,7 @@ Keys in `config/mail-outbox.php`:
 
 | Key | Purpose |
 | --- | --- |
+| `queue` | Queue name for `SendMailJob` and `RecordSentMailJob` (default `default`, env `MAIL_OUTBOX_QUEUE`). Only the name is configurable, not connection, timeout or tries. |
 | `max_message_bytes` | Rendered message size ceiling (default 10 MiB). Oversize fails before transport. |
 | `retry.max_tries` | Maximum send attempts for transient failures (default 5). |
 | `retry.backoff` | Backoff seconds between retries (default `[60, 300, 900]`). |
@@ -79,7 +80,11 @@ Keys in `config/mail-outbox.php`:
 | `test_mode.subject_prefix` | Prefix for redirected mail; `%s` is replaced with the original recipient(s). |
 | `test_mode.warn_in_production` | Log a warning at boot when test mode is on in production (default `true`). |
 
-Environment variables: `MAIL_OUTBOX_MAX_MESSAGE_BYTES`, `MAIL_OUTBOX_RETRY_MAX_TRIES`, `MAIL_OUTBOX_CORRELATION_HEADER`, `MAIL_OUTBOX_READ_BACK_PROVIDER_ID`, `MAIL_OUTBOX_RECORD_FOREIGN_MAIL`, `MAIL_OUTBOX_TEST_MODE`, `MAIL_OUTBOX_TEST_MODE_REDIRECT_TO`, `MAIL_OUTBOX_TEST_MODE_REDIRECT_NAME`.
+Environment variables: `MAIL_OUTBOX_QUEUE`, `MAIL_OUTBOX_MAX_MESSAGE_BYTES`, `MAIL_OUTBOX_RETRY_MAX_TRIES`, `MAIL_OUTBOX_CORRELATION_HEADER`, `MAIL_OUTBOX_READ_BACK_PROVIDER_ID`, `MAIL_OUTBOX_RECORD_FOREIGN_MAIL`, `MAIL_OUTBOX_TEST_MODE`, `MAIL_OUTBOX_TEST_MODE_REDIRECT_TO`, `MAIL_OUTBOX_TEST_MODE_REDIRECT_NAME`.
+
+### Queue
+
+By default `SendMailJob` and `RecordSentMailJob` run on `default`. To separate them, set a name, for example `MAIL_OUTBOX_QUEUE=mail-outbox`, and make a worker listen on it, for example `php artisan queue:work --queue=mail-outbox`; otherwise sends stay `queued`. A published `config/mail-outbox.php` without the `queue` key keeps working with the package default.
 
 ## Usage
 

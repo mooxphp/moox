@@ -6,6 +6,7 @@ All notable changes to `moox/mail-outbox` will be documented in this file.
 
 ### Changed
 
+- Own, configurable queue (opt-in): new config key `mail-outbox.queue` (`MAIL_OUTBOX_QUEUE`, default `default`) for `SendMailJob` and `RecordSentMailJob`; read through the new `Moox\MailOutbox\Support\MailOutboxConfig::queue()`. Without configuration the jobs still run on `default`; to separate them, set a name and make a worker listen on it. An empty value uses the connection's default queue. Only the queue name is configurable, not connection, timeout or tries; `dispatchSync` calls are unaffected. Hosts with a published `config/mail-outbox.php` need no change (a missing key falls back to the package default). Test `tests/Feature/JobQueuesTest.php`.
 - Send Log Filament column/filter for the Laravel mailer key: EN **Mailbox**, DE **Postfach** (stores the Mailbox id, not the transport).
 
 ### Added
