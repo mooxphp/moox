@@ -19,7 +19,7 @@
     ],
     "require": {
         "php": "^8.2",
-        "guzzlehttp/guzzle": "^7.5",
+        "guzzlehttp/guzzle": "^8.0",
         "microsoft/microsoft-graph": "^2.0",
         "spatie/laravel-package-tools": "^1.13.0",
         "symfony/microsoft-graph-mailer": "^7.4 || ^8.0"
