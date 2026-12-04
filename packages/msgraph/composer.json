@@ -19,10 +19,10 @@
     ],
     "require": {
         "php": "^8.2",
-        "moox/core": "dev-main",
-        "microsoft/microsoft-graph": "^2.0",
         "guzzlehttp/guzzle": "^7.5",
-        "symfony/microsoft-graph-mailer": "^8.0"
+        "microsoft/microsoft-graph": "^2.0",
+        "spatie/laravel-package-tools": "^1.13.0",
+        "symfony/microsoft-graph-mailer": "^7.4 || ^8.0"
     },
     "autoload": {
         "psr-4": {
@@ -60,4 +60,3 @@
         }
     }
 }
-
