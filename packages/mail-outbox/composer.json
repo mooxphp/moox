@@ -39,7 +39,7 @@
             ]
         },
         "moox": {
-            "stability": "dev",
+            "stability": "stable",
             "install": {
                 "plugins": [
                     "Moox\\MailOutbox\\Plugins\\MailOutboxPlugin"
