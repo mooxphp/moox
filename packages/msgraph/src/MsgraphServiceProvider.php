@@ -6,7 +6,6 @@ namespace Moox\MsGraph;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Mail;
-use Moox\Core\MooxServiceProvider;
 use Moox\MailInbox\InboxDriverManager;
 use Moox\MsGraph\Auth\ConnectionRegistry;
 use Moox\MsGraph\Auth\GraphClientFactory;
@@ -14,27 +13,19 @@ use Moox\MsGraph\Mail\GraphInboxDriver;
 use Moox\MsGraph\Mail\MailSettings;
 use Moox\MsGraph\Mail\Transport\GraphHeaderSanitizingTransport;
 use Spatie\LaravelPackageTools\Package;
+use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\Mailer\Bridge\MicrosoftGraph\Transport\MicrosoftGraphTransportFactory;
 use Symfony\Component\Mailer\Transport\Dsn;
 use Symfony\Component\Mailer\Transport\TransportInterface;
 
-class MsgraphServiceProvider extends MooxServiceProvider
+class MsgraphServiceProvider extends PackageServiceProvider
 {
-    public function configureMoox(Package $package): void
+    public function configurePackage(Package $package): void
     {
         $package
             ->name('msgraph')
             ->hasConfigFile();
-
-        $this->getMooxPackage()
-            ->title('Moox Msgraph')
-            ->released(false)
-            ->stability('dev')
-            ->category('integration')
-            ->usedFor([
-                'Microsoft Graph API integration with connection registry, client factory, and Graph inbox driver',
-            ]);
     }
 
     public function packageRegistered(): void
