@@ -4,6 +4,8 @@
 
 ### Changed
 
+- `moox/mail-inbox` is a Composer `suggest` (not `require`); outbound Graph mail works without it.
+- `symfony/microsoft-graph-mailer` allows `^7.4 || ^8.0`: PHP 8.2/8.3 hosts resolve 7.4; PHP ≥ 8.4 hosts can keep 8.x.
 - **Breaking:** PHP namespace corrected from `Moox\Msgraph` to `Moox\MsGraph` (ADR casing).
 - `GraphDeltaFetcher::fetch()` returns a **single** Graph delta page; per-run page budget moved to `moox/mail-inbox` (`delta_max_pages_per_poll`). Removed `msgraph.mail.delta_max_pages_per_poll`.
 - `CursorHostGuard` raises `InvalidSyncCursorException` with `$rejectedHost` so a tampered cursor is recoverable via the inbox reset path.
