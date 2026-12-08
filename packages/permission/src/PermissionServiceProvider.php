@@ -4,13 +4,24 @@ declare(strict_types=1);
 
 namespace Moox\Permission;
 
+use Moox\Core\Contracts\PermissionResolver;
 use Moox\Core\Installer\Contracts\AssetInstallerInterface;
 use Moox\Core\MooxServiceProvider;
+use Moox\Permission\Authorization\SpatiePermissionResolver;
 use Moox\Permission\Installers\PermissionInstaller;
 use Spatie\LaravelPackageTools\Package;
 
 class PermissionServiceProvider extends MooxServiceProvider
 {
+    public function packageRegistered(): void
+    {
+        // Overrides Core's singletonIf(DefaultPermissionResolver) when this package is installed.
+        $this->app->singleton(
+            PermissionResolver::class,
+            SpatiePermissionResolver::class,
+        );
+    }
+
     public function configureMoox(Package $package): void
     {
         $package->name('moox-permission');
