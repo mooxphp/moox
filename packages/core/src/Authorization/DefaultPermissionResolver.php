@@ -15,6 +15,11 @@ use Moox\Core\Contracts\PermissionResolver;
  */
 class DefaultPermissionResolver implements PermissionResolver
 {
+    public function enforces(): bool
+    {
+        return false;
+    }
+
     public function allows(Authenticatable $user, string $permission): bool
     {
         return true;

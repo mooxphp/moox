@@ -45,6 +45,7 @@ it('always allows permission checks', function (): void {
 
     $resolver = new DefaultPermissionResolver;
 
-    expect($resolver->allows($user, 'ViewAny:Media'))->toBeTrue()
+    expect($resolver->enforces())->toBeFalse()
+        ->and($resolver->allows($user, 'ViewAny:Media'))->toBeTrue()
         ->and($resolver->allows($user, 'Delete:Invoice'))->toBeTrue();
 });

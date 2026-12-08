@@ -89,16 +89,20 @@ The trust mail uses `USER_DEVICE_MAILER` when set, otherwise the application def
 - `enforce_trust` (bool): hard-block + trust CTA in mail (default: true, env: `USER_DEVICE_ENFORCE_TRUST`). New-device mail is sent whenever tracking is enabled.
 - `trust_link_expires_minutes` (int): signed trust link expiry
 - `scope_to_authenticated_user` (bool): always scope resource to the current user
-- `allow_all_devices_without_shield` (bool): allow viewing all devices if Shield is not installed
+- `allow_all_devices_without_shield` (bool): allow viewing all devices when `PermissionResolver::enforces()` is false
 - `resource_panels` (array): panel IDs that get the devices resource when enabled (default: `['admin']`)
 - `mail_logo_url` (string): logo URL or public path for the email
 
 ### Shield (Admin)
 
+Permission strings go through `PermissionResolver` (`UserDevicePolicy` + `UserDeviceAuthorization`). “Is RBAC on?” uses `enforces()`, not Spatie Schema probes.
+
 - `ViewAny:UserDevice` — Devices menu / list access
 - `View` / `Update` / `Delete:UserDevice` — own device (scoped by `user_id` + `user_type`)
-- `ViewAll:UserDevice` (custom) — see and manage **all** devices (ops / “finance admin”)
+- `ViewAll:UserDevice` (custom) — see and manage **all** devices (ops / “finance admin”); also Shield `super_admin`
 - Without `ViewAll`, the list is scoped to the authenticated user; with `ViewAll`, tabs and whitelist actions stay available.
+- Do not treat Default resolver `allows() === true` as ViewAll — `canViewAll()` requires `enforces()`.
+
 
 ### Notes
 

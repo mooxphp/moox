@@ -24,6 +24,11 @@ class SpatiePermissionResolver implements PermissionResolver
     ) {
     }
 
+    public function enforces(): bool
+    {
+        return true;
+    }
+
     public function allows(Authenticatable $user, string $permission): bool
     {
         return $this->gate

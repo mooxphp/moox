@@ -25,16 +25,18 @@ Shield-specific setup (`shield:generate`, roles, super admin) stays in Shield it
 
 ## Permission resolver
 
-| App setup | Bound resolver | Role permission checks |
-|-----------|----------------|------------------------|
-| Only `moox/core` | `DefaultPermissionResolver` | Always allow |
-| `moox/core` + `moox/permission` | `SpatiePermissionResolver` | Spatie / Shield via Laravel Gate |
+| App setup | Bound resolver | `enforces()` | Role permission checks |
+|-----------|----------------|--------------|------------------------|
+| Only `moox/core` | `DefaultPermissionResolver` | `false` | Always allow |
+| `moox/core` + `moox/permission` | `SpatiePermissionResolver` | `true` | Spatie / Shield via Laravel Gate |
 
 `PermissionServiceProvider` registers the Spatie resolver with `singleton()`, which overrides Core’s `singletonIf()` default.
 
 `SpatiePermissionResolver` calls `Gate::forUser($user)->allows($permission)`. Spatie’s `Gate::before` handles `checkPermissionTo` for permission **strings** (e.g. `ViewAny:Media`). That does **not** recurse into Moox model policies (those run for `Gate::allows('update', $model)`).
 
 There is **no** fallback to the permissive default if Spatie/Gate denies or errors.
+
+Packages that need “is RBAC on?” (scopes, user-device) call `PermissionResolver::enforces()` — never Spatie `class_exists` / Schema probes.
 
 ## Writing package policies
 
@@ -54,10 +56,10 @@ Mechanical `$user->can('Action:Model')` → `$this->allows()` is done for packag
 - CRM / content: address, company, contact, customer, person, supplier, department, tag, staff, category, page, invoice, user, product, productcategory, organization, localization, …
 - Jobs, mail-*, communication, connect, data (static*), e-billing, audit `ActivityPolicy`, block-editor `TemplatePolicy`, transform, prompts, validators, login-link, …
 
-Still pending (domain / Spatie probes — not mechanical):
+Special cases (domain rules + `enforces()`):
 
-- `moox/scopes` — `ScopePolicy` (super_admin / roles bootstrap)
-- `moox/user-device` — `UserDevicePolicy` + `UserDeviceAuthorization` (ownership + `class_exists` / Schema probes)
+- `moox/scopes` — `ScopePolicy`: when enforcing, only Shield `super_admin` if the user already has roles; otherwise allow (bootstrap)
+- `moox/user-device` — `UserDevicePolicy` + `UserDeviceAuthorization`: ownership + `ViewAll:UserDevice` / super_admin; uses resolver for permission strings
 
 Note: `moox/audit` `Support\AuditPolicy` is retention config, not Laravel auth — leave unchanged.
 

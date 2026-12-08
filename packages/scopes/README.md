@@ -30,6 +30,16 @@ Without e.g. `media` in `tag.resources.tag.scopes.allowed`, origin `media` will 
 
 Full details: `packages/core/docs/scope-system-team-guide.md` (section 2 and 3.7).
 
+## Authorization
+
+`ScopePolicy` extends `BasePolicy`. It does **not** use Shield `Action:Model` strings for scopes.
+
+- `PermissionResolver::enforces()` is `false` → any authenticated user may manage scopes
+- Enforcing + user has no roles yet → allow (setup bootstrap)
+- Enforcing + user has roles → only Filament Shield `super_admin`
+
+No Spatie `class_exists` / Schema probes — RBAC on/off comes from the bound resolver.
+
 ## Requirements
 
 - Laravel 12+

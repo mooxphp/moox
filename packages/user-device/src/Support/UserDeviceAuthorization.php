@@ -5,11 +5,9 @@ declare(strict_types=1);
 namespace Moox\UserDevice\Support;
 
 use Illuminate\Contracts\Auth\Access\Authorizable;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Schema;
-use Spatie\Permission\Exceptions\PermissionDoesNotExist;
-use Spatie\Permission\PermissionRegistrar;
-use Throwable;
+use Moox\Core\Contracts\PermissionResolver;
 
 /**
  * Shared AuthZ helpers for UserDevice policy + Filament resource scoping.
@@ -17,6 +15,8 @@ use Throwable;
  * - ViewAny / View / Update / Delete: standard Shield CRUD on UserDevice
  * - ViewAll:UserDevice: see and manage every device (ops / "finance admin")
  * - Without ViewAll: list/view/update only own devices (user_id + user_type)
+ *
+ * Permission strings go through PermissionResolver (no Spatie/Schema probes).
  */
 final class UserDeviceAuthorization
 {
@@ -34,26 +34,16 @@ final class UserDeviceAuthorization
 
     public static function permissionSystemAvailable(): bool
     {
-        if (! class_exists(PermissionRegistrar::class)) {
-            return false;
-        }
-
-        return Schema::hasTable('permissions') && Schema::hasTable('roles');
+        return app(PermissionResolver::class)->enforces();
     }
 
     public static function can(?object $user, string $permission): bool
     {
-        if ($user === null || ! method_exists($user, 'can')) {
+        if (! $user instanceof Authenticatable) {
             return false;
         }
 
-        try {
-            return (bool) $user->can($permission);
-        } catch (PermissionDoesNotExist) {
-            return false;
-        } catch (Throwable) {
-            return false;
-        }
+        return app(PermissionResolver::class)->allows($user, $permission);
     }
 
     public static function canViewAll(?object $user): bool
@@ -62,11 +52,16 @@ final class UserDeviceAuthorization
             return false;
         }
 
+        // Default resolver always allows strings — do not treat that as ViewAll.
+        if (! self::permissionSystemAvailable()) {
+            return false;
+        }
+
         if (self::can($user, self::VIEW_ALL)) {
             return true;
         }
 
-        if (! self::permissionSystemAvailable() || ! method_exists($user, 'hasRole')) {
+        if (! method_exists($user, 'hasRole')) {
             return false;
         }
 
@@ -97,7 +92,7 @@ final class UserDeviceAuthorization
             return false;
         }
 
-        // Without Shield tables, keep previous behaviour (menu visible).
+        // Without an enforcing resolver, keep previous behaviour (menu visible).
         if (! self::permissionSystemAvailable()) {
             return true;
         }

@@ -58,7 +58,8 @@ it('asks the gate for the given permission', function (): void {
 
     $resolver = new SpatiePermissionResolver($gate);
 
-    expect($resolver->allows($user, 'ViewAny:Media'))->toBeTrue();
+    expect($resolver->enforces())->toBeTrue()
+        ->and($resolver->allows($user, 'ViewAny:Media'))->toBeTrue();
 });
 
 it('returns false when the gate denies the permission', function (): void {

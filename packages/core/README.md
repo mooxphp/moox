@@ -963,8 +963,8 @@ Moox Core owns the **permission check abstraction**. Functional packages (media,
 
 | Component | Role |
 |-----------|------|
-| `Moox\Core\Contracts\PermissionResolver` | Contract: `allows(Authenticatable $user, string $permission): bool` |
-| `Moox\Core\Authorization\DefaultPermissionResolver` | Bound when no permission package is installed — always returns `true` |
+| `Moox\Core\Contracts\PermissionResolver` | Contract: `enforces(): bool` + `allows(Authenticatable $user, string $permission): bool` |
+| `Moox\Core\Authorization\DefaultPermissionResolver` | Bound when no permission package is installed — `enforces()` false, `allows()` always `true` |
 | `Moox\Core\Policies\BasePolicy` | Shared base; `$this->allows($user, 'ViewAny:Media')` delegates to the resolver |
 
 Registration uses `singletonIf` in `CoreServiceProvider::packageRegistered()` so another package (typically `moox/permission`) can override the binding with `singleton()`.
@@ -972,8 +972,10 @@ Registration uses `singletonIf` in `CoreServiceProvider::packageRegistered()` so
 **Rules:**
 
 - Installation of `moox/permission` activates Spatie-backed checks; uninstalling it restores the permissive default. No feature flags or `class_exists()` on Spatie from Core.
+- Use `enforces()` (not Schema / `class_exists`) when a package needs to know whether RBAC is active (e.g. scopes bootstrap, user-device “view all”).
 - Domain rules (ownership, tenancy, `write_protected`, …) stay in the concrete policy and run **before** `$this->allows(...)`.
 - Do not add a policy `before()` that globally bypasses authorization.
+- Alternative permission packages: implement the contract (`enforces()` + `allows()` for Shield-style `Action:Model` strings) and `singleton()`-bind it.
 
 Example:
 

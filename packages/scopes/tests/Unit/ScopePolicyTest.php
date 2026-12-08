@@ -2,32 +2,78 @@
 
 declare(strict_types=1);
 
-use Illuminate\Contracts\Auth\Access\Authorizable;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Moox\Core\Contracts\PermissionResolver;
 use Moox\Scopes\Policies\ScopePolicy;
 
-it('allows authenticated users when the permission system is unavailable', function (): void {
+function makeScopeAuthUser(array $roleNames = [], bool $isAdmin = false): Authenticatable
+{
+    return new class($roleNames, $isAdmin) implements Authenticatable
+    {
+        public function __construct(
+            private array $roleNames,
+            private bool $isAdmin,
+        ) {
+        }
+
+        public function getAuthIdentifierName(): string
+        {
+            return 'id';
+        }
+
+        public function getAuthIdentifier(): mixed
+        {
+            return 1;
+        }
+
+        public function getAuthPasswordName(): string
+        {
+            return 'password';
+        }
+
+        public function getAuthPassword(): string
+        {
+            return '';
+        }
+
+        public function getRememberToken(): ?string
+        {
+            return null;
+        }
+
+        public function setRememberToken($value): void
+        {
+        }
+
+        public function getRememberTokenName(): string
+        {
+            return 'remember_token';
+        }
+
+        public function hasRole($roles, ?string $guard = null): bool
+        {
+            return $this->isAdmin;
+        }
+
+        public function getRoleNames(): Collection
+        {
+            return collect($this->roleNames);
+        }
+    };
+}
+
+it('allows authenticated users when the permission resolver does not enforce', function (): void {
     $policy = new class extends ScopePolicy
     {
-        protected function permissionSystemAvailable(): bool
+        protected function permissionResolverEnforces(): bool
         {
             return false;
         }
     };
 
-    $user = new class implements Authorizable
-    {
-        public function can($abilities, $arguments = []): bool
-        {
-            return true;
-        }
-
-        public function cannot($abilities, $arguments = []): bool
-        {
-            return false;
-        }
-    };
+    $user = makeScopeAuthUser();
 
     expect($policy->viewAny($user))->toBeTrue()
         ->and($policy->create($user))->toBeTrue();
@@ -36,34 +82,13 @@ it('allows authenticated users when the permission system is unavailable', funct
 it('allows users who have no roles assigned yet', function (): void {
     $policy = new class extends ScopePolicy
     {
-        protected function permissionSystemAvailable(): bool
+        protected function permissionResolverEnforces(): bool
         {
             return true;
         }
     };
 
-    $user = new class implements Authorizable
-    {
-        public function can($abilities, $arguments = []): bool
-        {
-            return true;
-        }
-
-        public function cannot($abilities, $arguments = []): bool
-        {
-            return false;
-        }
-
-        public function hasRole($roles, ?string $guard = null): bool
-        {
-            return false;
-        }
-
-        public function getRoleNames(): Collection
-        {
-            return collect();
-        }
-    };
+    $user = makeScopeAuthUser([]);
 
     expect($policy->viewAny($user))->toBeTrue()
         ->and($policy->create($user))->toBeTrue();
@@ -72,40 +97,18 @@ it('allows users who have no roles assigned yet', function (): void {
 it('denies non-admin users that already have roles', function (): void {
     $policy = new class extends ScopePolicy
     {
-        protected function permissionSystemAvailable(): bool
+        protected function permissionResolverEnforces(): bool
         {
             return true;
         }
 
-        protected function isShieldAdmin(Authorizable $user): bool
+        protected function isShieldAdmin(Authenticatable $user): bool
         {
             return false;
         }
     };
 
-    $user = new class implements Authorizable
-    {
-        public function can($abilities, $arguments = []): bool
-        {
-            return true;
-        }
-
-        public function cannot($abilities, $arguments = []): bool
-        {
-            return false;
-        }
-
-        public function hasRole($roles, ?string $guard = null): bool
-        {
-            return false;
-        }
-
-        public function getRoleNames(): Collection
-        {
-            return collect(['editor']);
-        }
-    };
-
+    $user = makeScopeAuthUser(['editor']);
     $record = new class extends Model
     {
     };
@@ -118,40 +121,41 @@ it('denies non-admin users that already have roles', function (): void {
 it('allows shield admins when roles are in use', function (): void {
     $policy = new class extends ScopePolicy
     {
-        protected function permissionSystemAvailable(): bool
+        protected function permissionResolverEnforces(): bool
         {
             return true;
         }
 
-        protected function isShieldAdmin(Authorizable $user): bool
+        protected function isShieldAdmin(Authenticatable $user): bool
         {
             return true;
         }
     };
 
-    $user = new class implements Authorizable
-    {
-        public function can($abilities, $arguments = []): bool
-        {
-            return true;
-        }
+    $user = makeScopeAuthUser(['super_admin'], true);
 
-        public function cannot($abilities, $arguments = []): bool
+    expect($policy->viewAny($user))->toBeTrue()
+        ->and($policy->create($user))->toBeTrue();
+});
+
+it('uses the bound PermissionResolver enforces() flag', function (): void {
+    $resolver = new class implements PermissionResolver
+    {
+        public function enforces(): bool
         {
             return false;
         }
 
-        public function hasRole($roles, ?string $guard = null): bool
+        public function allows(Authenticatable $user, string $permission): bool
         {
-            return true;
-        }
-
-        public function getRoleNames(): Collection
-        {
-            return collect(['super_admin']);
+            return false;
         }
     };
 
-    expect($policy->viewAny($user))->toBeTrue()
-        ->and($policy->create($user))->toBeTrue();
+    app()->instance(PermissionResolver::class, $resolver);
+
+    $policy = new ScopePolicy;
+    $user = makeScopeAuthUser(['editor']);
+
+    expect($policy->viewAny($user))->toBeTrue();
 });

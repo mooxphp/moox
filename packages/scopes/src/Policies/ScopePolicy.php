@@ -4,67 +4,67 @@ declare(strict_types=1);
 
 namespace Moox\Scopes\Policies;
 
-use Illuminate\Contracts\Auth\Access\Authorizable;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Schema;
-use Spatie\Permission\PermissionRegistrar;
+use Moox\Core\Contracts\PermissionResolver;
+use Moox\Core\Policies\BasePolicy;
 
 /**
  * Scopes control record isolation and navigation.
  *
- * Auth rules:
- * - No Spatie/Shield tables → panel login is enough
- * - User has no roles assigned yet → allow (roles not set up)
+ * Auth rules (domain — not Shield Action:Model strings):
+ * - PermissionResolver does not enforce → panel login is enough
+ * - User has no role API / no roles assigned yet → allow (bootstrap)
  * - User has roles → only Filament Shield super_admin
  */
-class ScopePolicy
+class ScopePolicy extends BasePolicy
 {
-    public function viewAny(Authorizable $user): bool
+    public function viewAny(Authenticatable $user): bool
     {
         return $this->isAuthorized($user);
     }
 
-    public function view(Authorizable $user, Model $record): bool
+    public function view(Authenticatable $user, Model $record): bool
     {
         return $this->isAuthorized($user);
     }
 
-    public function create(Authorizable $user): bool
+    public function create(Authenticatable $user): bool
     {
         return $this->isAuthorized($user);
     }
 
-    public function update(Authorizable $user, Model $record): bool
+    public function update(Authenticatable $user, Model $record): bool
     {
         return $this->isAuthorized($user);
     }
 
-    public function delete(Authorizable $user, Model $record): bool
+    public function delete(Authenticatable $user, Model $record): bool
     {
         return $this->isAuthorized($user);
     }
 
-    public function restore(Authorizable $user, Model $record): bool
+    public function restore(Authenticatable $user, Model $record): bool
     {
         return $this->isAuthorized($user);
     }
 
-    public function forceDelete(Authorizable $user, Model $record): bool
+    public function forceDelete(Authenticatable $user, Model $record): bool
     {
         return $this->isAuthorized($user);
     }
 
-    protected function isAuthorized(Authorizable $user): bool
+    protected function isAuthorized(Authenticatable $user): bool
     {
-        if (! $this->permissionSystemAvailable()) {
+        if (! $this->permissionResolverEnforces()) {
             return true;
         }
 
-        if (! method_exists($user, 'hasRole')) {
+        if (! method_exists($user, 'hasRole') || ! method_exists($user, 'getRoleNames')) {
             return true;
         }
 
-        // Roles tables exist, but this user has none → do not lock the UI out.
+        // Roles API exists, but this user has none → do not lock the UI out.
         if ($this->userHasNoRoles($user)) {
             return true;
         }
@@ -72,28 +72,20 @@ class ScopePolicy
         return $this->isShieldAdmin($user);
     }
 
-    protected function permissionSystemAvailable(): bool
+    protected function permissionResolverEnforces(): bool
     {
-        if (! class_exists(PermissionRegistrar::class)) {
-            return false;
-        }
-
-        return Schema::hasTable('permissions') && Schema::hasTable('roles');
+        return app(PermissionResolver::class)->enforces();
     }
 
-    protected function userHasNoRoles(Authorizable $user): bool
+    protected function userHasNoRoles(Authenticatable $user): bool
     {
-        if (method_exists($user, 'getRoleNames')) {
-            /** @var iterable<int, string>|mixed $names */
-            $names = $user->getRoleNames();
+        /** @var iterable<int, string>|mixed $names */
+        $names = $user->getRoleNames();
 
-            return collect($names)->isEmpty();
-        }
-
-        return true;
+        return collect($names)->isEmpty();
     }
 
-    protected function isShieldAdmin(Authorizable $user): bool
+    protected function isShieldAdmin(Authenticatable $user): bool
     {
         $roleName = (string) config('filament-shield.super_admin.name', 'super_admin');
 

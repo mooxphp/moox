@@ -72,6 +72,11 @@ it('delegates permission checks to the bound PermissionResolver', function (): v
     {
         public string $lastPermission = '';
 
+        public function enforces(): bool
+        {
+            return true;
+        }
+
         public function allows(Authenticatable $user, string $permission): bool
         {
             $this->lastPermission = $permission;
