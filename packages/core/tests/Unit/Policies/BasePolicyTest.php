@@ -37,7 +37,9 @@ function makeAuthenticatableUser(): Authenticatable
             return null;
         }
 
-        public function setRememberToken($value): void {}
+        public function setRememberToken($value): void
+        {
+        }
 
         public function getRememberTokenName(): string
         {
