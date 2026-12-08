@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Moox\Core;
 
 use Illuminate\Support\Facades\Gate;
+use Moox\Core\Authorization\DefaultPermissionResolver;
 use Moox\Core\Console\Commands\MooxInstallCommand;
 use Moox\Core\Console\Commands\PublishScheduledContentCommand;
 use Moox\Core\Console\Commands\ScopesSyncCommand;
+use Moox\Core\Contracts\PermissionResolver;
 use Moox\Core\Services\RelationService;
 use Moox\Core\Services\ScopeAssignmentValidator;
 use Moox\Core\Services\ScopeRegistry;
@@ -30,6 +32,12 @@ class CoreServiceProvider extends MooxServiceProvider
         $this->app->singleton(TabStateManager::class);
         $this->app->singleton(RelationService::class);
         $this->app->singleton(TaxonomyService::class);
+
+        // Only binds if nothing else registered the contract yet (e.g. moox/permission).
+        $this->app->singletonIf(
+            PermissionResolver::class,
+            DefaultPermissionResolver::class,
+        );
 
         $this->app->booted(function (): void {
             $this->resetTranslatorLoadedGroups();
