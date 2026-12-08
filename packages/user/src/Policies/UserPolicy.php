@@ -5,113 +5,88 @@ declare(strict_types=1);
 namespace Moox\User\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Contracts\Auth\Access\Authorizable;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\User\Models\User;
-use Spatie\Permission\Models\Permission;
 
-class UserPolicy
+/**
+ * User resource permissions via PermissionResolver (Shield names unchanged).
+ *
+ * Previously probed Spatie tables / permission rows before calling can();
+ * that locked apps out or skipped checks inconsistently. Resolver handles
+ * with/without moox/permission.
+ */
+class UserPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(Authorizable $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'ViewAny:User');
+        return $this->allows($authUser, 'ViewAny:User');
     }
 
-    public function viewAll(Authorizable $authUser): bool
+    public function viewAll(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'ViewAll:User');
+        return $this->allows($authUser, 'ViewAll:User');
     }
 
-    public function viewTabs(Authorizable $authUser): bool
+    public function viewTabs(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'ViewTabs:User');
+        return $this->allows($authUser, 'ViewTabs:User');
     }
 
-    public function view(Authorizable $authUser, User $user): bool
+    public function view(Authenticatable $authUser, User $user): bool
     {
-        return $this->allowsByPermission($authUser, 'View:User');
+        return $this->allows($authUser, 'View:User');
     }
 
-    public function create(Authorizable $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'Create:User');
+        return $this->allows($authUser, 'Create:User');
     }
 
-    public function update(Authorizable $authUser, User $user): bool
+    public function update(Authenticatable $authUser, User $user): bool
     {
-        return $this->allowsByPermission($authUser, 'Update:User');
+        return $this->allows($authUser, 'Update:User');
     }
 
-    public function delete(Authorizable $authUser, User $user): bool
+    public function delete(Authenticatable $authUser, User $user): bool
     {
-        return $this->allowsByPermission($authUser, 'Delete:User');
+        return $this->allows($authUser, 'Delete:User');
     }
 
-    public function deleteAny(Authorizable $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'DeleteAny:User');
+        return $this->allows($authUser, 'DeleteAny:User');
     }
 
-    public function restore(Authorizable $authUser, User $user): bool
+    public function restore(Authenticatable $authUser, User $user): bool
     {
-        return $this->allowsByPermission($authUser, 'Restore:User');
+        return $this->allows($authUser, 'Restore:User');
     }
 
-    public function restoreAny(Authorizable $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'RestoreAny:User');
+        return $this->allows($authUser, 'RestoreAny:User');
     }
 
-    public function forceDelete(Authorizable $authUser, User $user): bool
+    public function forceDelete(Authenticatable $authUser, User $user): bool
     {
-        return $this->allowsByPermission($authUser, 'ForceDelete:User');
+        return $this->allows($authUser, 'ForceDelete:User');
     }
 
-    public function forceDeleteAny(Authorizable $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'ForceDeleteAny:User');
+        return $this->allows($authUser, 'ForceDeleteAny:User');
     }
 
-    public function replicate(Authorizable $authUser, User $user): bool
+    public function replicate(Authenticatable $authUser, User $user): bool
     {
-        return $this->allowsByPermission($authUser, 'Replicate:User');
+        return $this->allows($authUser, 'Replicate:User');
     }
 
-    public function reorder(Authorizable $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $this->allowsByPermission($authUser, 'Reorder:User');
-    }
-
-    protected function allowsByPermission(Authorizable $authUser, string $permissionName): bool
-    {
-        if (! $this->permissionSystemAvailable()) {
-            return true;
-        }
-
-        if (! $this->permissionExists($permissionName)) {
-            return true;
-        }
-
-        return $authUser->can($permissionName);
-    }
-
-    protected function permissionSystemAvailable(): bool
-    {
-        return class_exists(Permission::class) && Schema::hasTable('permissions');
-    }
-
-    protected function permissionExists(string $permissionName): bool
-    {
-        if (! class_exists(Permission::class)) {
-            return false;
-        }
-
-        $permissionModel = Permission::class;
-
-        return $permissionModel::query()
-            ->where('name', $permissionName)
-            ->exists();
+        return $this->allows($authUser, 'Reorder:User');
     }
 }

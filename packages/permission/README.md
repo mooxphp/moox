@@ -46,6 +46,16 @@ There is **no** fallback to the permissive default if Spatie/Gate denies or erro
 
 Example: `Moox\Media\Policies\MediaPolicy`.
 
+### Migrated to BasePolicy (so far)
+
+- `moox/media` — `MediaPolicy`, `MediaCollectionPolicy` (includes `write_protected` domain checks)
+- `moox/invoice` — `InvoicePolicy`
+- `moox/category` — `CategoryPolicy`
+- `moox/page` — `PagePolicy`
+- `moox/user` — `UserPolicy` (removed Spatie table / permission-exists probes)
+
+Still pending: remaining package policies (same mechanical change) and special cases such as `ScopePolicy`.
+
 ## Default Policy
 
 `Moox\Permission\Policies\DefaultPolicy` remains in this package for legacy use. It extends `BasePolicy` and routes permission strings through `PermissionResolver` (no `class_exists` / DB probes). Method names (`view`, `edit`, `viewOwn`, …) are legacy; new Moox resources should ship their own policies with standard Laravel ability names and Shield keys (`ViewAny:Model`, …). Core does not import or register `DefaultPolicy`.

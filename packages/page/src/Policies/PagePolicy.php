@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Page\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Page\Models\Page;
 
-class PagePolicy
+class PagePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Page');
+        return $this->allows($authUser, 'ViewAny:Page');
     }
 
-    public function view(AuthUser $authUser, Page $page): bool
+    public function view(Authenticatable $authUser, Page $page): bool
     {
-        return $authUser->can('View:Page');
+        return $this->allows($authUser, 'View:Page');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Page');
+        return $this->allows($authUser, 'Create:Page');
     }
 
-    public function update(AuthUser $authUser, Page $page): bool
+    public function update(Authenticatable $authUser, Page $page): bool
     {
-        return $authUser->can('Update:Page');
+        return $this->allows($authUser, 'Update:Page');
     }
 
-    public function delete(AuthUser $authUser, Page $page): bool
+    public function delete(Authenticatable $authUser, Page $page): bool
     {
-        return $authUser->can('Delete:Page');
+        return $this->allows($authUser, 'Delete:Page');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Page');
+        return $this->allows($authUser, 'DeleteAny:Page');
     }
 
-    public function restore(AuthUser $authUser, Page $page): bool
+    public function restore(Authenticatable $authUser, Page $page): bool
     {
-        return $authUser->can('Restore:Page');
+        return $this->allows($authUser, 'Restore:Page');
     }
 
-    public function forceDelete(AuthUser $authUser, Page $page): bool
+    public function forceDelete(Authenticatable $authUser, Page $page): bool
     {
-        return $authUser->can('ForceDelete:Page');
+        return $this->allows($authUser, 'ForceDelete:Page');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Page');
+        return $this->allows($authUser, 'ForceDeleteAny:Page');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Page');
+        return $this->allows($authUser, 'RestoreAny:Page');
     }
 
-    public function replicate(AuthUser $authUser, Page $page): bool
+    public function replicate(Authenticatable $authUser, Page $page): bool
     {
-        return $authUser->can('Replicate:Page');
+        return $this->allows($authUser, 'Replicate:Page');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Page');
+        return $this->allows($authUser, 'Reorder:Page');
     }
 }

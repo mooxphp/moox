@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Invoice\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Invoice\Models\Invoice;
 
-class InvoicePolicy
+class InvoicePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Invoice');
+        return $this->allows($authUser, 'ViewAny:Invoice');
     }
 
-    public function view(AuthUser $authUser, Invoice $invoice): bool
+    public function view(Authenticatable $authUser, Invoice $invoice): bool
     {
-        return $authUser->can('View:Invoice');
+        return $this->allows($authUser, 'View:Invoice');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Invoice');
+        return $this->allows($authUser, 'Create:Invoice');
     }
 
-    public function update(AuthUser $authUser, Invoice $invoice): bool
+    public function update(Authenticatable $authUser, Invoice $invoice): bool
     {
-        return $authUser->can('Update:Invoice');
+        return $this->allows($authUser, 'Update:Invoice');
     }
 
-    public function delete(AuthUser $authUser, Invoice $invoice): bool
+    public function delete(Authenticatable $authUser, Invoice $invoice): bool
     {
-        return $authUser->can('Delete:Invoice');
+        return $this->allows($authUser, 'Delete:Invoice');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Invoice');
+        return $this->allows($authUser, 'DeleteAny:Invoice');
     }
 
-    public function restore(AuthUser $authUser, Invoice $invoice): bool
+    public function restore(Authenticatable $authUser, Invoice $invoice): bool
     {
-        return $authUser->can('Restore:Invoice');
+        return $this->allows($authUser, 'Restore:Invoice');
     }
 
-    public function forceDelete(AuthUser $authUser, Invoice $invoice): bool
+    public function forceDelete(Authenticatable $authUser, Invoice $invoice): bool
     {
-        return $authUser->can('ForceDelete:Invoice');
+        return $this->allows($authUser, 'ForceDelete:Invoice');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Invoice');
+        return $this->allows($authUser, 'ForceDeleteAny:Invoice');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Invoice');
+        return $this->allows($authUser, 'RestoreAny:Invoice');
     }
 
-    public function replicate(AuthUser $authUser, Invoice $invoice): bool
+    public function replicate(Authenticatable $authUser, Invoice $invoice): bool
     {
-        return $authUser->can('Replicate:Invoice');
+        return $this->allows($authUser, 'Replicate:Invoice');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Invoice');
+        return $this->allows($authUser, 'Reorder:Invoice');
     }
 }

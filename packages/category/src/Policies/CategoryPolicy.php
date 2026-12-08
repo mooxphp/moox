@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Category\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Category\Models\Category;
+use Moox\Core\Policies\BasePolicy;
 
-class CategoryPolicy
+class CategoryPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Category');
+        return $this->allows($authUser, 'ViewAny:Category');
     }
 
-    public function view(AuthUser $authUser, Category $category): bool
+    public function view(Authenticatable $authUser, Category $category): bool
     {
-        return $authUser->can('View:Category');
+        return $this->allows($authUser, 'View:Category');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Category');
+        return $this->allows($authUser, 'Create:Category');
     }
 
-    public function update(AuthUser $authUser, Category $category): bool
+    public function update(Authenticatable $authUser, Category $category): bool
     {
-        return $authUser->can('Update:Category');
+        return $this->allows($authUser, 'Update:Category');
     }
 
-    public function delete(AuthUser $authUser, Category $category): bool
+    public function delete(Authenticatable $authUser, Category $category): bool
     {
-        return $authUser->can('Delete:Category');
+        return $this->allows($authUser, 'Delete:Category');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Category');
+        return $this->allows($authUser, 'DeleteAny:Category');
     }
 
-    public function restore(AuthUser $authUser, Category $category): bool
+    public function restore(Authenticatable $authUser, Category $category): bool
     {
-        return $authUser->can('Restore:Category');
+        return $this->allows($authUser, 'Restore:Category');
     }
 
-    public function forceDelete(AuthUser $authUser, Category $category): bool
+    public function forceDelete(Authenticatable $authUser, Category $category): bool
     {
-        return $authUser->can('ForceDelete:Category');
+        return $this->allows($authUser, 'ForceDelete:Category');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Category');
+        return $this->allows($authUser, 'ForceDeleteAny:Category');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Category');
+        return $this->allows($authUser, 'RestoreAny:Category');
     }
 
-    public function replicate(AuthUser $authUser, Category $category): bool
+    public function replicate(Authenticatable $authUser, Category $category): bool
     {
-        return $authUser->can('Replicate:Category');
+        return $this->allows($authUser, 'Replicate:Category');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Category');
+        return $this->allows($authUser, 'Reorder:Category');
     }
 }
