@@ -33,7 +33,9 @@ it('always allows permission checks', function (): void {
             return null;
         }
 
-        public function setRememberToken($value): void {}
+        public function setRememberToken($value): void
+        {
+        }
 
         public function getRememberTokenName(): string
         {
