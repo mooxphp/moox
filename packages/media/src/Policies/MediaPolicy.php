@@ -5,70 +5,87 @@ declare(strict_types=1);
 namespace Moox\Media\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Media\Models\Media;
 
-class MediaPolicy
+class MediaPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Media');
+        return $this->allows($authUser, 'ViewAny:Media');
     }
 
-    public function view(AuthUser $authUser, Media $media): bool
+    public function view(Authenticatable $authUser, Media $media): bool
     {
-        return $authUser->can('View:Media');
+        return $this->allows($authUser, 'View:Media');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Media');
+        return $this->allows($authUser, 'Create:Media');
     }
 
-    public function update(AuthUser $authUser, Media $media): bool
+    public function update(Authenticatable $authUser, Media $media): bool
     {
-        return $authUser->can('Update:Media');
+        if ($media->write_protected) {
+            return false;
+        }
+
+        return $this->allows($authUser, 'Update:Media');
     }
 
-    public function delete(AuthUser $authUser, Media $media): bool
+    public function delete(Authenticatable $authUser, Media $media): bool
     {
-        return $authUser->can('Delete:Media');
+        if ($media->write_protected) {
+            return false;
+        }
+
+        return $this->allows($authUser, 'Delete:Media');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Media');
+        return $this->allows($authUser, 'DeleteAny:Media');
     }
 
-    public function restore(AuthUser $authUser, Media $media): bool
+    public function restore(Authenticatable $authUser, Media $media): bool
     {
-        return $authUser->can('Restore:Media');
+        return $this->allows($authUser, 'Restore:Media');
     }
 
-    public function forceDelete(AuthUser $authUser, Media $media): bool
+    public function forceDelete(Authenticatable $authUser, Media $media): bool
     {
-        return $authUser->can('ForceDelete:Media');
+        if ($media->write_protected) {
+            return false;
+        }
+
+        return $this->allows($authUser, 'ForceDelete:Media');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Media');
+        return $this->allows($authUser, 'ForceDeleteAny:Media');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Media');
+        return $this->allows($authUser, 'RestoreAny:Media');
     }
 
-    public function replicate(AuthUser $authUser, Media $media): bool
+    public function replicate(Authenticatable $authUser, Media $media): bool
     {
-        return $authUser->can('Replicate:Media');
+        if ($media->write_protected) {
+            return false;
+        }
+
+        return $this->allows($authUser, 'Replicate:Media');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Media');
+        return $this->allows($authUser, 'Reorder:Media');
     }
 }

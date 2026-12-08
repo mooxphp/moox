@@ -3,11 +3,18 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Authorization\DefaultPermissionResolver;
+use Moox\Core\Contracts\PermissionResolver;
 use Moox\Media\Models\Media;
 use Moox\Media\Policies\MediaPolicy;
 use Tests\TestCase;
 
 uses(TestCase::class);
+
+beforeEach(function (): void {
+    // Domain rules (write_protected) must work without Spatie/roles.
+    app()->instance(PermissionResolver::class, new DefaultPermissionResolver);
+});
 
 function mediaAuthUser(): Authenticatable
 {

@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Media\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Media\Models\MediaCollection;
 
-class MediaCollectionPolicy
+class MediaCollectionPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:MediaCollection');
+        return $this->allows($authUser, 'ViewAny:MediaCollection');
     }
 
-    public function view(AuthUser $authUser, MediaCollection $mediaCollection): bool
+    public function view(Authenticatable $authUser, MediaCollection $mediaCollection): bool
     {
-        return $authUser->can('View:MediaCollection');
+        return $this->allows($authUser, 'View:MediaCollection');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:MediaCollection');
+        return $this->allows($authUser, 'Create:MediaCollection');
     }
 
-    public function update(AuthUser $authUser, MediaCollection $mediaCollection): bool
+    public function update(Authenticatable $authUser, MediaCollection $mediaCollection): bool
     {
-        return $authUser->can('Update:MediaCollection');
+        return $this->allows($authUser, 'Update:MediaCollection');
     }
 
-    public function delete(AuthUser $authUser, MediaCollection $mediaCollection): bool
+    public function delete(Authenticatable $authUser, MediaCollection $mediaCollection): bool
     {
-        return $authUser->can('Delete:MediaCollection');
+        return $this->allows($authUser, 'Delete:MediaCollection');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:MediaCollection');
+        return $this->allows($authUser, 'DeleteAny:MediaCollection');
     }
 
-    public function restore(AuthUser $authUser, MediaCollection $mediaCollection): bool
+    public function restore(Authenticatable $authUser, MediaCollection $mediaCollection): bool
     {
-        return $authUser->can('Restore:MediaCollection');
+        return $this->allows($authUser, 'Restore:MediaCollection');
     }
 
-    public function forceDelete(AuthUser $authUser, MediaCollection $mediaCollection): bool
+    public function forceDelete(Authenticatable $authUser, MediaCollection $mediaCollection): bool
     {
-        return $authUser->can('ForceDelete:MediaCollection');
+        return $this->allows($authUser, 'ForceDelete:MediaCollection');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:MediaCollection');
+        return $this->allows($authUser, 'ForceDeleteAny:MediaCollection');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:MediaCollection');
+        return $this->allows($authUser, 'RestoreAny:MediaCollection');
     }
 
-    public function replicate(AuthUser $authUser, MediaCollection $mediaCollection): bool
+    public function replicate(Authenticatable $authUser, MediaCollection $mediaCollection): bool
     {
-        return $authUser->can('Replicate:MediaCollection');
+        return $this->allows($authUser, 'Replicate:MediaCollection');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:MediaCollection');
+        return $this->allows($authUser, 'Reorder:MediaCollection');
     }
 }
