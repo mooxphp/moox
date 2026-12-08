@@ -34,7 +34,14 @@ Shield-specific setup (`shield:generate`, roles, super admin) stays in Shield it
 
 `SpatiePermissionResolver` calls `Gate::forUser($user)->allows($permission)`. Spatie’s `Gate::before` handles `checkPermissionTo` for permission **strings** (e.g. `ViewAny:Media`). That does **not** recurse into Moox model policies (those run for `Gate::allows('update', $model)`).
 
-There is **no** fallback to the permissive default if Spatie/Gate denies or errors.
+There is **no** fallback to the permissive default if Spatie/Gate denies or errors (exceptions propagate; deny stays deny).
+
+### Binding order
+
+1. `moox/permission` `singleton(PermissionResolver)` → Spatie resolver  
+2. `moox/core` `singletonIf(PermissionResolver)` → Default only if nothing bound yet  
+
+Either boot order works: Permission first keeps Spatie; Core first then Permission overrides with Spatie. Custom apps may `singleton()` / `instance()` their own resolver.
 
 Packages that need “is RBAC on?” (scopes, user-device) call `PermissionResolver::enforces()` — never Spatie `class_exists` / Schema probes.
 

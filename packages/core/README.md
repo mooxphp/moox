@@ -967,7 +967,7 @@ Moox Core owns the **permission check abstraction**. Functional packages (media,
 | `Moox\Core\Authorization\DefaultPermissionResolver` | Bound when no permission package is installed — `enforces()` false, `allows()` always `true` |
 | `Moox\Core\Policies\BasePolicy` | Shared base; `$this->allows($user, 'ViewAny:Media')` delegates to the resolver |
 
-Registration uses `singletonIf` in `CoreServiceProvider::packageRegistered()` so another package (typically `moox/permission`) can override the binding with `singleton()`.
+Registration uses `singletonIf` in `CoreServiceProvider::packageRegistered()` so another package (typically `moox/permission`) can override the binding with `singleton()`. Both provider orders are covered by unit tests in `tests/Unit/Authorization/PermissionResolverBindingTest.php`.
 
 **Rules:**
 
