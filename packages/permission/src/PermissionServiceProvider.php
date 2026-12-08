@@ -9,6 +9,7 @@ use Moox\Core\Installer\Contracts\AssetInstallerInterface;
 use Moox\Core\MooxServiceProvider;
 use Moox\Permission\Authorization\SpatiePermissionResolver;
 use Moox\Permission\Installers\PermissionInstaller;
+use Moox\Permission\Installers\PermissionShieldInstaller;
 use Spatie\LaravelPackageTools\Package;
 
 class PermissionServiceProvider extends MooxServiceProvider
@@ -34,6 +35,7 @@ class PermissionServiceProvider extends MooxServiceProvider
     {
         return [
             new PermissionInstaller,
+            new PermissionShieldInstaller,
         ];
     }
 
@@ -44,6 +46,12 @@ class PermissionServiceProvider extends MooxServiceProvider
                 'type' => 'permission-setup',
                 'data' => [
                     'shield-setup',
+                ],
+            ],
+            [
+                'type' => 'permission-shield',
+                'data' => [
+                    'shield-bootstrap',
                 ],
             ],
         ];

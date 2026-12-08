@@ -19,9 +19,18 @@ composer require moox/permission
 php artisan moox:install
 ```
 
-The installer publishes Shield/Spatie configuration, runs the permission migrations, and registers `FilamentShieldPlugin` in your panel (via `composer.json` → `extra.moox.install.plugins`).
+`php artisan moox:install` runs two Permission installers:
 
-Shield-specific setup (`shield:generate`, roles, super admin) stays in Shield itself — not in this package.
+| Type | Priority | What it does |
+|------|----------|----------------|
+| `permission-setup` | 15 | Publish `filament-shield` + Spatie config/migrations, migrate permission tables |
+| `permission-shield` | 110 (after plugins) | Optional `make:filament-user` → optional `shield:generate --all --option=permissions` (DB only, **no policy files**) → **required** `shield:super-admin` |
+
+Those three Artisan steps run in a **fresh PHP subprocess** (`PHP_BINARY artisan …`) so panel provider edits from PluginInstaller in the same `moox:install` run are loaded. Interactive prompts use TTY when available.
+
+`FilamentShieldPlugin` is registered via `composer.json` → `extra.moox.install.plugins`.
+
+Moox packages ship their own policies — Shield must only write permission **rows**, never generate policy classes into the app.
 
 ## Permission resolver
 
