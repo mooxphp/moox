@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Supplier\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Supplier\Models\Supplier;
 
-class SupplierPolicy
+class SupplierPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Supplier');
+        return $this->allows($authUser, 'ViewAny:Supplier');
     }
 
-    public function view(AuthUser $authUser, Supplier $supplier): bool
+    public function view(Authenticatable $authUser, Supplier $supplier): bool
     {
-        return $authUser->can('View:Supplier');
+        return $this->allows($authUser, 'View:Supplier');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Supplier');
+        return $this->allows($authUser, 'Create:Supplier');
     }
 
-    public function update(AuthUser $authUser, Supplier $supplier): bool
+    public function update(Authenticatable $authUser, Supplier $supplier): bool
     {
-        return $authUser->can('Update:Supplier');
+        return $this->allows($authUser, 'Update:Supplier');
     }
 
-    public function delete(AuthUser $authUser, Supplier $supplier): bool
+    public function delete(Authenticatable $authUser, Supplier $supplier): bool
     {
-        return $authUser->can('Delete:Supplier');
+        return $this->allows($authUser, 'Delete:Supplier');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Supplier');
+        return $this->allows($authUser, 'DeleteAny:Supplier');
     }
 
-    public function restore(AuthUser $authUser, Supplier $supplier): bool
+    public function restore(Authenticatable $authUser, Supplier $supplier): bool
     {
-        return $authUser->can('Restore:Supplier');
+        return $this->allows($authUser, 'Restore:Supplier');
     }
 
-    public function forceDelete(AuthUser $authUser, Supplier $supplier): bool
+    public function forceDelete(Authenticatable $authUser, Supplier $supplier): bool
     {
-        return $authUser->can('ForceDelete:Supplier');
+        return $this->allows($authUser, 'ForceDelete:Supplier');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Supplier');
+        return $this->allows($authUser, 'ForceDeleteAny:Supplier');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Supplier');
+        return $this->allows($authUser, 'RestoreAny:Supplier');
     }
 
-    public function replicate(AuthUser $authUser, Supplier $supplier): bool
+    public function replicate(Authenticatable $authUser, Supplier $supplier): bool
     {
-        return $authUser->can('Replicate:Supplier');
+        return $this->allows($authUser, 'Replicate:Supplier');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Supplier');
+        return $this->allows($authUser, 'Reorder:Supplier');
     }
 }

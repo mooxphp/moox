@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Staff\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Staff\Models\Staff;
 
-class StaffPolicy
+class StaffPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Staff');
+        return $this->allows($authUser, 'ViewAny:Staff');
     }
 
-    public function view(AuthUser $authUser, Staff $staff): bool
+    public function view(Authenticatable $authUser, Staff $staff): bool
     {
-        return $authUser->can('View:Staff');
+        return $this->allows($authUser, 'View:Staff');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Staff');
+        return $this->allows($authUser, 'Create:Staff');
     }
 
-    public function update(AuthUser $authUser, Staff $staff): bool
+    public function update(Authenticatable $authUser, Staff $staff): bool
     {
-        return $authUser->can('Update:Staff');
+        return $this->allows($authUser, 'Update:Staff');
     }
 
-    public function delete(AuthUser $authUser, Staff $staff): bool
+    public function delete(Authenticatable $authUser, Staff $staff): bool
     {
-        return $authUser->can('Delete:Staff');
+        return $this->allows($authUser, 'Delete:Staff');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Staff');
+        return $this->allows($authUser, 'DeleteAny:Staff');
     }
 
-    public function restore(AuthUser $authUser, Staff $staff): bool
+    public function restore(Authenticatable $authUser, Staff $staff): bool
     {
-        return $authUser->can('Restore:Staff');
+        return $this->allows($authUser, 'Restore:Staff');
     }
 
-    public function forceDelete(AuthUser $authUser, Staff $staff): bool
+    public function forceDelete(Authenticatable $authUser, Staff $staff): bool
     {
-        return $authUser->can('ForceDelete:Staff');
+        return $this->allows($authUser, 'ForceDelete:Staff');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Staff');
+        return $this->allows($authUser, 'ForceDeleteAny:Staff');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Staff');
+        return $this->allows($authUser, 'RestoreAny:Staff');
     }
 
-    public function replicate(AuthUser $authUser, Staff $staff): bool
+    public function replicate(Authenticatable $authUser, Staff $staff): bool
     {
-        return $authUser->can('Replicate:Staff');
+        return $this->allows($authUser, 'Replicate:Staff');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Staff');
+        return $this->allows($authUser, 'Reorder:Staff');
     }
 }

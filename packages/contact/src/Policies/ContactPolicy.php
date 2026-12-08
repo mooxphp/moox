@@ -1,71 +1,74 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Moox\Contact\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 
-class ContactPolicy
+class ContactPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Contact');
+        return $this->allows($authUser, 'ViewAny:Contact');
     }
 
-    public function view(AuthUser $authUser): bool
+    public function view(Authenticatable $authUser): bool
     {
-        return $authUser->can('View:Contact');
+        return $this->allows($authUser, 'View:Contact');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Contact');
+        return $this->allows($authUser, 'Create:Contact');
     }
 
-    public function update(AuthUser $authUser): bool
+    public function update(Authenticatable $authUser): bool
     {
-        return $authUser->can('Update:Contact');
+        return $this->allows($authUser, 'Update:Contact');
     }
 
-    public function delete(AuthUser $authUser): bool
+    public function delete(Authenticatable $authUser): bool
     {
-        return $authUser->can('Delete:Contact');
+        return $this->allows($authUser, 'Delete:Contact');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Contact');
+        return $this->allows($authUser, 'DeleteAny:Contact');
     }
 
-    public function restore(AuthUser $authUser): bool
+    public function restore(Authenticatable $authUser): bool
     {
-        return $authUser->can('Restore:Contact');
+        return $this->allows($authUser, 'Restore:Contact');
     }
 
-    public function forceDelete(AuthUser $authUser): bool
+    public function forceDelete(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDelete:Contact');
+        return $this->allows($authUser, 'ForceDelete:Contact');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Contact');
+        return $this->allows($authUser, 'ForceDeleteAny:Contact');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Contact');
+        return $this->allows($authUser, 'RestoreAny:Contact');
     }
 
-    public function replicate(AuthUser $authUser): bool
+    public function replicate(Authenticatable $authUser): bool
     {
-        return $authUser->can('Replicate:Contact');
+        return $this->allows($authUser, 'Replicate:Contact');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Contact');
+        return $this->allows($authUser, 'Reorder:Contact');
     }
 }

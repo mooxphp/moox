@@ -53,6 +53,15 @@ Example: `Moox\Media\Policies\MediaPolicy`.
 - `moox/category` — `CategoryPolicy`
 - `moox/page` — `PagePolicy`
 - `moox/user` — `UserPolicy` (removed Spatie table / permission-exists probes)
+- `moox/address` — `AddressPolicy`
+- `moox/company` — `CompanyPolicy`
+- `moox/contact` — `ContactPolicy`
+- `moox/customer` — `CustomerPolicy`
+- `moox/person` — `PersonPolicy`
+- `moox/supplier` — `SupplierPolicy`
+- `moox/department` — `DepartmentPolicy`, `DepartmentPersonPolicy`
+- `moox/tag` — `TagPolicy`
+- `moox/staff` — `StaffPolicy`
 
 Still pending: remaining package policies (same mechanical change) and special cases such as `ScopePolicy`.
 

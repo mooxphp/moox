@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Company\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Company\Models\Company;
+use Moox\Core\Policies\BasePolicy;
 
-class CompanyPolicy
+class CompanyPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Company');
+        return $this->allows($authUser, 'ViewAny:Company');
     }
 
-    public function view(AuthUser $authUser, Company $company): bool
+    public function view(Authenticatable $authUser, Company $company): bool
     {
-        return $authUser->can('View:Company');
+        return $this->allows($authUser, 'View:Company');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Company');
+        return $this->allows($authUser, 'Create:Company');
     }
 
-    public function update(AuthUser $authUser, Company $company): bool
+    public function update(Authenticatable $authUser, Company $company): bool
     {
-        return $authUser->can('Update:Company');
+        return $this->allows($authUser, 'Update:Company');
     }
 
-    public function delete(AuthUser $authUser, Company $company): bool
+    public function delete(Authenticatable $authUser, Company $company): bool
     {
-        return $authUser->can('Delete:Company');
+        return $this->allows($authUser, 'Delete:Company');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Company');
+        return $this->allows($authUser, 'DeleteAny:Company');
     }
 
-    public function restore(AuthUser $authUser, Company $company): bool
+    public function restore(Authenticatable $authUser, Company $company): bool
     {
-        return $authUser->can('Restore:Company');
+        return $this->allows($authUser, 'Restore:Company');
     }
 
-    public function forceDelete(AuthUser $authUser, Company $company): bool
+    public function forceDelete(Authenticatable $authUser, Company $company): bool
     {
-        return $authUser->can('ForceDelete:Company');
+        return $this->allows($authUser, 'ForceDelete:Company');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Company');
+        return $this->allows($authUser, 'ForceDeleteAny:Company');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Company');
+        return $this->allows($authUser, 'RestoreAny:Company');
     }
 
-    public function replicate(AuthUser $authUser, Company $company): bool
+    public function replicate(Authenticatable $authUser, Company $company): bool
     {
-        return $authUser->can('Replicate:Company');
+        return $this->allows($authUser, 'Replicate:Company');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Company');
+        return $this->allows($authUser, 'Reorder:Company');
     }
 }

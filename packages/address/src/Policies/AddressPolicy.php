@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Address\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Address\Models\Address;
+use Moox\Core\Policies\BasePolicy;
 
-class AddressPolicy
+class AddressPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Address');
+        return $this->allows($authUser, 'ViewAny:Address');
     }
 
-    public function view(AuthUser $authUser, Address $address): bool
+    public function view(Authenticatable $authUser, Address $address): bool
     {
-        return $authUser->can('View:Address');
+        return $this->allows($authUser, 'View:Address');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Address');
+        return $this->allows($authUser, 'Create:Address');
     }
 
-    public function update(AuthUser $authUser, Address $address): bool
+    public function update(Authenticatable $authUser, Address $address): bool
     {
-        return $authUser->can('Update:Address');
+        return $this->allows($authUser, 'Update:Address');
     }
 
-    public function delete(AuthUser $authUser, Address $address): bool
+    public function delete(Authenticatable $authUser, Address $address): bool
     {
-        return $authUser->can('Delete:Address');
+        return $this->allows($authUser, 'Delete:Address');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Address');
+        return $this->allows($authUser, 'DeleteAny:Address');
     }
 
-    public function restore(AuthUser $authUser, Address $address): bool
+    public function restore(Authenticatable $authUser, Address $address): bool
     {
-        return $authUser->can('Restore:Address');
+        return $this->allows($authUser, 'Restore:Address');
     }
 
-    public function forceDelete(AuthUser $authUser, Address $address): bool
+    public function forceDelete(Authenticatable $authUser, Address $address): bool
     {
-        return $authUser->can('ForceDelete:Address');
+        return $this->allows($authUser, 'ForceDelete:Address');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Address');
+        return $this->allows($authUser, 'ForceDeleteAny:Address');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Address');
+        return $this->allows($authUser, 'RestoreAny:Address');
     }
 
-    public function replicate(AuthUser $authUser, Address $address): bool
+    public function replicate(Authenticatable $authUser, Address $address): bool
     {
-        return $authUser->can('Replicate:Address');
+        return $this->allows($authUser, 'Replicate:Address');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Address');
+        return $this->allows($authUser, 'Reorder:Address');
     }
 }

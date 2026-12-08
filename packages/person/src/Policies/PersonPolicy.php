@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Person\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Person\Models\Person;
 
-class PersonPolicy
+class PersonPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Person');
+        return $this->allows($authUser, 'ViewAny:Person');
     }
 
-    public function view(AuthUser $authUser, Person $person): bool
+    public function view(Authenticatable $authUser, Person $person): bool
     {
-        return $authUser->can('View:Person');
+        return $this->allows($authUser, 'View:Person');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Person');
+        return $this->allows($authUser, 'Create:Person');
     }
 
-    public function update(AuthUser $authUser, Person $person): bool
+    public function update(Authenticatable $authUser, Person $person): bool
     {
-        return $authUser->can('Update:Person');
+        return $this->allows($authUser, 'Update:Person');
     }
 
-    public function delete(AuthUser $authUser, Person $person): bool
+    public function delete(Authenticatable $authUser, Person $person): bool
     {
-        return $authUser->can('Delete:Person');
+        return $this->allows($authUser, 'Delete:Person');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Person');
+        return $this->allows($authUser, 'DeleteAny:Person');
     }
 
-    public function restore(AuthUser $authUser, Person $person): bool
+    public function restore(Authenticatable $authUser, Person $person): bool
     {
-        return $authUser->can('Restore:Person');
+        return $this->allows($authUser, 'Restore:Person');
     }
 
-    public function forceDelete(AuthUser $authUser, Person $person): bool
+    public function forceDelete(Authenticatable $authUser, Person $person): bool
     {
-        return $authUser->can('ForceDelete:Person');
+        return $this->allows($authUser, 'ForceDelete:Person');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Person');
+        return $this->allows($authUser, 'ForceDeleteAny:Person');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Person');
+        return $this->allows($authUser, 'RestoreAny:Person');
     }
 
-    public function replicate(AuthUser $authUser, Person $person): bool
+    public function replicate(Authenticatable $authUser, Person $person): bool
     {
-        return $authUser->can('Replicate:Person');
+        return $this->allows($authUser, 'Replicate:Person');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Person');
+        return $this->allows($authUser, 'Reorder:Person');
     }
 }

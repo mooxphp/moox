@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Department\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Department\Models\Department;
 
-class DepartmentPolicy
+class DepartmentPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Department');
+        return $this->allows($authUser, 'ViewAny:Department');
     }
 
-    public function view(AuthUser $authUser, Department $department): bool
+    public function view(Authenticatable $authUser, Department $department): bool
     {
-        return $authUser->can('View:Department');
+        return $this->allows($authUser, 'View:Department');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Department');
+        return $this->allows($authUser, 'Create:Department');
     }
 
-    public function update(AuthUser $authUser, Department $department): bool
+    public function update(Authenticatable $authUser, Department $department): bool
     {
-        return $authUser->can('Update:Department');
+        return $this->allows($authUser, 'Update:Department');
     }
 
-    public function delete(AuthUser $authUser, Department $department): bool
+    public function delete(Authenticatable $authUser, Department $department): bool
     {
-        return $authUser->can('Delete:Department');
+        return $this->allows($authUser, 'Delete:Department');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Department');
+        return $this->allows($authUser, 'DeleteAny:Department');
     }
 
-    public function restore(AuthUser $authUser, Department $department): bool
+    public function restore(Authenticatable $authUser, Department $department): bool
     {
-        return $authUser->can('Restore:Department');
+        return $this->allows($authUser, 'Restore:Department');
     }
 
-    public function forceDelete(AuthUser $authUser, Department $department): bool
+    public function forceDelete(Authenticatable $authUser, Department $department): bool
     {
-        return $authUser->can('ForceDelete:Department');
+        return $this->allows($authUser, 'ForceDelete:Department');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Department');
+        return $this->allows($authUser, 'ForceDeleteAny:Department');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Department');
+        return $this->allows($authUser, 'RestoreAny:Department');
     }
 
-    public function replicate(AuthUser $authUser, Department $department): bool
+    public function replicate(Authenticatable $authUser, Department $department): bool
     {
-        return $authUser->can('Replicate:Department');
+        return $this->allows($authUser, 'Replicate:Department');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Department');
+        return $this->allows($authUser, 'Reorder:Department');
     }
 }

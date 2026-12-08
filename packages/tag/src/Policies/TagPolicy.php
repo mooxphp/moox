@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Tag\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Tag\Models\Tag;
 
-class TagPolicy
+class TagPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Tag');
+        return $this->allows($authUser, 'ViewAny:Tag');
     }
 
-    public function view(AuthUser $authUser, Tag $tag): bool
+    public function view(Authenticatable $authUser, Tag $tag): bool
     {
-        return $authUser->can('View:Tag');
+        return $this->allows($authUser, 'View:Tag');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Tag');
+        return $this->allows($authUser, 'Create:Tag');
     }
 
-    public function update(AuthUser $authUser, Tag $tag): bool
+    public function update(Authenticatable $authUser, Tag $tag): bool
     {
-        return $authUser->can('Update:Tag');
+        return $this->allows($authUser, 'Update:Tag');
     }
 
-    public function delete(AuthUser $authUser, Tag $tag): bool
+    public function delete(Authenticatable $authUser, Tag $tag): bool
     {
-        return $authUser->can('Delete:Tag');
+        return $this->allows($authUser, 'Delete:Tag');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Tag');
+        return $this->allows($authUser, 'DeleteAny:Tag');
     }
 
-    public function restore(AuthUser $authUser, Tag $tag): bool
+    public function restore(Authenticatable $authUser, Tag $tag): bool
     {
-        return $authUser->can('Restore:Tag');
+        return $this->allows($authUser, 'Restore:Tag');
     }
 
-    public function forceDelete(AuthUser $authUser, Tag $tag): bool
+    public function forceDelete(Authenticatable $authUser, Tag $tag): bool
     {
-        return $authUser->can('ForceDelete:Tag');
+        return $this->allows($authUser, 'ForceDelete:Tag');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Tag');
+        return $this->allows($authUser, 'ForceDeleteAny:Tag');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Tag');
+        return $this->allows($authUser, 'RestoreAny:Tag');
     }
 
-    public function replicate(AuthUser $authUser, Tag $tag): bool
+    public function replicate(Authenticatable $authUser, Tag $tag): bool
     {
-        return $authUser->can('Replicate:Tag');
+        return $this->allows($authUser, 'Replicate:Tag');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Tag');
+        return $this->allows($authUser, 'Reorder:Tag');
     }
 }

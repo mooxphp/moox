@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Customer\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Customer\Models\Customer;
 
-class CustomerPolicy
+class CustomerPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Customer');
+        return $this->allows($authUser, 'ViewAny:Customer');
     }
 
-    public function view(AuthUser $authUser, Customer $customer): bool
+    public function view(Authenticatable $authUser, Customer $customer): bool
     {
-        return $authUser->can('View:Customer');
+        return $this->allows($authUser, 'View:Customer');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Customer');
+        return $this->allows($authUser, 'Create:Customer');
     }
 
-    public function update(AuthUser $authUser, Customer $customer): bool
+    public function update(Authenticatable $authUser, Customer $customer): bool
     {
-        return $authUser->can('Update:Customer');
+        return $this->allows($authUser, 'Update:Customer');
     }
 
-    public function delete(AuthUser $authUser, Customer $customer): bool
+    public function delete(Authenticatable $authUser, Customer $customer): bool
     {
-        return $authUser->can('Delete:Customer');
+        return $this->allows($authUser, 'Delete:Customer');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Customer');
+        return $this->allows($authUser, 'DeleteAny:Customer');
     }
 
-    public function restore(AuthUser $authUser, Customer $customer): bool
+    public function restore(Authenticatable $authUser, Customer $customer): bool
     {
-        return $authUser->can('Restore:Customer');
+        return $this->allows($authUser, 'Restore:Customer');
     }
 
-    public function forceDelete(AuthUser $authUser, Customer $customer): bool
+    public function forceDelete(Authenticatable $authUser, Customer $customer): bool
     {
-        return $authUser->can('ForceDelete:Customer');
+        return $this->allows($authUser, 'ForceDelete:Customer');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Customer');
+        return $this->allows($authUser, 'ForceDeleteAny:Customer');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Customer');
+        return $this->allows($authUser, 'RestoreAny:Customer');
     }
 
-    public function replicate(AuthUser $authUser, Customer $customer): bool
+    public function replicate(Authenticatable $authUser, Customer $customer): bool
     {
-        return $authUser->can('Replicate:Customer');
+        return $this->allows($authUser, 'Replicate:Customer');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Customer');
+        return $this->allows($authUser, 'Reorder:Customer');
     }
 }
