@@ -15,8 +15,9 @@ The Moox Core package provides common features, used by all Moox packages. If yo
 -   Simple Items - provides simple form actions and features
 -   Soft Delete Items - provides soft delete actions, features and tabs
 -   Publishable Items - provides publis and soft delete features, actions and tabs
+-   Authorization abstraction - `PermissionResolver` + `BasePolicy` so packages work with or without `moox/permission`
 
-The last three features provide traits for model, resource and resource pages. They are named Single... as they can not be used together with other Single... traits. You need to also include the Base traits. Example:
+The last three item features provide traits for model, resource and resource pages. They are named Single... as they can not be used together with other Single... traits. You need to also include the Base traits. Example:
 
 ```php
 use Moox\Core\Traits\Base\BaseInResource;
@@ -955,6 +956,44 @@ Moox Core provides a couple of (non-publishable) assets, loaded by a dynamic rou
 ## Changelog
 
 Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
+
+## Authorization
+
+Moox Core owns the **permission check abstraction**. Functional packages (media, news, …) must not depend on Spatie Permission or Filament Shield directly.
+
+| Component | Role |
+|-----------|------|
+| `Moox\Core\Contracts\PermissionResolver` | Contract: `allows(Authenticatable $user, string $permission): bool` |
+| `Moox\Core\Authorization\DefaultPermissionResolver` | Bound when no permission package is installed — always returns `true` |
+| `Moox\Core\Policies\BasePolicy` | Shared base; `$this->allows($user, 'ViewAny:Media')` delegates to the resolver |
+
+Registration uses `singletonIf` in `CoreServiceProvider::packageRegistered()` so another package (typically `moox/permission`) can override the binding with `singleton()`.
+
+**Rules:**
+
+- Installation of `moox/permission` activates Spatie-backed checks; uninstalling it restores the permissive default. No feature flags or `class_exists()` on Spatie from Core.
+- Domain rules (ownership, tenancy, `write_protected`, …) stay in the concrete policy and run **before** `$this->allows(...)`.
+- Do not add a policy `before()` that globally bypasses authorization.
+
+Example:
+
+```php
+use Moox\Core\Policies\BasePolicy;
+
+class MediaPolicy extends BasePolicy
+{
+    public function update(Authenticatable $user, Media $media): bool
+    {
+        if ($media->write_protected) {
+            return false;
+        }
+
+        return $this->allows($user, 'Update:Media');
+    }
+}
+```
+
+See also `moox/permission` for `SpatiePermissionResolver`.
 
 ## Security Vulnerabilities
 

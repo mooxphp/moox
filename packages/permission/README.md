@@ -2,7 +2,15 @@
 
 # Moox Permission
 
-Moox Permission is a thin layer around [Filament Shield](https://github.com/bezhanSalleh/filament-shield). It pulls in Shield via Composer, registers `SpatiePermissionResolver` for `moox/core`'s `PermissionResolver` contract, and provides a shared `DefaultPolicy` fallback when no dedicated policy exists.
+Moox Permission is a thin layer around [Filament Shield](https://github.com/bezhanSalleh/filament-shield) and [Spatie Laravel Permission](https://github.com/spatie/laravel-permission).
+
+It:
+
+- Registers `SpatiePermissionResolver` for the `Moox\Core\Contracts\PermissionResolver` contract
+- Integrates Filament Shield (roles / permission sync UI)
+- Keeps `DefaultPolicy` available as a legacy/shared fallback class
+
+Core owns the abstraction; this package only supplies the Spatie-backed implementation.
 
 ## Installation
 
@@ -17,13 +25,36 @@ Shield-specific setup (`shield:generate`, roles, super admin) stays in Shield it
 
 ## Permission resolver
 
-- Without this package, `moox/core` binds `DefaultPermissionResolver` (role checks allow).
-- With this package installed, `SpatiePermissionResolver` replaces that binding and checks Spatie/Shield permissions.
-- Package policies should extend `Moox\Core\Policies\BasePolicy` and call `$this->allows(...)`.
+| App setup | Bound resolver | Role permission checks |
+|-----------|----------------|------------------------|
+| Only `moox/core` | `DefaultPermissionResolver` | Always allow |
+| `moox/core` + `moox/permission` | `SpatiePermissionResolver` | Spatie / Shield via Laravel Gate |
+
+`PermissionServiceProvider` registers the Spatie resolver with `singleton()`, which overrides Core’s `singletonIf()` default.
+
+`SpatiePermissionResolver` calls `Gate::forUser($user)->allows($permission)`. Spatie’s `Gate::before` handles `checkPermissionTo` for permission **strings** (e.g. `ViewAny:Media`). That does **not** recurse into Moox model policies (those run for `Gate::allows('update', $model)`).
+
+There is **no** fallback to the permissive default if Spatie/Gate denies or errors.
+
+## Writing package policies
+
+1. Keep the policy in the functional package (e.g. `moox/media`).
+2. Extend `Moox\Core\Policies\BasePolicy`.
+3. Use `$this->allows($user, 'Action:Model')` for Shield-style permission names.
+4. Put domain checks (tenancy, `write_protected`, ownership) **before** `allows()`.
+5. Do **not** require `moox/permission` in the package’s `composer.json` — only `moox/core`.
+
+Example: `Moox\Media\Policies\MediaPolicy`.
 
 ## Default Policy
 
-`Moox\Permission\Policies\DefaultPolicy` remains available as a shared fallback class. Package resources should ship and register their own policies; Core no longer references this class.
+`Moox\Permission\Policies\DefaultPolicy` remains in this package for legacy use. New Moox resources should ship their own policies extending `BasePolicy`. Core does not import or register `DefaultPolicy`.
+
+## Shield
+
+- Moox packages ship and register their own policies.
+- Shield manages / syncs permission names; it must not replace Moox policies.
+- Permission name format follows Filament Shield config (typically `Action:Model`, pascal case).
 
 ## License
 
