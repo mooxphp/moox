@@ -105,7 +105,10 @@ src/Installer/
 │   ├── ConfigInstaller.php
 │   ├── TranslationInstaller.php
 │   ├── SeederInstaller.php
-│   └── PluginInstaller.php
+│   ├── PluginInstaller.php
+│   └── FilamentUserInstaller.php    # make:filament-user (priority 105)
+├── Support/
+│   └── ArtisanSubprocess.php        # Fresh PHP artisan process + TTY
 ├── Traits/
 │   ├── HasCustomInstallers.php
 │   ├── HasInstallationHooks.php

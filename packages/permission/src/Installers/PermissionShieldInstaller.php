@@ -6,7 +6,7 @@ namespace Moox\Permission\Installers;
 
 use Filament\Facades\Filament;
 use Moox\Core\Installer\AbstractAssetInstaller;
-use Symfony\Component\Process\Process;
+use Moox\Core\Installer\Support\ArtisanSubprocess;
 
 use function Moox\Prompts\confirm;
 use function Moox\Prompts\error;
@@ -14,11 +14,11 @@ use function Moox\Prompts\note;
 use function Moox\Prompts\select;
 
 /**
- * Post-plugin Shield bootstrap: Filament user, DB permissions only, super_admin.
+ * Post-plugin Shield bootstrap: DB permissions only + required super_admin.
  *
- * Runs after PluginInstaller. Artisan Shield steps use a fresh PHP subprocess so
- * panel provider file changes from this install run are loaded.
- * Does not generate policy files — Moox packages ship their own policies.
+ * Filament users are created by Core's FilamentUserInstaller (priority 105).
+ * Artisan steps use a fresh PHP subprocess so panel provider file changes
+ * from this install run are loaded. Does not generate policy files.
  */
 class PermissionShieldInstaller extends AbstractAssetInstaller
 {
@@ -29,13 +29,13 @@ class PermissionShieldInstaller extends AbstractAssetInstaller
 
     public function getLabel(): string
     {
-        return 'Permission Shield (user + permissions DB + super_admin)';
+        return 'Permission Shield (permissions DB + super_admin)';
     }
 
     protected function getDefaultConfig(): array
     {
         $config = parent::getDefaultConfig();
-        // After migrations/config (15) and plugins (100).
+        // After filament-user (105) and plugins (100).
         $config['priority'] = 110;
 
         return $config;
@@ -48,7 +48,6 @@ class PermissionShieldInstaller extends AbstractAssetInstaller
 
     public function checkExists(string $packageName, array $items): bool
     {
-        // Always offer — generate/user/super-admin are idempotent-ish and interactive.
         return false;
     }
 
@@ -71,25 +70,12 @@ class PermissionShieldInstaller extends AbstractAssetInstaller
 
             note("Using Filament panel [{$panelId}].");
 
-            if (confirm(label: 'Create a Filament user now? (make:filament-user)', default: true)) {
-                note('👤 Running make:filament-user (fresh process)…');
-                $exitCode = $this->callArtisanSubprocess('make:filament-user', [
-                    '--panel' => $panelId,
-                ]);
-
-                if ($exitCode !== 0) {
-                    error('⚠️ make:filament-user failed.');
-
-                    return false;
-                }
-            }
-
             if (confirm(
                 label: 'Generate Shield permissions in the database only? (no policy files)',
                 default: true,
             )) {
                 note('🔐 Running shield:generate --all --option=permissions (fresh process)…');
-                $exitCode = $this->callArtisanSubprocess('shield:generate', [
+                $exitCode = ArtisanSubprocess::run('shield:generate', [
                     '--all' => true,
                     '--option' => 'permissions',
                     '--panel' => $panelId,
@@ -107,7 +93,7 @@ class PermissionShieldInstaller extends AbstractAssetInstaller
 
             // Required: without super_admin, ScopePolicy / Shield admin access stay locked out.
             note('🛡️ Running shield:super-admin (required, fresh process)…');
-            $exitCode = $this->callArtisanSubprocess('shield:super-admin', [
+            $exitCode = ArtisanSubprocess::run('shield:super-admin', [
                 '--panel' => $panelId,
             ]);
 
@@ -146,68 +132,5 @@ class PermissionShieldInstaller extends AbstractAssetInstaller
             options: $panels,
             default: $default,
         );
-    }
-
-    /**
-     * Run artisan in a new PHP process so Disk changes (panel plugins) are booted.
-     *
-     * @param  array<string, mixed>  $parameters
-     */
-    protected function callArtisanSubprocess(string $command, array $parameters = []): int
-    {
-        $process = new Process(
-            $this->buildArtisanSubprocessCommand($command, $parameters),
-            $this->applicationBasePath(),
-        );
-        $process->setTimeout(null);
-
-        if (Process::isTtySupported()) {
-            $process->setTty(true);
-        }
-
-        $process->run(function (string $type, string $buffer): void {
-            echo $buffer;
-        });
-
-        return $process->getExitCode() ?? 1;
-    }
-
-    /**
-     * @param  array<string, mixed>  $parameters
-     * @return list<string>
-     */
-    public function buildArtisanSubprocessCommand(string $command, array $parameters = []): array
-    {
-        $argv = [
-            PHP_BINARY,
-            $this->artisanPath(),
-            $command,
-        ];
-
-        foreach ($parameters as $name => $value) {
-            if ($value === false || $value === null) {
-                continue;
-            }
-
-            if ($value === true) {
-                $argv[] = (string) $name;
-
-                continue;
-            }
-
-            $argv[] = $name.'='.$value;
-        }
-
-        return $argv;
-    }
-
-    protected function applicationBasePath(): string
-    {
-        return base_path();
-    }
-
-    protected function artisanPath(): string
-    {
-        return base_path('artisan');
     }
 }

@@ -24,9 +24,11 @@ php artisan moox:install
 | Type | Priority | What it does |
 |------|----------|----------------|
 | `permission-setup` | 15 | Publish `filament-shield` + Spatie config/migrations, migrate permission tables |
-| `permission-shield` | 110 (after plugins) | Optional `make:filament-user` → optional `shield:generate --all --option=permissions` (DB only, **no policy files**) → **required** `shield:super-admin` |
+| `permission-shield` | 110 | Optional `shield:generate --all --option=permissions` (DB only, **no policy files**) → **required** `shield:super-admin` |
 
-Those three Artisan steps run in a **fresh PHP subprocess** (`PHP_BINARY artisan …`) so panel provider edits from PluginInstaller in the same `moox:install` run are loaded. Interactive prompts use TTY when available.
+Filament users are **not** created here — use Core’s `filament-user` installer (priority 105, after plugins). Run that first when the auth model has no users, then `permission-shield`.
+
+Shield Artisan steps run in a **fresh PHP subprocess** (`Moox\Core\Installer\Support\ArtisanSubprocess`) so panel provider edits from PluginInstaller in the same `moox:install` run are loaded. Interactive prompts use TTY when available.
 
 `FilamentShieldPlugin` is registered via `composer.json` → `extra.moox.install.plugins`.
 

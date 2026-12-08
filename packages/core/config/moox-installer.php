@@ -45,6 +45,12 @@ return [
             'priority' => 100,
             'allow_multiple_panels' => true,
         ],
+
+        // Also registered via CoreServiceProvider::getCustomInstallers().
+        'filament-user' => [
+            'enabled' => true,
+            'priority' => 105,
+        ],
     ],
 
     /*

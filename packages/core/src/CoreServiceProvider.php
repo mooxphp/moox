@@ -10,6 +10,8 @@ use Moox\Core\Console\Commands\MooxInstallCommand;
 use Moox\Core\Console\Commands\PublishScheduledContentCommand;
 use Moox\Core\Console\Commands\ScopesSyncCommand;
 use Moox\Core\Contracts\PermissionResolver;
+use Moox\Core\Installer\Contracts\AssetInstallerInterface;
+use Moox\Core\Installer\Installers\FilamentUserInstaller;
 use Moox\Core\Services\RelationService;
 use Moox\Core\Services\ScopeAssignmentValidator;
 use Moox\Core\Services\ScopeRegistry;
@@ -68,6 +70,31 @@ class CoreServiceProvider extends MooxServiceProvider
             ->hasMigration('create_scopes_table')
             ->hasRoutes(['api', 'web'])
             ->hasCommands([MooxInstallCommand::class, PublishScheduledContentCommand::class, ScopesSyncCommand::class]);
+    }
+
+    /**
+     * @return array<AssetInstallerInterface>
+     */
+    public function getCustomInstallers(): array
+    {
+        return [
+            new FilamentUserInstaller,
+        ];
+    }
+
+    /**
+     * @return list<array{type: string, data: list<string>}>
+     */
+    public function getCustomInstallAssets(): array
+    {
+        return [
+            [
+                'type' => 'filament-user',
+                'data' => [
+                    'create-filament-user',
+                ],
+            ],
+        ];
     }
 
     protected function getPackageNames(): array
