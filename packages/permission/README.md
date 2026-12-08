@@ -48,7 +48,7 @@ Example: `Moox\Media\Policies\MediaPolicy`.
 
 ## Default Policy
 
-`Moox\Permission\Policies\DefaultPolicy` remains in this package for legacy use. New Moox resources should ship their own policies extending `BasePolicy`. Core does not import or register `DefaultPolicy`.
+`Moox\Permission\Policies\DefaultPolicy` remains in this package for legacy use. It extends `BasePolicy` and routes permission strings through `PermissionResolver` (no `class_exists` / DB probes). Method names (`view`, `edit`, `viewOwn`, …) are legacy; new Moox resources should ship their own policies with standard Laravel ability names and Shield keys (`ViewAny:Model`, …). Core does not import or register `DefaultPolicy`.
 
 ## Shield
 

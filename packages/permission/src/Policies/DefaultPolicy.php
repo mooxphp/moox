@@ -1,12 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Moox\Permission\Policies;
 
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Schema;
-use Spatie\Permission\PermissionRegistrar;
+use Moox\Core\Policies\BasePolicy;
 
-class DefaultPolicy
+/**
+ * Legacy shared fallback policy.
+ *
+ * Prefer package-owned policies that extend BasePolicy with standard
+ * Laravel signatures (viewAny, view, update, …) and Shield permission names.
+ *
+ * Permission checks go through PermissionResolver (no class_exists / Schema probes).
+ */
+class DefaultPolicy extends BasePolicy
 {
     protected mixed $user;
 
@@ -19,24 +29,12 @@ class DefaultPolicy
 
     protected function hasPermission(string $permission): bool
     {
-        if (! $this->permissionSystemAvailable()) {
+        if (! $this->user instanceof Authenticatable) {
+            // Legacy behaviour: no authenticated user → do not block.
             return true;
         }
 
-        if (! $this->user || ! method_exists($this->user, 'hasPermissionTo')) {
-            return true;
-        }
-
-        return $this->user->hasPermissionTo($permission);
-    }
-
-    protected function permissionSystemAvailable(): bool
-    {
-        if (! class_exists(PermissionRegistrar::class)) {
-            return false;
-        }
-
-        return Schema::hasTable('permissions');
+        return $this->allows($this->user, $permission);
     }
 
     public function view(): bool
@@ -71,21 +69,37 @@ class DefaultPolicy
 
     public function viewOwn($model): bool
     {
+        if (! $this->user instanceof Authenticatable) {
+            return false;
+        }
+
         return $this->hasPermission('view own') && $model->user_id === $this->user->id;
     }
 
     public function editOwn($model): bool
     {
+        if (! $this->user instanceof Authenticatable) {
+            return false;
+        }
+
         return $this->hasPermission('edit own') && $model->user_id === $this->user->id;
     }
 
     public function deleteOwn($model): bool
     {
+        if (! $this->user instanceof Authenticatable) {
+            return false;
+        }
+
         return $this->hasPermission('delete own') && $model->user_id === $this->user->id;
     }
 
     public function publishOwn($model): bool
     {
+        if (! $this->user instanceof Authenticatable) {
+            return false;
+        }
+
         return $this->hasPermission('publish own') && $model->user_id === $this->user->id;
     }
 
