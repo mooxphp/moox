@@ -34,7 +34,9 @@ it('asks the gate for the given permission', function (): void {
             return null;
         }
 
-        public function setRememberToken($value): void {}
+        public function setRememberToken($value): void
+        {
+        }
 
         public function getRememberTokenName(): string
         {
@@ -87,7 +89,9 @@ it('returns false when the gate denies the permission', function (): void {
             return null;
         }
 
-        public function setRememberToken($value): void {}
+        public function setRememberToken($value): void
+        {
+        }
 
         public function getRememberTokenName(): string
         {

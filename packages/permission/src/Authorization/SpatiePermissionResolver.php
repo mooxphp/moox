@@ -21,7 +21,8 @@ class SpatiePermissionResolver implements PermissionResolver
 {
     public function __construct(
         protected Gate $gate,
-    ) {}
+    ) {
+    }
 
     public function allows(Authenticatable $user, string $permission): bool
     {
