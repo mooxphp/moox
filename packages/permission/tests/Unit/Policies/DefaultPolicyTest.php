@@ -49,7 +49,9 @@ it('allows legacy permission checks via the resolver without Spatie probes', fun
                     return null;
                 }
 
-                public function setRememberToken($value): void {}
+                public function setRememberToken($value): void
+                {
+                }
 
                 public function getRememberTokenName(): string
                 {
@@ -98,7 +100,9 @@ it('still enforces ownership on *Own methods', function (): void {
                     return null;
                 }
 
-                public function setRememberToken($value): void {}
+                public function setRememberToken($value): void
+                {
+                }
 
                 public function getRememberTokenName(): string
                 {
