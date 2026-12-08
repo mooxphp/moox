@@ -1,10 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Moox\Prompts\Filament\Pages;
 
 use Filament\Facades\Filament;
 use Filament\Pages\Page;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Console\Kernel;
+use Moox\Core\Contracts\PermissionResolver;
 
 class RunCommandPage extends Page
 {
@@ -19,8 +23,8 @@ class RunCommandPage extends Page
     {
         $user = Filament::auth()?->user();
 
-        if ($user && method_exists($user, 'can')) {
-            return (bool) $user->can('View:RunCommandPage');
+        if ($user instanceof Authenticatable) {
+            return app(PermissionResolver::class)->allows($user, 'View:RunCommandPage');
         }
 
         return parent::canAccess();

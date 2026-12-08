@@ -23,8 +23,10 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Js;
+use Moox\Core\Contracts\PermissionResolver;
 use Moox\MailTemplate\Models\MailTemplate;
 use Moox\MailTemplate\Support\MailSendConfig;
 use Moox\MailTesting\Enums\Engine;
@@ -61,8 +63,8 @@ class MailTestingPage extends Page
     {
         $user = Filament::auth()?->user();
 
-        if ($user && method_exists($user, 'can')) {
-            return (bool) $user->can('View:MailTestingPage');
+        if ($user instanceof Authenticatable) {
+            return app(PermissionResolver::class)->allows($user, 'View:MailTestingPage');
         }
 
         return parent::canAccess();

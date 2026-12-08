@@ -71,7 +71,7 @@ MOOX_IMPERSONATE_TARGETS=finance,portal
 MOOX_IMPERSONATE_AUDIT=true
 ```
 
-Who may impersonate is **not** an env flag — register Shield custom permissions `Impersonate:PortalUser` / `Impersonate:FinanceUser` and assign them to Admin/Support roles.
+Who may impersonate is **not** an env flag — register Shield custom permissions `Impersonate:PortalUser` / `Impersonate:FinanceUser` and assign them to Admin/Support roles. `userMay()` checks those strings via `PermissionResolver` (not `$user->can()`).
 
 ### User-device trust while impersonating
 

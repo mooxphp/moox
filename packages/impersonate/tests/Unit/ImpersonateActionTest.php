@@ -2,41 +2,14 @@
 
 declare(strict_types=1);
 
-use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Contracts\PermissionResolver;
 use Moox\Impersonate\Filament\Actions\ImpersonateAction;
 
-it('exposes the ImpersonateAction helper', function (): void {
-    expect(class_exists(ImpersonateAction::class))->toBeTrue();
-});
-
-it('respects the global switch and allowlisted targets', function (): void {
-    $config = [
-        'enabled' => true,
-        'targets' => ['finance', 'portal'],
-    ];
-
-    expect(ImpersonateAction::isEnabled(null, $config))->toBeTrue()
-        ->and(ImpersonateAction::isEnabled('finance', $config))->toBeTrue()
-        ->and(ImpersonateAction::isEnabled('portal', $config))->toBeTrue()
-        ->and(ImpersonateAction::isEnabled('admin', $config))->toBeFalse();
-
-    $config['targets'] = ['finance'];
-
-    expect(ImpersonateAction::isEnabled('portal', $config))->toBeFalse();
-
-    $config['enabled'] = false;
-
-    expect(ImpersonateAction::isEnabled(null, $config))->toBeFalse()
-        ->and(ImpersonateAction::isEnabled('finance', $config))->toBeFalse();
-});
-
-it('requires a mapped shield permission when permissions.required is true', function (): void {
-    $user = new class implements Authenticatable, Authorizable
+function makeImpersonateAuthUser(): Authenticatable
+{
+    return new class implements Authenticatable
     {
-        /** @var list<string> */
-        public array $abilities = ['Impersonate:PortalUser'];
-
         public function getAuthIdentifierName(): string
         {
             return 'id';
@@ -70,25 +43,51 @@ it('requires a mapped shield permission when permissions.required is true', func
         {
             return 'remember_token';
         }
+    };
+}
 
-        public function can($abilities, $arguments = []): bool
+it('exposes the ImpersonateAction helper', function (): void {
+    expect(class_exists(ImpersonateAction::class))->toBeTrue();
+});
+
+it('respects the global switch and allowlisted targets', function (): void {
+    $config = [
+        'enabled' => true,
+        'targets' => ['finance', 'portal'],
+    ];
+
+    expect(ImpersonateAction::isEnabled(null, $config))->toBeTrue()
+        ->and(ImpersonateAction::isEnabled('finance', $config))->toBeTrue()
+        ->and(ImpersonateAction::isEnabled('portal', $config))->toBeTrue()
+        ->and(ImpersonateAction::isEnabled('admin', $config))->toBeFalse();
+
+    $config['targets'] = ['finance'];
+
+    expect(ImpersonateAction::isEnabled('portal', $config))->toBeFalse();
+
+    $config['enabled'] = false;
+
+    expect(ImpersonateAction::isEnabled(null, $config))->toBeFalse()
+        ->and(ImpersonateAction::isEnabled('finance', $config))->toBeFalse();
+});
+
+it('requires a mapped shield permission when permissions.required is true', function (): void {
+    $resolver = new class implements PermissionResolver
+    {
+        public function enforces(): bool
         {
-            $abilities = is_array($abilities) ? $abilities : [$abilities];
-
-            foreach ($abilities as $ability) {
-                if (! in_array($ability, $this->abilities, true)) {
-                    return false;
-                }
-            }
-
             return true;
         }
 
-        public function cannot($abilities, $arguments = []): bool
+        public function allows(Authenticatable $user, string $permission): bool
         {
-            return ! $this->can($abilities, $arguments);
+            return $permission === 'Impersonate:PortalUser';
         }
     };
+
+    app()->instance(PermissionResolver::class, $resolver);
+
+    $user = makeImpersonateAuthUser();
 
     $config = [
         'enabled' => true,

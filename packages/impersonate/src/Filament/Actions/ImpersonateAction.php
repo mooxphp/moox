@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Moox\Impersonate\Filament\Actions;
 
-use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Contracts\PermissionResolver;
 use STS\FilamentImpersonate\Actions\Impersonate;
 
 /**
@@ -75,20 +75,17 @@ final class ImpersonateAction
             return true;
         }
 
-        if (! $user instanceof Authorizable) {
-            return false;
-        }
-
         $map = is_array($permissions['targets'] ?? null) ? $permissions['targets'] : [];
+        $resolver = app(PermissionResolver::class);
 
         if ($target !== null && $target !== '') {
             $permission = $map[$target] ?? null;
 
-            return is_string($permission) && $permission !== '' && $user->can($permission);
+            return is_string($permission) && $permission !== '' && $resolver->allows($user, $permission);
         }
 
         foreach ($map as $permission) {
-            if (is_string($permission) && $permission !== '' && $user->can($permission)) {
+            if (is_string($permission) && $permission !== '' && $resolver->allows($user, $permission)) {
                 return true;
             }
         }

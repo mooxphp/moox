@@ -61,6 +61,13 @@ Special cases (domain rules + `enforces()`):
 - `moox/scopes` — `ScopePolicy`: when enforcing, only Shield `super_admin` if the user already has roles; otherwise allow (bootstrap)
 - `moox/user-device` — `UserDevicePolicy` + `UserDeviceAuthorization`: ownership + `ViewAll:UserDevice` / super_admin; uses resolver for permission strings
 
+Non-policy call sites that check Shield **strings** also use `PermissionResolver::allows()` (not `$user->can('Action:…')`):
+
+- Filament pages: `MailTestingPage`, `RunCommandPage`
+- `moox/impersonate` — `ImpersonateAction::userMay()`
+
+Gate checks with a **model** (`$user->can('update', $record)`) stay as-is — they hit the package policy, which already uses the resolver.
+
 Note: `moox/audit` `Support\AuditPolicy` is retention config, not Laravel auth — leave unchanged.
 
 ## Default Policy
