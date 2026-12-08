@@ -2,7 +2,7 @@
 
 # Moox Permission
 
-Moox Permission is a thin layer around [Filament Shield](https://github.com/bezhanSalleh/filament-shield). It pulls in Shield via Composer and provides the shared `DefaultPolicy` used across Moox packages.
+Moox Permission is a thin layer around [Filament Shield](https://github.com/bezhanSalleh/filament-shield). It pulls in Shield via Composer, registers `SpatiePermissionResolver` for `moox/core`'s `PermissionResolver` contract, and provides a shared `DefaultPolicy` fallback when no dedicated policy exists.
 
 ## Installation
 
@@ -15,19 +15,15 @@ The installer publishes Shield/Spatie configuration, runs the permission migrati
 
 Shield-specific setup (`shield:generate`, roles, super admin) stays in Shield itself — not in this package.
 
-## Optional permissions
+## Permission resolver
 
-Moox policies follow the same pattern as `HasRolesTrait` in `moox/user`:
-
-- Shield not installed / tables missing → allow
-- Permission not generated yet → allow
-- Permission exists → check `can()`
-
-That way resources stay usable after install until you explicitly generate and assign permissions.
+- Without this package, `moox/core` binds `DefaultPermissionResolver` (role checks allow).
+- With this package installed, `SpatiePermissionResolver` replaces that binding and checks Spatie/Shield permissions.
+- Package policies should extend `Moox\Core\Policies\BasePolicy` and call `$this->allows(...)`.
 
 ## Default Policy
 
-`Moox\Permission\Policies\DefaultPolicy` is the shared fallback for Moox resources when no dedicated policy exists.
+`Moox\Permission\Policies\DefaultPolicy` remains available as a shared fallback class. Package resources should ship and register their own policies; Core no longer references this class.
 
 ## License
 

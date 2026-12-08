@@ -17,7 +17,6 @@ use Moox\Core\Services\TabStateManager;
 use Moox\Core\Services\TaxonomyService;
 use Moox\Core\Traits\HasGoogleIcons;
 use Moox\Core\Traits\HasTranslatableConfig;
-use Moox\Permission\Policies\DefaultPolicy;
 use Spatie\LaravelPackageTools\Package;
 
 class CoreServiceProvider extends MooxServiceProvider
@@ -112,10 +111,6 @@ class CoreServiceProvider extends MooxServiceProvider
                     }
                 }
             }
-        }
-
-        if (class_exists(DefaultPolicy::class)) {
-            Gate::guessPolicyNamesUsing(fn ($modelClass): string => DefaultPolicy::class);
         }
     }
 
