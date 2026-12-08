@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Audit\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Audit\Models\Activity;
+use Moox\Core\Policies\BasePolicy;
 
-class ActivityPolicy
+class ActivityPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Activity');
+        return $this->allows($authUser, 'ViewAny:Activity');
     }
 
-    public function view(AuthUser $authUser, Activity $activity): bool
+    public function view(Authenticatable $authUser, Activity $activity): bool
     {
-        return $authUser->can('View:Activity');
+        return $this->allows($authUser, 'View:Activity');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Activity');
+        return $this->allows($authUser, 'Create:Activity');
     }
 
-    public function update(AuthUser $authUser, Activity $activity): bool
+    public function update(Authenticatable $authUser, Activity $activity): bool
     {
-        return $authUser->can('Update:Activity');
+        return $this->allows($authUser, 'Update:Activity');
     }
 
-    public function delete(AuthUser $authUser, Activity $activity): bool
+    public function delete(Authenticatable $authUser, Activity $activity): bool
     {
-        return $authUser->can('Delete:Activity');
+        return $this->allows($authUser, 'Delete:Activity');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Activity');
+        return $this->allows($authUser, 'DeleteAny:Activity');
     }
 
-    public function restore(AuthUser $authUser, Activity $activity): bool
+    public function restore(Authenticatable $authUser, Activity $activity): bool
     {
-        return $authUser->can('Restore:Activity');
+        return $this->allows($authUser, 'Restore:Activity');
     }
 
-    public function forceDelete(AuthUser $authUser, Activity $activity): bool
+    public function forceDelete(Authenticatable $authUser, Activity $activity): bool
     {
-        return $authUser->can('ForceDelete:Activity');
+        return $this->allows($authUser, 'ForceDelete:Activity');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Activity');
+        return $this->allows($authUser, 'ForceDeleteAny:Activity');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Activity');
+        return $this->allows($authUser, 'RestoreAny:Activity');
     }
 
-    public function replicate(AuthUser $authUser, Activity $activity): bool
+    public function replicate(Authenticatable $authUser, Activity $activity): bool
     {
-        return $authUser->can('Replicate:Activity');
+        return $this->allows($authUser, 'Replicate:Activity');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Activity');
+        return $this->allows($authUser, 'Reorder:Activity');
     }
 }

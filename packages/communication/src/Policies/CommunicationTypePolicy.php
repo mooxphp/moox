@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Communication\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Communication\Models\CommunicationType;
+use Moox\Core\Policies\BasePolicy;
 
-class CommunicationTypePolicy
+class CommunicationTypePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:CommunicationType');
+        return $this->allows($authUser, 'ViewAny:CommunicationType');
     }
 
-    public function view(AuthUser $authUser, CommunicationType $communicationType): bool
+    public function view(Authenticatable $authUser, CommunicationType $communicationType): bool
     {
-        return $authUser->can('View:CommunicationType');
+        return $this->allows($authUser, 'View:CommunicationType');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:CommunicationType');
+        return $this->allows($authUser, 'Create:CommunicationType');
     }
 
-    public function update(AuthUser $authUser, CommunicationType $communicationType): bool
+    public function update(Authenticatable $authUser, CommunicationType $communicationType): bool
     {
-        return $authUser->can('Update:CommunicationType');
+        return $this->allows($authUser, 'Update:CommunicationType');
     }
 
-    public function delete(AuthUser $authUser, CommunicationType $communicationType): bool
+    public function delete(Authenticatable $authUser, CommunicationType $communicationType): bool
     {
-        return $authUser->can('Delete:CommunicationType');
+        return $this->allows($authUser, 'Delete:CommunicationType');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:CommunicationType');
+        return $this->allows($authUser, 'DeleteAny:CommunicationType');
     }
 
-    public function restore(AuthUser $authUser, CommunicationType $communicationType): bool
+    public function restore(Authenticatable $authUser, CommunicationType $communicationType): bool
     {
-        return $authUser->can('Restore:CommunicationType');
+        return $this->allows($authUser, 'Restore:CommunicationType');
     }
 
-    public function forceDelete(AuthUser $authUser, CommunicationType $communicationType): bool
+    public function forceDelete(Authenticatable $authUser, CommunicationType $communicationType): bool
     {
-        return $authUser->can('ForceDelete:CommunicationType');
+        return $this->allows($authUser, 'ForceDelete:CommunicationType');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:CommunicationType');
+        return $this->allows($authUser, 'ForceDeleteAny:CommunicationType');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:CommunicationType');
+        return $this->allows($authUser, 'RestoreAny:CommunicationType');
     }
 
-    public function replicate(AuthUser $authUser, CommunicationType $communicationType): bool
+    public function replicate(Authenticatable $authUser, CommunicationType $communicationType): bool
     {
-        return $authUser->can('Replicate:CommunicationType');
+        return $this->allows($authUser, 'Replicate:CommunicationType');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:CommunicationType');
+        return $this->allows($authUser, 'Reorder:CommunicationType');
     }
 }

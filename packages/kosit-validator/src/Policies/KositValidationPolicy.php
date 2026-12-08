@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\KositValidator\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\KositValidator\Models\KositValidation;
 
-class KositValidationPolicy
+class KositValidationPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:KositValidation');
+        return $this->allows($authUser, 'ViewAny:KositValidation');
     }
 
-    public function view(AuthUser $authUser, KositValidation $kositValidation): bool
+    public function view(Authenticatable $authUser, KositValidation $kositValidation): bool
     {
-        return $authUser->can('View:KositValidation');
+        return $this->allows($authUser, 'View:KositValidation');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:KositValidation');
+        return $this->allows($authUser, 'Create:KositValidation');
     }
 
-    public function update(AuthUser $authUser, KositValidation $kositValidation): bool
+    public function update(Authenticatable $authUser, KositValidation $kositValidation): bool
     {
-        return $authUser->can('Update:KositValidation');
+        return $this->allows($authUser, 'Update:KositValidation');
     }
 
-    public function delete(AuthUser $authUser, KositValidation $kositValidation): bool
+    public function delete(Authenticatable $authUser, KositValidation $kositValidation): bool
     {
-        return $authUser->can('Delete:KositValidation');
+        return $this->allows($authUser, 'Delete:KositValidation');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:KositValidation');
+        return $this->allows($authUser, 'DeleteAny:KositValidation');
     }
 
-    public function restore(AuthUser $authUser, KositValidation $kositValidation): bool
+    public function restore(Authenticatable $authUser, KositValidation $kositValidation): bool
     {
-        return $authUser->can('Restore:KositValidation');
+        return $this->allows($authUser, 'Restore:KositValidation');
     }
 
-    public function forceDelete(AuthUser $authUser, KositValidation $kositValidation): bool
+    public function forceDelete(Authenticatable $authUser, KositValidation $kositValidation): bool
     {
-        return $authUser->can('ForceDelete:KositValidation');
+        return $this->allows($authUser, 'ForceDelete:KositValidation');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:KositValidation');
+        return $this->allows($authUser, 'ForceDeleteAny:KositValidation');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:KositValidation');
+        return $this->allows($authUser, 'RestoreAny:KositValidation');
     }
 
-    public function replicate(AuthUser $authUser, KositValidation $kositValidation): bool
+    public function replicate(Authenticatable $authUser, KositValidation $kositValidation): bool
     {
-        return $authUser->can('Replicate:KositValidation');
+        return $this->allows($authUser, 'Replicate:KositValidation');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:KositValidation');
+        return $this->allows($authUser, 'Reorder:KositValidation');
     }
 }

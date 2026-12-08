@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticCertificateKind;
 
-class StaticCertificateKindPolicy
+class StaticCertificateKindPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticCertificateKind');
+        return $this->allows($authUser, 'ViewAny:StaticCertificateKind');
     }
 
-    public function view(AuthUser $authUser, StaticCertificateKind $staticCertificateKind): bool
+    public function view(Authenticatable $authUser, StaticCertificateKind $staticCertificateKind): bool
     {
-        return $authUser->can('View:StaticCertificateKind');
+        return $this->allows($authUser, 'View:StaticCertificateKind');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticCertificateKind');
+        return $this->allows($authUser, 'Create:StaticCertificateKind');
     }
 
-    public function update(AuthUser $authUser, StaticCertificateKind $staticCertificateKind): bool
+    public function update(Authenticatable $authUser, StaticCertificateKind $staticCertificateKind): bool
     {
-        return $authUser->can('Update:StaticCertificateKind');
+        return $this->allows($authUser, 'Update:StaticCertificateKind');
     }
 
-    public function delete(AuthUser $authUser, StaticCertificateKind $staticCertificateKind): bool
+    public function delete(Authenticatable $authUser, StaticCertificateKind $staticCertificateKind): bool
     {
-        return $authUser->can('Delete:StaticCertificateKind');
+        return $this->allows($authUser, 'Delete:StaticCertificateKind');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticCertificateKind');
+        return $this->allows($authUser, 'DeleteAny:StaticCertificateKind');
     }
 
-    public function restore(AuthUser $authUser, StaticCertificateKind $staticCertificateKind): bool
+    public function restore(Authenticatable $authUser, StaticCertificateKind $staticCertificateKind): bool
     {
-        return $authUser->can('Restore:StaticCertificateKind');
+        return $this->allows($authUser, 'Restore:StaticCertificateKind');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticCertificateKind $staticCertificateKind): bool
+    public function forceDelete(Authenticatable $authUser, StaticCertificateKind $staticCertificateKind): bool
     {
-        return $authUser->can('ForceDelete:StaticCertificateKind');
+        return $this->allows($authUser, 'ForceDelete:StaticCertificateKind');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticCertificateKind');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticCertificateKind');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticCertificateKind');
+        return $this->allows($authUser, 'RestoreAny:StaticCertificateKind');
     }
 
-    public function replicate(AuthUser $authUser, StaticCertificateKind $staticCertificateKind): bool
+    public function replicate(Authenticatable $authUser, StaticCertificateKind $staticCertificateKind): bool
     {
-        return $authUser->can('Replicate:StaticCertificateKind');
+        return $this->allows($authUser, 'Replicate:StaticCertificateKind');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticCertificateKind');
+        return $this->allows($authUser, 'Reorder:StaticCertificateKind');
     }
 }

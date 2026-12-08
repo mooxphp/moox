@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticDocumentType;
 
-class StaticDocumentTypePolicy
+class StaticDocumentTypePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticDocumentType');
+        return $this->allows($authUser, 'ViewAny:StaticDocumentType');
     }
 
-    public function view(AuthUser $authUser, StaticDocumentType $staticDocumentType): bool
+    public function view(Authenticatable $authUser, StaticDocumentType $staticDocumentType): bool
     {
-        return $authUser->can('View:StaticDocumentType');
+        return $this->allows($authUser, 'View:StaticDocumentType');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticDocumentType');
+        return $this->allows($authUser, 'Create:StaticDocumentType');
     }
 
-    public function update(AuthUser $authUser, StaticDocumentType $staticDocumentType): bool
+    public function update(Authenticatable $authUser, StaticDocumentType $staticDocumentType): bool
     {
-        return $authUser->can('Update:StaticDocumentType');
+        return $this->allows($authUser, 'Update:StaticDocumentType');
     }
 
-    public function delete(AuthUser $authUser, StaticDocumentType $staticDocumentType): bool
+    public function delete(Authenticatable $authUser, StaticDocumentType $staticDocumentType): bool
     {
-        return $authUser->can('Delete:StaticDocumentType');
+        return $this->allows($authUser, 'Delete:StaticDocumentType');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticDocumentType');
+        return $this->allows($authUser, 'DeleteAny:StaticDocumentType');
     }
 
-    public function restore(AuthUser $authUser, StaticDocumentType $staticDocumentType): bool
+    public function restore(Authenticatable $authUser, StaticDocumentType $staticDocumentType): bool
     {
-        return $authUser->can('Restore:StaticDocumentType');
+        return $this->allows($authUser, 'Restore:StaticDocumentType');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticDocumentType $staticDocumentType): bool
+    public function forceDelete(Authenticatable $authUser, StaticDocumentType $staticDocumentType): bool
     {
-        return $authUser->can('ForceDelete:StaticDocumentType');
+        return $this->allows($authUser, 'ForceDelete:StaticDocumentType');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticDocumentType');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticDocumentType');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticDocumentType');
+        return $this->allows($authUser, 'RestoreAny:StaticDocumentType');
     }
 
-    public function replicate(AuthUser $authUser, StaticDocumentType $staticDocumentType): bool
+    public function replicate(Authenticatable $authUser, StaticDocumentType $staticDocumentType): bool
     {
-        return $authUser->can('Replicate:StaticDocumentType');
+        return $this->allows($authUser, 'Replicate:StaticDocumentType');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticDocumentType');
+        return $this->allows($authUser, 'Reorder:StaticDocumentType');
     }
 }

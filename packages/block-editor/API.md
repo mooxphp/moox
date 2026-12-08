@@ -111,7 +111,7 @@ curl -X DELETE "$BASE_URL/1" \
 Standard-Setup:
 
 - Middleware: `web`, `auth`, `throttle:60,1`
-- Policy `TemplatePolicy`: erlaubt Zugriff fuer authentifizierte Benutzer
+- Policy `TemplatePolicy`: extends `BasePolicy`; Shield names (`ViewAny:Template`, …) via `PermissionResolver`
 
 Typische Fehlercodes:
 

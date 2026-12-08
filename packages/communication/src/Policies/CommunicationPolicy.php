@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Communication\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Communication\Models\Communication;
+use Moox\Core\Policies\BasePolicy;
 
-class CommunicationPolicy
+class CommunicationPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Communication');
+        return $this->allows($authUser, 'ViewAny:Communication');
     }
 
-    public function view(AuthUser $authUser, Communication $communication): bool
+    public function view(Authenticatable $authUser, Communication $communication): bool
     {
-        return $authUser->can('View:Communication');
+        return $this->allows($authUser, 'View:Communication');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Communication');
+        return $this->allows($authUser, 'Create:Communication');
     }
 
-    public function update(AuthUser $authUser, Communication $communication): bool
+    public function update(Authenticatable $authUser, Communication $communication): bool
     {
-        return $authUser->can('Update:Communication');
+        return $this->allows($authUser, 'Update:Communication');
     }
 
-    public function delete(AuthUser $authUser, Communication $communication): bool
+    public function delete(Authenticatable $authUser, Communication $communication): bool
     {
-        return $authUser->can('Delete:Communication');
+        return $this->allows($authUser, 'Delete:Communication');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Communication');
+        return $this->allows($authUser, 'DeleteAny:Communication');
     }
 
-    public function restore(AuthUser $authUser, Communication $communication): bool
+    public function restore(Authenticatable $authUser, Communication $communication): bool
     {
-        return $authUser->can('Restore:Communication');
+        return $this->allows($authUser, 'Restore:Communication');
     }
 
-    public function forceDelete(AuthUser $authUser, Communication $communication): bool
+    public function forceDelete(Authenticatable $authUser, Communication $communication): bool
     {
-        return $authUser->can('ForceDelete:Communication');
+        return $this->allows($authUser, 'ForceDelete:Communication');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Communication');
+        return $this->allows($authUser, 'ForceDeleteAny:Communication');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Communication');
+        return $this->allows($authUser, 'RestoreAny:Communication');
     }
 
-    public function replicate(AuthUser $authUser, Communication $communication): bool
+    public function replicate(Authenticatable $authUser, Communication $communication): bool
     {
-        return $authUser->can('Replicate:Communication');
+        return $this->allows($authUser, 'Replicate:Communication');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Communication');
+        return $this->allows($authUser, 'Reorder:Communication');
     }
 }

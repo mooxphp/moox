@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticUnit;
 
-class StaticUnitPolicy
+class StaticUnitPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticUnit');
+        return $this->allows($authUser, 'ViewAny:StaticUnit');
     }
 
-    public function view(AuthUser $authUser, StaticUnit $staticUnit): bool
+    public function view(Authenticatable $authUser, StaticUnit $staticUnit): bool
     {
-        return $authUser->can('View:StaticUnit');
+        return $this->allows($authUser, 'View:StaticUnit');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticUnit');
+        return $this->allows($authUser, 'Create:StaticUnit');
     }
 
-    public function update(AuthUser $authUser, StaticUnit $staticUnit): bool
+    public function update(Authenticatable $authUser, StaticUnit $staticUnit): bool
     {
-        return $authUser->can('Update:StaticUnit');
+        return $this->allows($authUser, 'Update:StaticUnit');
     }
 
-    public function delete(AuthUser $authUser, StaticUnit $staticUnit): bool
+    public function delete(Authenticatable $authUser, StaticUnit $staticUnit): bool
     {
-        return $authUser->can('Delete:StaticUnit');
+        return $this->allows($authUser, 'Delete:StaticUnit');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticUnit');
+        return $this->allows($authUser, 'DeleteAny:StaticUnit');
     }
 
-    public function restore(AuthUser $authUser, StaticUnit $staticUnit): bool
+    public function restore(Authenticatable $authUser, StaticUnit $staticUnit): bool
     {
-        return $authUser->can('Restore:StaticUnit');
+        return $this->allows($authUser, 'Restore:StaticUnit');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticUnit $staticUnit): bool
+    public function forceDelete(Authenticatable $authUser, StaticUnit $staticUnit): bool
     {
-        return $authUser->can('ForceDelete:StaticUnit');
+        return $this->allows($authUser, 'ForceDelete:StaticUnit');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticUnit');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticUnit');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticUnit');
+        return $this->allows($authUser, 'RestoreAny:StaticUnit');
     }
 
-    public function replicate(AuthUser $authUser, StaticUnit $staticUnit): bool
+    public function replicate(Authenticatable $authUser, StaticUnit $staticUnit): bool
     {
-        return $authUser->can('Replicate:StaticUnit');
+        return $this->allows($authUser, 'Replicate:StaticUnit');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticUnit');
+        return $this->allows($authUser, 'Reorder:StaticUnit');
     }
 }

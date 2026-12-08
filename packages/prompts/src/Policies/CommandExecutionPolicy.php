@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Prompts\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Prompts\Models\CommandExecution;
 
-class CommandExecutionPolicy
+class CommandExecutionPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:CommandExecution');
+        return $this->allows($authUser, 'ViewAny:CommandExecution');
     }
 
-    public function view(AuthUser $authUser, CommandExecution $commandExecution): bool
+    public function view(Authenticatable $authUser, CommandExecution $commandExecution): bool
     {
-        return $authUser->can('View:CommandExecution');
+        return $this->allows($authUser, 'View:CommandExecution');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:CommandExecution');
+        return $this->allows($authUser, 'Create:CommandExecution');
     }
 
-    public function update(AuthUser $authUser, CommandExecution $commandExecution): bool
+    public function update(Authenticatable $authUser, CommandExecution $commandExecution): bool
     {
-        return $authUser->can('Update:CommandExecution');
+        return $this->allows($authUser, 'Update:CommandExecution');
     }
 
-    public function delete(AuthUser $authUser, CommandExecution $commandExecution): bool
+    public function delete(Authenticatable $authUser, CommandExecution $commandExecution): bool
     {
-        return $authUser->can('Delete:CommandExecution');
+        return $this->allows($authUser, 'Delete:CommandExecution');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:CommandExecution');
+        return $this->allows($authUser, 'DeleteAny:CommandExecution');
     }
 
-    public function restore(AuthUser $authUser, CommandExecution $commandExecution): bool
+    public function restore(Authenticatable $authUser, CommandExecution $commandExecution): bool
     {
-        return $authUser->can('Restore:CommandExecution');
+        return $this->allows($authUser, 'Restore:CommandExecution');
     }
 
-    public function forceDelete(AuthUser $authUser, CommandExecution $commandExecution): bool
+    public function forceDelete(Authenticatable $authUser, CommandExecution $commandExecution): bool
     {
-        return $authUser->can('ForceDelete:CommandExecution');
+        return $this->allows($authUser, 'ForceDelete:CommandExecution');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:CommandExecution');
+        return $this->allows($authUser, 'ForceDeleteAny:CommandExecution');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:CommandExecution');
+        return $this->allows($authUser, 'RestoreAny:CommandExecution');
     }
 
-    public function replicate(AuthUser $authUser, CommandExecution $commandExecution): bool
+    public function replicate(Authenticatable $authUser, CommandExecution $commandExecution): bool
     {
-        return $authUser->can('Replicate:CommandExecution');
+        return $this->allows($authUser, 'Replicate:CommandExecution');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:CommandExecution');
+        return $this->allows($authUser, 'Reorder:CommandExecution');
     }
 }

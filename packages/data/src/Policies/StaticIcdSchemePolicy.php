@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticIcdScheme;
 
-class StaticIcdSchemePolicy
+class StaticIcdSchemePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticIcdScheme');
+        return $this->allows($authUser, 'ViewAny:StaticIcdScheme');
     }
 
-    public function view(AuthUser $authUser, StaticIcdScheme $staticIcdScheme): bool
+    public function view(Authenticatable $authUser, StaticIcdScheme $staticIcdScheme): bool
     {
-        return $authUser->can('View:StaticIcdScheme');
+        return $this->allows($authUser, 'View:StaticIcdScheme');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticIcdScheme');
+        return $this->allows($authUser, 'Create:StaticIcdScheme');
     }
 
-    public function update(AuthUser $authUser, StaticIcdScheme $staticIcdScheme): bool
+    public function update(Authenticatable $authUser, StaticIcdScheme $staticIcdScheme): bool
     {
-        return $authUser->can('Update:StaticIcdScheme');
+        return $this->allows($authUser, 'Update:StaticIcdScheme');
     }
 
-    public function delete(AuthUser $authUser, StaticIcdScheme $staticIcdScheme): bool
+    public function delete(Authenticatable $authUser, StaticIcdScheme $staticIcdScheme): bool
     {
-        return $authUser->can('Delete:StaticIcdScheme');
+        return $this->allows($authUser, 'Delete:StaticIcdScheme');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticIcdScheme');
+        return $this->allows($authUser, 'DeleteAny:StaticIcdScheme');
     }
 
-    public function restore(AuthUser $authUser, StaticIcdScheme $staticIcdScheme): bool
+    public function restore(Authenticatable $authUser, StaticIcdScheme $staticIcdScheme): bool
     {
-        return $authUser->can('Restore:StaticIcdScheme');
+        return $this->allows($authUser, 'Restore:StaticIcdScheme');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticIcdScheme $staticIcdScheme): bool
+    public function forceDelete(Authenticatable $authUser, StaticIcdScheme $staticIcdScheme): bool
     {
-        return $authUser->can('ForceDelete:StaticIcdScheme');
+        return $this->allows($authUser, 'ForceDelete:StaticIcdScheme');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticIcdScheme');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticIcdScheme');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticIcdScheme');
+        return $this->allows($authUser, 'RestoreAny:StaticIcdScheme');
     }
 
-    public function replicate(AuthUser $authUser, StaticIcdScheme $staticIcdScheme): bool
+    public function replicate(Authenticatable $authUser, StaticIcdScheme $staticIcdScheme): bool
     {
-        return $authUser->can('Replicate:StaticIcdScheme');
+        return $this->allows($authUser, 'Replicate:StaticIcdScheme');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticIcdScheme');
+        return $this->allows($authUser, 'Reorder:StaticIcdScheme');
     }
 }

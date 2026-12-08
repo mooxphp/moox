@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticLocale;
 
-class StaticLocalePolicy
+class StaticLocalePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticLocale');
+        return $this->allows($authUser, 'ViewAny:StaticLocale');
     }
 
-    public function view(AuthUser $authUser, StaticLocale $staticLocale): bool
+    public function view(Authenticatable $authUser, StaticLocale $staticLocale): bool
     {
-        return $authUser->can('View:StaticLocale');
+        return $this->allows($authUser, 'View:StaticLocale');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticLocale');
+        return $this->allows($authUser, 'Create:StaticLocale');
     }
 
-    public function update(AuthUser $authUser, StaticLocale $staticLocale): bool
+    public function update(Authenticatable $authUser, StaticLocale $staticLocale): bool
     {
-        return $authUser->can('Update:StaticLocale');
+        return $this->allows($authUser, 'Update:StaticLocale');
     }
 
-    public function delete(AuthUser $authUser, StaticLocale $staticLocale): bool
+    public function delete(Authenticatable $authUser, StaticLocale $staticLocale): bool
     {
-        return $authUser->can('Delete:StaticLocale');
+        return $this->allows($authUser, 'Delete:StaticLocale');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticLocale');
+        return $this->allows($authUser, 'DeleteAny:StaticLocale');
     }
 
-    public function restore(AuthUser $authUser, StaticLocale $staticLocale): bool
+    public function restore(Authenticatable $authUser, StaticLocale $staticLocale): bool
     {
-        return $authUser->can('Restore:StaticLocale');
+        return $this->allows($authUser, 'Restore:StaticLocale');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticLocale $staticLocale): bool
+    public function forceDelete(Authenticatable $authUser, StaticLocale $staticLocale): bool
     {
-        return $authUser->can('ForceDelete:StaticLocale');
+        return $this->allows($authUser, 'ForceDelete:StaticLocale');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticLocale');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticLocale');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticLocale');
+        return $this->allows($authUser, 'RestoreAny:StaticLocale');
     }
 
-    public function replicate(AuthUser $authUser, StaticLocale $staticLocale): bool
+    public function replicate(Authenticatable $authUser, StaticLocale $staticLocale): bool
     {
-        return $authUser->can('Replicate:StaticLocale');
+        return $this->allows($authUser, 'Replicate:StaticLocale');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticLocale');
+        return $this->allows($authUser, 'Reorder:StaticLocale');
     }
 }

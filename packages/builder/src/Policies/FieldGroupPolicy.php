@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Builder\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Builder\Models\FieldGroup;
+use Moox\Core\Policies\BasePolicy;
 
-class FieldGroupPolicy
+class FieldGroupPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:FieldGroup');
+        return $this->allows($authUser, 'ViewAny:FieldGroup');
     }
 
-    public function view(AuthUser $authUser, FieldGroup $fieldGroup): bool
+    public function view(Authenticatable $authUser, FieldGroup $fieldGroup): bool
     {
-        return $authUser->can('View:FieldGroup');
+        return $this->allows($authUser, 'View:FieldGroup');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:FieldGroup');
+        return $this->allows($authUser, 'Create:FieldGroup');
     }
 
-    public function update(AuthUser $authUser, FieldGroup $fieldGroup): bool
+    public function update(Authenticatable $authUser, FieldGroup $fieldGroup): bool
     {
-        return $authUser->can('Update:FieldGroup');
+        return $this->allows($authUser, 'Update:FieldGroup');
     }
 
-    public function delete(AuthUser $authUser, FieldGroup $fieldGroup): bool
+    public function delete(Authenticatable $authUser, FieldGroup $fieldGroup): bool
     {
-        return $authUser->can('Delete:FieldGroup');
+        return $this->allows($authUser, 'Delete:FieldGroup');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:FieldGroup');
+        return $this->allows($authUser, 'DeleteAny:FieldGroup');
     }
 
-    public function restore(AuthUser $authUser, FieldGroup $fieldGroup): bool
+    public function restore(Authenticatable $authUser, FieldGroup $fieldGroup): bool
     {
-        return $authUser->can('Restore:FieldGroup');
+        return $this->allows($authUser, 'Restore:FieldGroup');
     }
 
-    public function forceDelete(AuthUser $authUser, FieldGroup $fieldGroup): bool
+    public function forceDelete(Authenticatable $authUser, FieldGroup $fieldGroup): bool
     {
-        return $authUser->can('ForceDelete:FieldGroup');
+        return $this->allows($authUser, 'ForceDelete:FieldGroup');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:FieldGroup');
+        return $this->allows($authUser, 'ForceDeleteAny:FieldGroup');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:FieldGroup');
+        return $this->allows($authUser, 'RestoreAny:FieldGroup');
     }
 
-    public function replicate(AuthUser $authUser, FieldGroup $fieldGroup): bool
+    public function replicate(Authenticatable $authUser, FieldGroup $fieldGroup): bool
     {
-        return $authUser->can('Replicate:FieldGroup');
+        return $this->allows($authUser, 'Replicate:FieldGroup');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:FieldGroup');
+        return $this->allows($authUser, 'Reorder:FieldGroup');
     }
 }

@@ -3,8 +3,12 @@
 use App\Models\User;
 use Moox\BlockEditor\Models\Template;
 use Moox\BlockEditor\Policies\TemplatePolicy;
+use Moox\Core\Authorization\DefaultPermissionResolver;
+use Moox\Core\Contracts\PermissionResolver;
 
-it('allows authenticated users for all template abilities', function (): void {
+it('allows authenticated users for all template abilities via PermissionResolver', function (): void {
+    app()->instance(PermissionResolver::class, new DefaultPermissionResolver);
+
     $policy = new TemplatePolicy;
     $user = User::factory()->make();
     $template = new Template([

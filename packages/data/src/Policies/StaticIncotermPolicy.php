@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticIncoterm;
 
-class StaticIncotermPolicy
+class StaticIncotermPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticIncoterm');
+        return $this->allows($authUser, 'ViewAny:StaticIncoterm');
     }
 
-    public function view(AuthUser $authUser, StaticIncoterm $staticIncoterm): bool
+    public function view(Authenticatable $authUser, StaticIncoterm $staticIncoterm): bool
     {
-        return $authUser->can('View:StaticIncoterm');
+        return $this->allows($authUser, 'View:StaticIncoterm');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticIncoterm');
+        return $this->allows($authUser, 'Create:StaticIncoterm');
     }
 
-    public function update(AuthUser $authUser, StaticIncoterm $staticIncoterm): bool
+    public function update(Authenticatable $authUser, StaticIncoterm $staticIncoterm): bool
     {
-        return $authUser->can('Update:StaticIncoterm');
+        return $this->allows($authUser, 'Update:StaticIncoterm');
     }
 
-    public function delete(AuthUser $authUser, StaticIncoterm $staticIncoterm): bool
+    public function delete(Authenticatable $authUser, StaticIncoterm $staticIncoterm): bool
     {
-        return $authUser->can('Delete:StaticIncoterm');
+        return $this->allows($authUser, 'Delete:StaticIncoterm');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticIncoterm');
+        return $this->allows($authUser, 'DeleteAny:StaticIncoterm');
     }
 
-    public function restore(AuthUser $authUser, StaticIncoterm $staticIncoterm): bool
+    public function restore(Authenticatable $authUser, StaticIncoterm $staticIncoterm): bool
     {
-        return $authUser->can('Restore:StaticIncoterm');
+        return $this->allows($authUser, 'Restore:StaticIncoterm');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticIncoterm $staticIncoterm): bool
+    public function forceDelete(Authenticatable $authUser, StaticIncoterm $staticIncoterm): bool
     {
-        return $authUser->can('ForceDelete:StaticIncoterm');
+        return $this->allows($authUser, 'ForceDelete:StaticIncoterm');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticIncoterm');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticIncoterm');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticIncoterm');
+        return $this->allows($authUser, 'RestoreAny:StaticIncoterm');
     }
 
-    public function replicate(AuthUser $authUser, StaticIncoterm $staticIncoterm): bool
+    public function replicate(Authenticatable $authUser, StaticIncoterm $staticIncoterm): bool
     {
-        return $authUser->can('Replicate:StaticIncoterm');
+        return $this->allows($authUser, 'Replicate:StaticIncoterm');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticIncoterm');
+        return $this->allows($authUser, 'Reorder:StaticIncoterm');
     }
 }

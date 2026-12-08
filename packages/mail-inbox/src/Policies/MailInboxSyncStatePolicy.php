@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\MailInbox\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\MailInbox\Models\MailInboxSyncState;
 
-class MailInboxSyncStatePolicy
+class MailInboxSyncStatePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:MailInboxSyncState');
+        return $this->allows($authUser, 'ViewAny:MailInboxSyncState');
     }
 
-    public function view(AuthUser $authUser, MailInboxSyncState $mailInboxSyncState): bool
+    public function view(Authenticatable $authUser, MailInboxSyncState $mailInboxSyncState): bool
     {
-        return $authUser->can('View:MailInboxSyncState');
+        return $this->allows($authUser, 'View:MailInboxSyncState');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:MailInboxSyncState');
+        return $this->allows($authUser, 'Create:MailInboxSyncState');
     }
 
-    public function update(AuthUser $authUser, MailInboxSyncState $mailInboxSyncState): bool
+    public function update(Authenticatable $authUser, MailInboxSyncState $mailInboxSyncState): bool
     {
-        return $authUser->can('Update:MailInboxSyncState');
+        return $this->allows($authUser, 'Update:MailInboxSyncState');
     }
 
-    public function delete(AuthUser $authUser, MailInboxSyncState $mailInboxSyncState): bool
+    public function delete(Authenticatable $authUser, MailInboxSyncState $mailInboxSyncState): bool
     {
-        return $authUser->can('Delete:MailInboxSyncState');
+        return $this->allows($authUser, 'Delete:MailInboxSyncState');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:MailInboxSyncState');
+        return $this->allows($authUser, 'DeleteAny:MailInboxSyncState');
     }
 
-    public function restore(AuthUser $authUser, MailInboxSyncState $mailInboxSyncState): bool
+    public function restore(Authenticatable $authUser, MailInboxSyncState $mailInboxSyncState): bool
     {
-        return $authUser->can('Restore:MailInboxSyncState');
+        return $this->allows($authUser, 'Restore:MailInboxSyncState');
     }
 
-    public function forceDelete(AuthUser $authUser, MailInboxSyncState $mailInboxSyncState): bool
+    public function forceDelete(Authenticatable $authUser, MailInboxSyncState $mailInboxSyncState): bool
     {
-        return $authUser->can('ForceDelete:MailInboxSyncState');
+        return $this->allows($authUser, 'ForceDelete:MailInboxSyncState');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:MailInboxSyncState');
+        return $this->allows($authUser, 'ForceDeleteAny:MailInboxSyncState');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:MailInboxSyncState');
+        return $this->allows($authUser, 'RestoreAny:MailInboxSyncState');
     }
 
-    public function replicate(AuthUser $authUser, MailInboxSyncState $mailInboxSyncState): bool
+    public function replicate(Authenticatable $authUser, MailInboxSyncState $mailInboxSyncState): bool
     {
-        return $authUser->can('Replicate:MailInboxSyncState');
+        return $this->allows($authUser, 'Replicate:MailInboxSyncState');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:MailInboxSyncState');
+        return $this->allows($authUser, 'Reorder:MailInboxSyncState');
     }
 }

@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Product\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Product\Models\Product;
 
-class ProductPolicy
+class ProductPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Product');
+        return $this->allows($authUser, 'ViewAny:Product');
     }
 
-    public function view(AuthUser $authUser, Product $product): bool
+    public function view(Authenticatable $authUser, Product $product): bool
     {
-        return $authUser->can('View:Product');
+        return $this->allows($authUser, 'View:Product');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Product');
+        return $this->allows($authUser, 'Create:Product');
     }
 
-    public function update(AuthUser $authUser, Product $product): bool
+    public function update(Authenticatable $authUser, Product $product): bool
     {
-        return $authUser->can('Update:Product');
+        return $this->allows($authUser, 'Update:Product');
     }
 
-    public function delete(AuthUser $authUser, Product $product): bool
+    public function delete(Authenticatable $authUser, Product $product): bool
     {
-        return $authUser->can('Delete:Product');
+        return $this->allows($authUser, 'Delete:Product');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Product');
+        return $this->allows($authUser, 'DeleteAny:Product');
     }
 
-    public function restore(AuthUser $authUser, Product $product): bool
+    public function restore(Authenticatable $authUser, Product $product): bool
     {
-        return $authUser->can('Restore:Product');
+        return $this->allows($authUser, 'Restore:Product');
     }
 
-    public function forceDelete(AuthUser $authUser, Product $product): bool
+    public function forceDelete(Authenticatable $authUser, Product $product): bool
     {
-        return $authUser->can('ForceDelete:Product');
+        return $this->allows($authUser, 'ForceDelete:Product');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Product');
+        return $this->allows($authUser, 'ForceDeleteAny:Product');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Product');
+        return $this->allows($authUser, 'RestoreAny:Product');
     }
 
-    public function replicate(AuthUser $authUser, Product $product): bool
+    public function replicate(Authenticatable $authUser, Product $product): bool
     {
-        return $authUser->can('Replicate:Product');
+        return $this->allows($authUser, 'Replicate:Product');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Product');
+        return $this->allows($authUser, 'Reorder:Product');
     }
 }

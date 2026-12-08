@@ -46,24 +46,20 @@ There is **no** fallback to the permissive default if Spatie/Gate denies or erro
 
 Example: `Moox\Media\Policies\MediaPolicy`.
 
-### Migrated to BasePolicy (so far)
+### Migrated to BasePolicy
+
+Mechanical `$user->can('Action:Model')` → `$this->allows()` is done for package auth policies, including:
 
 - `moox/media` — `MediaPolicy`, `MediaCollectionPolicy` (includes `write_protected` domain checks)
-- `moox/invoice` — `InvoicePolicy`
-- `moox/category` — `CategoryPolicy`
-- `moox/page` — `PagePolicy`
-- `moox/user` — `UserPolicy` (removed Spatie table / permission-exists probes)
-- `moox/address` — `AddressPolicy`
-- `moox/company` — `CompanyPolicy`
-- `moox/contact` — `ContactPolicy`
-- `moox/customer` — `CustomerPolicy`
-- `moox/person` — `PersonPolicy`
-- `moox/supplier` — `SupplierPolicy`
-- `moox/department` — `DepartmentPolicy`, `DepartmentPersonPolicy`
-- `moox/tag` — `TagPolicy`
-- `moox/staff` — `StaffPolicy`
+- CRM / content: address, company, contact, customer, person, supplier, department, tag, staff, category, page, invoice, user, product, productcategory, organization, localization, …
+- Jobs, mail-*, communication, connect, data (static*), e-billing, audit `ActivityPolicy`, block-editor `TemplatePolicy`, transform, prompts, validators, login-link, …
 
-Still pending: remaining package policies (same mechanical change) and special cases such as `ScopePolicy`.
+Still pending (domain / Spatie probes — not mechanical):
+
+- `moox/scopes` — `ScopePolicy` (super_admin / roles bootstrap)
+- `moox/user-device` — `UserDevicePolicy` + `UserDeviceAuthorization` (ownership + `class_exists` / Schema probes)
+
+Note: `moox/audit` `Support\AuditPolicy` is retention config, not Laravel auth — leave unchanged.
 
 ## Default Policy
 

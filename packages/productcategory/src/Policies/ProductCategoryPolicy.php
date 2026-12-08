@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\ProductCategory\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\ProductCategory\Models\ProductCategory;
 
-class ProductCategoryPolicy
+class ProductCategoryPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:ProductCategory');
+        return $this->allows($authUser, 'ViewAny:ProductCategory');
     }
 
-    public function view(AuthUser $authUser, ProductCategory $productCategory): bool
+    public function view(Authenticatable $authUser, ProductCategory $productCategory): bool
     {
-        return $authUser->can('View:ProductCategory');
+        return $this->allows($authUser, 'View:ProductCategory');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:ProductCategory');
+        return $this->allows($authUser, 'Create:ProductCategory');
     }
 
-    public function update(AuthUser $authUser, ProductCategory $productCategory): bool
+    public function update(Authenticatable $authUser, ProductCategory $productCategory): bool
     {
-        return $authUser->can('Update:ProductCategory');
+        return $this->allows($authUser, 'Update:ProductCategory');
     }
 
-    public function delete(AuthUser $authUser, ProductCategory $productCategory): bool
+    public function delete(Authenticatable $authUser, ProductCategory $productCategory): bool
     {
-        return $authUser->can('Delete:ProductCategory');
+        return $this->allows($authUser, 'Delete:ProductCategory');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:ProductCategory');
+        return $this->allows($authUser, 'DeleteAny:ProductCategory');
     }
 
-    public function restore(AuthUser $authUser, ProductCategory $productCategory): bool
+    public function restore(Authenticatable $authUser, ProductCategory $productCategory): bool
     {
-        return $authUser->can('Restore:ProductCategory');
+        return $this->allows($authUser, 'Restore:ProductCategory');
     }
 
-    public function forceDelete(AuthUser $authUser, ProductCategory $productCategory): bool
+    public function forceDelete(Authenticatable $authUser, ProductCategory $productCategory): bool
     {
-        return $authUser->can('ForceDelete:ProductCategory');
+        return $this->allows($authUser, 'ForceDelete:ProductCategory');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:ProductCategory');
+        return $this->allows($authUser, 'ForceDeleteAny:ProductCategory');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:ProductCategory');
+        return $this->allows($authUser, 'RestoreAny:ProductCategory');
     }
 
-    public function replicate(AuthUser $authUser, ProductCategory $productCategory): bool
+    public function replicate(Authenticatable $authUser, ProductCategory $productCategory): bool
     {
-        return $authUser->can('Replicate:ProductCategory');
+        return $this->allows($authUser, 'Replicate:ProductCategory');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:ProductCategory');
+        return $this->allows($authUser, 'Reorder:ProductCategory');
     }
 }

@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticTimezone;
 
-class StaticTimezonePolicy
+class StaticTimezonePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticTimezone');
+        return $this->allows($authUser, 'ViewAny:StaticTimezone');
     }
 
-    public function view(AuthUser $authUser, StaticTimezone $staticTimezone): bool
+    public function view(Authenticatable $authUser, StaticTimezone $staticTimezone): bool
     {
-        return $authUser->can('View:StaticTimezone');
+        return $this->allows($authUser, 'View:StaticTimezone');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticTimezone');
+        return $this->allows($authUser, 'Create:StaticTimezone');
     }
 
-    public function update(AuthUser $authUser, StaticTimezone $staticTimezone): bool
+    public function update(Authenticatable $authUser, StaticTimezone $staticTimezone): bool
     {
-        return $authUser->can('Update:StaticTimezone');
+        return $this->allows($authUser, 'Update:StaticTimezone');
     }
 
-    public function delete(AuthUser $authUser, StaticTimezone $staticTimezone): bool
+    public function delete(Authenticatable $authUser, StaticTimezone $staticTimezone): bool
     {
-        return $authUser->can('Delete:StaticTimezone');
+        return $this->allows($authUser, 'Delete:StaticTimezone');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticTimezone');
+        return $this->allows($authUser, 'DeleteAny:StaticTimezone');
     }
 
-    public function restore(AuthUser $authUser, StaticTimezone $staticTimezone): bool
+    public function restore(Authenticatable $authUser, StaticTimezone $staticTimezone): bool
     {
-        return $authUser->can('Restore:StaticTimezone');
+        return $this->allows($authUser, 'Restore:StaticTimezone');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticTimezone $staticTimezone): bool
+    public function forceDelete(Authenticatable $authUser, StaticTimezone $staticTimezone): bool
     {
-        return $authUser->can('ForceDelete:StaticTimezone');
+        return $this->allows($authUser, 'ForceDelete:StaticTimezone');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticTimezone');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticTimezone');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticTimezone');
+        return $this->allows($authUser, 'RestoreAny:StaticTimezone');
     }
 
-    public function replicate(AuthUser $authUser, StaticTimezone $staticTimezone): bool
+    public function replicate(Authenticatable $authUser, StaticTimezone $staticTimezone): bool
     {
-        return $authUser->can('Replicate:StaticTimezone');
+        return $this->allows($authUser, 'Replicate:StaticTimezone');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticTimezone');
+        return $this->allows($authUser, 'Reorder:StaticTimezone');
     }
 }

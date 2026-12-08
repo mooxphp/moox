@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Localization\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Localization\Models\Localization;
 
-class LocalizationPolicy
+class LocalizationPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Localization');
+        return $this->allows($authUser, 'ViewAny:Localization');
     }
 
-    public function view(AuthUser $authUser, Localization $localization): bool
+    public function view(Authenticatable $authUser, Localization $localization): bool
     {
-        return $authUser->can('View:Localization');
+        return $this->allows($authUser, 'View:Localization');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Localization');
+        return $this->allows($authUser, 'Create:Localization');
     }
 
-    public function update(AuthUser $authUser, Localization $localization): bool
+    public function update(Authenticatable $authUser, Localization $localization): bool
     {
-        return $authUser->can('Update:Localization');
+        return $this->allows($authUser, 'Update:Localization');
     }
 
-    public function delete(AuthUser $authUser, Localization $localization): bool
+    public function delete(Authenticatable $authUser, Localization $localization): bool
     {
-        return $authUser->can('Delete:Localization');
+        return $this->allows($authUser, 'Delete:Localization');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Localization');
+        return $this->allows($authUser, 'DeleteAny:Localization');
     }
 
-    public function restore(AuthUser $authUser, Localization $localization): bool
+    public function restore(Authenticatable $authUser, Localization $localization): bool
     {
-        return $authUser->can('Restore:Localization');
+        return $this->allows($authUser, 'Restore:Localization');
     }
 
-    public function forceDelete(AuthUser $authUser, Localization $localization): bool
+    public function forceDelete(Authenticatable $authUser, Localization $localization): bool
     {
-        return $authUser->can('ForceDelete:Localization');
+        return $this->allows($authUser, 'ForceDelete:Localization');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Localization');
+        return $this->allows($authUser, 'ForceDeleteAny:Localization');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Localization');
+        return $this->allows($authUser, 'RestoreAny:Localization');
     }
 
-    public function replicate(AuthUser $authUser, Localization $localization): bool
+    public function replicate(Authenticatable $authUser, Localization $localization): bool
     {
-        return $authUser->can('Replicate:Localization');
+        return $this->allows($authUser, 'Replicate:Localization');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Localization');
+        return $this->allows($authUser, 'Reorder:Localization');
     }
 }

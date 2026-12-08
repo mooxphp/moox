@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticAllowanceReason;
 
-class StaticAllowanceReasonPolicy
+class StaticAllowanceReasonPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticAllowanceReason');
+        return $this->allows($authUser, 'ViewAny:StaticAllowanceReason');
     }
 
-    public function view(AuthUser $authUser, StaticAllowanceReason $staticAllowanceReason): bool
+    public function view(Authenticatable $authUser, StaticAllowanceReason $staticAllowanceReason): bool
     {
-        return $authUser->can('View:StaticAllowanceReason');
+        return $this->allows($authUser, 'View:StaticAllowanceReason');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticAllowanceReason');
+        return $this->allows($authUser, 'Create:StaticAllowanceReason');
     }
 
-    public function update(AuthUser $authUser, StaticAllowanceReason $staticAllowanceReason): bool
+    public function update(Authenticatable $authUser, StaticAllowanceReason $staticAllowanceReason): bool
     {
-        return $authUser->can('Update:StaticAllowanceReason');
+        return $this->allows($authUser, 'Update:StaticAllowanceReason');
     }
 
-    public function delete(AuthUser $authUser, StaticAllowanceReason $staticAllowanceReason): bool
+    public function delete(Authenticatable $authUser, StaticAllowanceReason $staticAllowanceReason): bool
     {
-        return $authUser->can('Delete:StaticAllowanceReason');
+        return $this->allows($authUser, 'Delete:StaticAllowanceReason');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticAllowanceReason');
+        return $this->allows($authUser, 'DeleteAny:StaticAllowanceReason');
     }
 
-    public function restore(AuthUser $authUser, StaticAllowanceReason $staticAllowanceReason): bool
+    public function restore(Authenticatable $authUser, StaticAllowanceReason $staticAllowanceReason): bool
     {
-        return $authUser->can('Restore:StaticAllowanceReason');
+        return $this->allows($authUser, 'Restore:StaticAllowanceReason');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticAllowanceReason $staticAllowanceReason): bool
+    public function forceDelete(Authenticatable $authUser, StaticAllowanceReason $staticAllowanceReason): bool
     {
-        return $authUser->can('ForceDelete:StaticAllowanceReason');
+        return $this->allows($authUser, 'ForceDelete:StaticAllowanceReason');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticAllowanceReason');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticAllowanceReason');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticAllowanceReason');
+        return $this->allows($authUser, 'RestoreAny:StaticAllowanceReason');
     }
 
-    public function replicate(AuthUser $authUser, StaticAllowanceReason $staticAllowanceReason): bool
+    public function replicate(Authenticatable $authUser, StaticAllowanceReason $staticAllowanceReason): bool
     {
-        return $authUser->can('Replicate:StaticAllowanceReason');
+        return $this->allows($authUser, 'Replicate:StaticAllowanceReason');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticAllowanceReason');
+        return $this->allows($authUser, 'Reorder:StaticAllowanceReason');
     }
 }

@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Connect\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Connect\Models\ApiLog;
+use Moox\Core\Policies\BasePolicy;
 
-class ApiLogPolicy
+class ApiLogPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:ApiLog');
+        return $this->allows($authUser, 'ViewAny:ApiLog');
     }
 
-    public function view(AuthUser $authUser, ApiLog $apiLog): bool
+    public function view(Authenticatable $authUser, ApiLog $apiLog): bool
     {
-        return $authUser->can('View:ApiLog');
+        return $this->allows($authUser, 'View:ApiLog');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:ApiLog');
+        return $this->allows($authUser, 'Create:ApiLog');
     }
 
-    public function update(AuthUser $authUser, ApiLog $apiLog): bool
+    public function update(Authenticatable $authUser, ApiLog $apiLog): bool
     {
-        return $authUser->can('Update:ApiLog');
+        return $this->allows($authUser, 'Update:ApiLog');
     }
 
-    public function delete(AuthUser $authUser, ApiLog $apiLog): bool
+    public function delete(Authenticatable $authUser, ApiLog $apiLog): bool
     {
-        return $authUser->can('Delete:ApiLog');
+        return $this->allows($authUser, 'Delete:ApiLog');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:ApiLog');
+        return $this->allows($authUser, 'DeleteAny:ApiLog');
     }
 
-    public function restore(AuthUser $authUser, ApiLog $apiLog): bool
+    public function restore(Authenticatable $authUser, ApiLog $apiLog): bool
     {
-        return $authUser->can('Restore:ApiLog');
+        return $this->allows($authUser, 'Restore:ApiLog');
     }
 
-    public function forceDelete(AuthUser $authUser, ApiLog $apiLog): bool
+    public function forceDelete(Authenticatable $authUser, ApiLog $apiLog): bool
     {
-        return $authUser->can('ForceDelete:ApiLog');
+        return $this->allows($authUser, 'ForceDelete:ApiLog');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:ApiLog');
+        return $this->allows($authUser, 'ForceDeleteAny:ApiLog');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:ApiLog');
+        return $this->allows($authUser, 'RestoreAny:ApiLog');
     }
 
-    public function replicate(AuthUser $authUser, ApiLog $apiLog): bool
+    public function replicate(Authenticatable $authUser, ApiLog $apiLog): bool
     {
-        return $authUser->can('Replicate:ApiLog');
+        return $this->allows($authUser, 'Replicate:ApiLog');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:ApiLog');
+        return $this->allows($authUser, 'Reorder:ApiLog');
     }
 }

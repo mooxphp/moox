@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticEasScheme;
 
-class StaticEasSchemePolicy
+class StaticEasSchemePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticEasScheme');
+        return $this->allows($authUser, 'ViewAny:StaticEasScheme');
     }
 
-    public function view(AuthUser $authUser, StaticEasScheme $staticEasScheme): bool
+    public function view(Authenticatable $authUser, StaticEasScheme $staticEasScheme): bool
     {
-        return $authUser->can('View:StaticEasScheme');
+        return $this->allows($authUser, 'View:StaticEasScheme');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticEasScheme');
+        return $this->allows($authUser, 'Create:StaticEasScheme');
     }
 
-    public function update(AuthUser $authUser, StaticEasScheme $staticEasScheme): bool
+    public function update(Authenticatable $authUser, StaticEasScheme $staticEasScheme): bool
     {
-        return $authUser->can('Update:StaticEasScheme');
+        return $this->allows($authUser, 'Update:StaticEasScheme');
     }
 
-    public function delete(AuthUser $authUser, StaticEasScheme $staticEasScheme): bool
+    public function delete(Authenticatable $authUser, StaticEasScheme $staticEasScheme): bool
     {
-        return $authUser->can('Delete:StaticEasScheme');
+        return $this->allows($authUser, 'Delete:StaticEasScheme');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticEasScheme');
+        return $this->allows($authUser, 'DeleteAny:StaticEasScheme');
     }
 
-    public function restore(AuthUser $authUser, StaticEasScheme $staticEasScheme): bool
+    public function restore(Authenticatable $authUser, StaticEasScheme $staticEasScheme): bool
     {
-        return $authUser->can('Restore:StaticEasScheme');
+        return $this->allows($authUser, 'Restore:StaticEasScheme');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticEasScheme $staticEasScheme): bool
+    public function forceDelete(Authenticatable $authUser, StaticEasScheme $staticEasScheme): bool
     {
-        return $authUser->can('ForceDelete:StaticEasScheme');
+        return $this->allows($authUser, 'ForceDelete:StaticEasScheme');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticEasScheme');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticEasScheme');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticEasScheme');
+        return $this->allows($authUser, 'RestoreAny:StaticEasScheme');
     }
 
-    public function replicate(AuthUser $authUser, StaticEasScheme $staticEasScheme): bool
+    public function replicate(Authenticatable $authUser, StaticEasScheme $staticEasScheme): bool
     {
-        return $authUser->can('Replicate:StaticEasScheme');
+        return $this->allows($authUser, 'Replicate:StaticEasScheme');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticEasScheme');
+        return $this->allows($authUser, 'Reorder:StaticEasScheme');
     }
 }

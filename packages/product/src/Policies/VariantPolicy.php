@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Product\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Product\Models\Variant;
 
-class VariantPolicy
+class VariantPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:Variant');
+        return $this->allows($authUser, 'ViewAny:Variant');
     }
 
-    public function view(AuthUser $authUser, Variant $variant): bool
+    public function view(Authenticatable $authUser, Variant $variant): bool
     {
-        return $authUser->can('View:Variant');
+        return $this->allows($authUser, 'View:Variant');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:Variant');
+        return $this->allows($authUser, 'Create:Variant');
     }
 
-    public function update(AuthUser $authUser, Variant $variant): bool
+    public function update(Authenticatable $authUser, Variant $variant): bool
     {
-        return $authUser->can('Update:Variant');
+        return $this->allows($authUser, 'Update:Variant');
     }
 
-    public function delete(AuthUser $authUser, Variant $variant): bool
+    public function delete(Authenticatable $authUser, Variant $variant): bool
     {
-        return $authUser->can('Delete:Variant');
+        return $this->allows($authUser, 'Delete:Variant');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:Variant');
+        return $this->allows($authUser, 'DeleteAny:Variant');
     }
 
-    public function restore(AuthUser $authUser, Variant $variant): bool
+    public function restore(Authenticatable $authUser, Variant $variant): bool
     {
-        return $authUser->can('Restore:Variant');
+        return $this->allows($authUser, 'Restore:Variant');
     }
 
-    public function forceDelete(AuthUser $authUser, Variant $variant): bool
+    public function forceDelete(Authenticatable $authUser, Variant $variant): bool
     {
-        return $authUser->can('ForceDelete:Variant');
+        return $this->allows($authUser, 'ForceDelete:Variant');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Variant');
+        return $this->allows($authUser, 'ForceDeleteAny:Variant');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:Variant');
+        return $this->allows($authUser, 'RestoreAny:Variant');
     }
 
-    public function replicate(AuthUser $authUser, Variant $variant): bool
+    public function replicate(Authenticatable $authUser, Variant $variant): bool
     {
-        return $authUser->can('Replicate:Variant');
+        return $this->allows($authUser, 'Replicate:Variant');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:Variant');
+        return $this->allows($authUser, 'Reorder:Variant');
     }
 }

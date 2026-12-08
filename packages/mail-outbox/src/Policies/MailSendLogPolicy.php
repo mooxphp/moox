@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\MailOutbox\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\MailOutbox\Models\MailSendLog;
 
-class MailSendLogPolicy
+class MailSendLogPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:MailSendLog');
+        return $this->allows($authUser, 'ViewAny:MailSendLog');
     }
 
-    public function view(AuthUser $authUser, MailSendLog $mailSendLog): bool
+    public function view(Authenticatable $authUser, MailSendLog $mailSendLog): bool
     {
-        return $authUser->can('View:MailSendLog');
+        return $this->allows($authUser, 'View:MailSendLog');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:MailSendLog');
+        return $this->allows($authUser, 'Create:MailSendLog');
     }
 
-    public function update(AuthUser $authUser, MailSendLog $mailSendLog): bool
+    public function update(Authenticatable $authUser, MailSendLog $mailSendLog): bool
     {
-        return $authUser->can('Update:MailSendLog');
+        return $this->allows($authUser, 'Update:MailSendLog');
     }
 
-    public function delete(AuthUser $authUser, MailSendLog $mailSendLog): bool
+    public function delete(Authenticatable $authUser, MailSendLog $mailSendLog): bool
     {
-        return $authUser->can('Delete:MailSendLog');
+        return $this->allows($authUser, 'Delete:MailSendLog');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:MailSendLog');
+        return $this->allows($authUser, 'DeleteAny:MailSendLog');
     }
 
-    public function restore(AuthUser $authUser, MailSendLog $mailSendLog): bool
+    public function restore(Authenticatable $authUser, MailSendLog $mailSendLog): bool
     {
-        return $authUser->can('Restore:MailSendLog');
+        return $this->allows($authUser, 'Restore:MailSendLog');
     }
 
-    public function forceDelete(AuthUser $authUser, MailSendLog $mailSendLog): bool
+    public function forceDelete(Authenticatable $authUser, MailSendLog $mailSendLog): bool
     {
-        return $authUser->can('ForceDelete:MailSendLog');
+        return $this->allows($authUser, 'ForceDelete:MailSendLog');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:MailSendLog');
+        return $this->allows($authUser, 'ForceDeleteAny:MailSendLog');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:MailSendLog');
+        return $this->allows($authUser, 'RestoreAny:MailSendLog');
     }
 
-    public function replicate(AuthUser $authUser, MailSendLog $mailSendLog): bool
+    public function replicate(Authenticatable $authUser, MailSendLog $mailSendLog): bool
     {
-        return $authUser->can('Replicate:MailSendLog');
+        return $this->allows($authUser, 'Replicate:MailSendLog');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:MailSendLog');
+        return $this->allows($authUser, 'Reorder:MailSendLog');
     }
 }

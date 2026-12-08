@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticCountry;
 
-class StaticCountryPolicy
+class StaticCountryPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticCountry');
+        return $this->allows($authUser, 'ViewAny:StaticCountry');
     }
 
-    public function view(AuthUser $authUser, StaticCountry $staticCountry): bool
+    public function view(Authenticatable $authUser, StaticCountry $staticCountry): bool
     {
-        return $authUser->can('View:StaticCountry');
+        return $this->allows($authUser, 'View:StaticCountry');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticCountry');
+        return $this->allows($authUser, 'Create:StaticCountry');
     }
 
-    public function update(AuthUser $authUser, StaticCountry $staticCountry): bool
+    public function update(Authenticatable $authUser, StaticCountry $staticCountry): bool
     {
-        return $authUser->can('Update:StaticCountry');
+        return $this->allows($authUser, 'Update:StaticCountry');
     }
 
-    public function delete(AuthUser $authUser, StaticCountry $staticCountry): bool
+    public function delete(Authenticatable $authUser, StaticCountry $staticCountry): bool
     {
-        return $authUser->can('Delete:StaticCountry');
+        return $this->allows($authUser, 'Delete:StaticCountry');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticCountry');
+        return $this->allows($authUser, 'DeleteAny:StaticCountry');
     }
 
-    public function restore(AuthUser $authUser, StaticCountry $staticCountry): bool
+    public function restore(Authenticatable $authUser, StaticCountry $staticCountry): bool
     {
-        return $authUser->can('Restore:StaticCountry');
+        return $this->allows($authUser, 'Restore:StaticCountry');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticCountry $staticCountry): bool
+    public function forceDelete(Authenticatable $authUser, StaticCountry $staticCountry): bool
     {
-        return $authUser->can('ForceDelete:StaticCountry');
+        return $this->allows($authUser, 'ForceDelete:StaticCountry');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticCountry');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticCountry');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticCountry');
+        return $this->allows($authUser, 'RestoreAny:StaticCountry');
     }
 
-    public function replicate(AuthUser $authUser, StaticCountry $staticCountry): bool
+    public function replicate(Authenticatable $authUser, StaticCountry $staticCountry): bool
     {
-        return $authUser->can('Replicate:StaticCountry');
+        return $this->allows($authUser, 'Replicate:StaticCountry');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticCountry');
+        return $this->allows($authUser, 'Reorder:StaticCountry');
     }
 }

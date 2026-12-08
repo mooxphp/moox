@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Organization\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Organization\Models\OrganizationType;
 
-class OrganizationTypePolicy
+class OrganizationTypePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:OrganizationType');
+        return $this->allows($authUser, 'ViewAny:OrganizationType');
     }
 
-    public function view(AuthUser $authUser, OrganizationType $organizationType): bool
+    public function view(Authenticatable $authUser, OrganizationType $organizationType): bool
     {
-        return $authUser->can('View:OrganizationType');
+        return $this->allows($authUser, 'View:OrganizationType');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:OrganizationType');
+        return $this->allows($authUser, 'Create:OrganizationType');
     }
 
-    public function update(AuthUser $authUser, OrganizationType $organizationType): bool
+    public function update(Authenticatable $authUser, OrganizationType $organizationType): bool
     {
-        return $authUser->can('Update:OrganizationType');
+        return $this->allows($authUser, 'Update:OrganizationType');
     }
 
-    public function delete(AuthUser $authUser, OrganizationType $organizationType): bool
+    public function delete(Authenticatable $authUser, OrganizationType $organizationType): bool
     {
-        return $authUser->can('Delete:OrganizationType');
+        return $this->allows($authUser, 'Delete:OrganizationType');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:OrganizationType');
+        return $this->allows($authUser, 'DeleteAny:OrganizationType');
     }
 
-    public function restore(AuthUser $authUser, OrganizationType $organizationType): bool
+    public function restore(Authenticatable $authUser, OrganizationType $organizationType): bool
     {
-        return $authUser->can('Restore:OrganizationType');
+        return $this->allows($authUser, 'Restore:OrganizationType');
     }
 
-    public function forceDelete(AuthUser $authUser, OrganizationType $organizationType): bool
+    public function forceDelete(Authenticatable $authUser, OrganizationType $organizationType): bool
     {
-        return $authUser->can('ForceDelete:OrganizationType');
+        return $this->allows($authUser, 'ForceDelete:OrganizationType');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:OrganizationType');
+        return $this->allows($authUser, 'ForceDeleteAny:OrganizationType');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:OrganizationType');
+        return $this->allows($authUser, 'RestoreAny:OrganizationType');
     }
 
-    public function replicate(AuthUser $authUser, OrganizationType $organizationType): bool
+    public function replicate(Authenticatable $authUser, OrganizationType $organizationType): bool
     {
-        return $authUser->can('Replicate:OrganizationType');
+        return $this->allows($authUser, 'Replicate:OrganizationType');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:OrganizationType');
+        return $this->allows($authUser, 'Reorder:OrganizationType');
     }
 }

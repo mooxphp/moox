@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Transform\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Transform\Models\TransformRecord;
 
-class TransformRecordPolicy
+class TransformRecordPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:TransformRecord');
+        return $this->allows($authUser, 'ViewAny:TransformRecord');
     }
 
-    public function view(AuthUser $authUser, TransformRecord $transformRecord): bool
+    public function view(Authenticatable $authUser, TransformRecord $transformRecord): bool
     {
-        return $authUser->can('View:TransformRecord');
+        return $this->allows($authUser, 'View:TransformRecord');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:TransformRecord');
+        return $this->allows($authUser, 'Create:TransformRecord');
     }
 
-    public function update(AuthUser $authUser, TransformRecord $transformRecord): bool
+    public function update(Authenticatable $authUser, TransformRecord $transformRecord): bool
     {
-        return $authUser->can('Update:TransformRecord');
+        return $this->allows($authUser, 'Update:TransformRecord');
     }
 
-    public function delete(AuthUser $authUser, TransformRecord $transformRecord): bool
+    public function delete(Authenticatable $authUser, TransformRecord $transformRecord): bool
     {
-        return $authUser->can('Delete:TransformRecord');
+        return $this->allows($authUser, 'Delete:TransformRecord');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:TransformRecord');
+        return $this->allows($authUser, 'DeleteAny:TransformRecord');
     }
 
-    public function restore(AuthUser $authUser, TransformRecord $transformRecord): bool
+    public function restore(Authenticatable $authUser, TransformRecord $transformRecord): bool
     {
-        return $authUser->can('Restore:TransformRecord');
+        return $this->allows($authUser, 'Restore:TransformRecord');
     }
 
-    public function forceDelete(AuthUser $authUser, TransformRecord $transformRecord): bool
+    public function forceDelete(Authenticatable $authUser, TransformRecord $transformRecord): bool
     {
-        return $authUser->can('ForceDelete:TransformRecord');
+        return $this->allows($authUser, 'ForceDelete:TransformRecord');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:TransformRecord');
+        return $this->allows($authUser, 'ForceDeleteAny:TransformRecord');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:TransformRecord');
+        return $this->allows($authUser, 'RestoreAny:TransformRecord');
     }
 
-    public function replicate(AuthUser $authUser, TransformRecord $transformRecord): bool
+    public function replicate(Authenticatable $authUser, TransformRecord $transformRecord): bool
     {
-        return $authUser->can('Replicate:TransformRecord');
+        return $this->allows($authUser, 'Replicate:TransformRecord');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:TransformRecord');
+        return $this->allows($authUser, 'Reorder:TransformRecord');
     }
 }

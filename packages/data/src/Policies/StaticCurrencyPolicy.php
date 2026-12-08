@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticCurrency;
 
-class StaticCurrencyPolicy
+class StaticCurrencyPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticCurrency');
+        return $this->allows($authUser, 'ViewAny:StaticCurrency');
     }
 
-    public function view(AuthUser $authUser, StaticCurrency $staticCurrency): bool
+    public function view(Authenticatable $authUser, StaticCurrency $staticCurrency): bool
     {
-        return $authUser->can('View:StaticCurrency');
+        return $this->allows($authUser, 'View:StaticCurrency');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticCurrency');
+        return $this->allows($authUser, 'Create:StaticCurrency');
     }
 
-    public function update(AuthUser $authUser, StaticCurrency $staticCurrency): bool
+    public function update(Authenticatable $authUser, StaticCurrency $staticCurrency): bool
     {
-        return $authUser->can('Update:StaticCurrency');
+        return $this->allows($authUser, 'Update:StaticCurrency');
     }
 
-    public function delete(AuthUser $authUser, StaticCurrency $staticCurrency): bool
+    public function delete(Authenticatable $authUser, StaticCurrency $staticCurrency): bool
     {
-        return $authUser->can('Delete:StaticCurrency');
+        return $this->allows($authUser, 'Delete:StaticCurrency');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticCurrency');
+        return $this->allows($authUser, 'DeleteAny:StaticCurrency');
     }
 
-    public function restore(AuthUser $authUser, StaticCurrency $staticCurrency): bool
+    public function restore(Authenticatable $authUser, StaticCurrency $staticCurrency): bool
     {
-        return $authUser->can('Restore:StaticCurrency');
+        return $this->allows($authUser, 'Restore:StaticCurrency');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticCurrency $staticCurrency): bool
+    public function forceDelete(Authenticatable $authUser, StaticCurrency $staticCurrency): bool
     {
-        return $authUser->can('ForceDelete:StaticCurrency');
+        return $this->allows($authUser, 'ForceDelete:StaticCurrency');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticCurrency');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticCurrency');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticCurrency');
+        return $this->allows($authUser, 'RestoreAny:StaticCurrency');
     }
 
-    public function replicate(AuthUser $authUser, StaticCurrency $staticCurrency): bool
+    public function replicate(Authenticatable $authUser, StaticCurrency $staticCurrency): bool
     {
-        return $authUser->can('Replicate:StaticCurrency');
+        return $this->allows($authUser, 'Replicate:StaticCurrency');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticCurrency');
+        return $this->allows($authUser, 'Reorder:StaticCurrency');
     }
 }

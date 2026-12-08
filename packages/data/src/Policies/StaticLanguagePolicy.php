@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticLanguage;
 
-class StaticLanguagePolicy
+class StaticLanguagePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticLanguage');
+        return $this->allows($authUser, 'ViewAny:StaticLanguage');
     }
 
-    public function view(AuthUser $authUser, StaticLanguage $staticLanguage): bool
+    public function view(Authenticatable $authUser, StaticLanguage $staticLanguage): bool
     {
-        return $authUser->can('View:StaticLanguage');
+        return $this->allows($authUser, 'View:StaticLanguage');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticLanguage');
+        return $this->allows($authUser, 'Create:StaticLanguage');
     }
 
-    public function update(AuthUser $authUser, StaticLanguage $staticLanguage): bool
+    public function update(Authenticatable $authUser, StaticLanguage $staticLanguage): bool
     {
-        return $authUser->can('Update:StaticLanguage');
+        return $this->allows($authUser, 'Update:StaticLanguage');
     }
 
-    public function delete(AuthUser $authUser, StaticLanguage $staticLanguage): bool
+    public function delete(Authenticatable $authUser, StaticLanguage $staticLanguage): bool
     {
-        return $authUser->can('Delete:StaticLanguage');
+        return $this->allows($authUser, 'Delete:StaticLanguage');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticLanguage');
+        return $this->allows($authUser, 'DeleteAny:StaticLanguage');
     }
 
-    public function restore(AuthUser $authUser, StaticLanguage $staticLanguage): bool
+    public function restore(Authenticatable $authUser, StaticLanguage $staticLanguage): bool
     {
-        return $authUser->can('Restore:StaticLanguage');
+        return $this->allows($authUser, 'Restore:StaticLanguage');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticLanguage $staticLanguage): bool
+    public function forceDelete(Authenticatable $authUser, StaticLanguage $staticLanguage): bool
     {
-        return $authUser->can('ForceDelete:StaticLanguage');
+        return $this->allows($authUser, 'ForceDelete:StaticLanguage');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticLanguage');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticLanguage');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticLanguage');
+        return $this->allows($authUser, 'RestoreAny:StaticLanguage');
     }
 
-    public function replicate(AuthUser $authUser, StaticLanguage $staticLanguage): bool
+    public function replicate(Authenticatable $authUser, StaticLanguage $staticLanguage): bool
     {
-        return $authUser->can('Replicate:StaticLanguage');
+        return $this->allows($authUser, 'Replicate:StaticLanguage');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticLanguage');
+        return $this->allows($authUser, 'Reorder:StaticLanguage');
     }
 }

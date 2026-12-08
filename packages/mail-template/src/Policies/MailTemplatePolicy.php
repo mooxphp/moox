@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\MailTemplate\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\MailTemplate\Models\MailTemplate;
 
-class MailTemplatePolicy
+class MailTemplatePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:MailTemplate');
+        return $this->allows($authUser, 'ViewAny:MailTemplate');
     }
 
-    public function view(AuthUser $authUser, MailTemplate $mailTemplate): bool
+    public function view(Authenticatable $authUser, MailTemplate $mailTemplate): bool
     {
-        return $authUser->can('View:MailTemplate');
+        return $this->allows($authUser, 'View:MailTemplate');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:MailTemplate');
+        return $this->allows($authUser, 'Create:MailTemplate');
     }
 
-    public function update(AuthUser $authUser, MailTemplate $mailTemplate): bool
+    public function update(Authenticatable $authUser, MailTemplate $mailTemplate): bool
     {
-        return $authUser->can('Update:MailTemplate');
+        return $this->allows($authUser, 'Update:MailTemplate');
     }
 
-    public function delete(AuthUser $authUser, MailTemplate $mailTemplate): bool
+    public function delete(Authenticatable $authUser, MailTemplate $mailTemplate): bool
     {
-        return $authUser->can('Delete:MailTemplate');
+        return $this->allows($authUser, 'Delete:MailTemplate');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:MailTemplate');
+        return $this->allows($authUser, 'DeleteAny:MailTemplate');
     }
 
-    public function restore(AuthUser $authUser, MailTemplate $mailTemplate): bool
+    public function restore(Authenticatable $authUser, MailTemplate $mailTemplate): bool
     {
-        return $authUser->can('Restore:MailTemplate');
+        return $this->allows($authUser, 'Restore:MailTemplate');
     }
 
-    public function forceDelete(AuthUser $authUser, MailTemplate $mailTemplate): bool
+    public function forceDelete(Authenticatable $authUser, MailTemplate $mailTemplate): bool
     {
-        return $authUser->can('ForceDelete:MailTemplate');
+        return $this->allows($authUser, 'ForceDelete:MailTemplate');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:MailTemplate');
+        return $this->allows($authUser, 'ForceDeleteAny:MailTemplate');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:MailTemplate');
+        return $this->allows($authUser, 'RestoreAny:MailTemplate');
     }
 
-    public function replicate(AuthUser $authUser, MailTemplate $mailTemplate): bool
+    public function replicate(Authenticatable $authUser, MailTemplate $mailTemplate): bool
     {
-        return $authUser->can('Replicate:MailTemplate');
+        return $this->allows($authUser, 'Replicate:MailTemplate');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:MailTemplate');
+        return $this->allows($authUser, 'Reorder:MailTemplate');
     }
 }

@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Connect\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Moox\Connect\Models\ApiConnection;
+use Moox\Core\Policies\BasePolicy;
 
-class ApiConnectionPolicy
+class ApiConnectionPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:ApiConnection');
+        return $this->allows($authUser, 'ViewAny:ApiConnection');
     }
 
-    public function view(AuthUser $authUser, ApiConnection $apiConnection): bool
+    public function view(Authenticatable $authUser, ApiConnection $apiConnection): bool
     {
-        return $authUser->can('View:ApiConnection');
+        return $this->allows($authUser, 'View:ApiConnection');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:ApiConnection');
+        return $this->allows($authUser, 'Create:ApiConnection');
     }
 
-    public function update(AuthUser $authUser, ApiConnection $apiConnection): bool
+    public function update(Authenticatable $authUser, ApiConnection $apiConnection): bool
     {
-        return $authUser->can('Update:ApiConnection');
+        return $this->allows($authUser, 'Update:ApiConnection');
     }
 
-    public function delete(AuthUser $authUser, ApiConnection $apiConnection): bool
+    public function delete(Authenticatable $authUser, ApiConnection $apiConnection): bool
     {
-        return $authUser->can('Delete:ApiConnection');
+        return $this->allows($authUser, 'Delete:ApiConnection');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:ApiConnection');
+        return $this->allows($authUser, 'DeleteAny:ApiConnection');
     }
 
-    public function restore(AuthUser $authUser, ApiConnection $apiConnection): bool
+    public function restore(Authenticatable $authUser, ApiConnection $apiConnection): bool
     {
-        return $authUser->can('Restore:ApiConnection');
+        return $this->allows($authUser, 'Restore:ApiConnection');
     }
 
-    public function forceDelete(AuthUser $authUser, ApiConnection $apiConnection): bool
+    public function forceDelete(Authenticatable $authUser, ApiConnection $apiConnection): bool
     {
-        return $authUser->can('ForceDelete:ApiConnection');
+        return $this->allows($authUser, 'ForceDelete:ApiConnection');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:ApiConnection');
+        return $this->allows($authUser, 'ForceDeleteAny:ApiConnection');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:ApiConnection');
+        return $this->allows($authUser, 'RestoreAny:ApiConnection');
     }
 
-    public function replicate(AuthUser $authUser, ApiConnection $apiConnection): bool
+    public function replicate(Authenticatable $authUser, ApiConnection $apiConnection): bool
     {
-        return $authUser->can('Replicate:ApiConnection');
+        return $this->allows($authUser, 'Replicate:ApiConnection');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:ApiConnection');
+        return $this->allows($authUser, 'Reorder:ApiConnection');
     }
 }

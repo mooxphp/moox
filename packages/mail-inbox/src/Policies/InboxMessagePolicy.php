@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\MailInbox\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\MailInbox\Models\InboxMessage;
 
-class InboxMessagePolicy
+class InboxMessagePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:InboxMessage');
+        return $this->allows($authUser, 'ViewAny:InboxMessage');
     }
 
-    public function view(AuthUser $authUser, InboxMessage $inboxMessage): bool
+    public function view(Authenticatable $authUser, InboxMessage $inboxMessage): bool
     {
-        return $authUser->can('View:InboxMessage');
+        return $this->allows($authUser, 'View:InboxMessage');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:InboxMessage');
+        return $this->allows($authUser, 'Create:InboxMessage');
     }
 
-    public function update(AuthUser $authUser, InboxMessage $inboxMessage): bool
+    public function update(Authenticatable $authUser, InboxMessage $inboxMessage): bool
     {
-        return $authUser->can('Update:InboxMessage');
+        return $this->allows($authUser, 'Update:InboxMessage');
     }
 
-    public function delete(AuthUser $authUser, InboxMessage $inboxMessage): bool
+    public function delete(Authenticatable $authUser, InboxMessage $inboxMessage): bool
     {
-        return $authUser->can('Delete:InboxMessage');
+        return $this->allows($authUser, 'Delete:InboxMessage');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:InboxMessage');
+        return $this->allows($authUser, 'DeleteAny:InboxMessage');
     }
 
-    public function restore(AuthUser $authUser, InboxMessage $inboxMessage): bool
+    public function restore(Authenticatable $authUser, InboxMessage $inboxMessage): bool
     {
-        return $authUser->can('Restore:InboxMessage');
+        return $this->allows($authUser, 'Restore:InboxMessage');
     }
 
-    public function forceDelete(AuthUser $authUser, InboxMessage $inboxMessage): bool
+    public function forceDelete(Authenticatable $authUser, InboxMessage $inboxMessage): bool
     {
-        return $authUser->can('ForceDelete:InboxMessage');
+        return $this->allows($authUser, 'ForceDelete:InboxMessage');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:InboxMessage');
+        return $this->allows($authUser, 'ForceDeleteAny:InboxMessage');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:InboxMessage');
+        return $this->allows($authUser, 'RestoreAny:InboxMessage');
     }
 
-    public function replicate(AuthUser $authUser, InboxMessage $inboxMessage): bool
+    public function replicate(Authenticatable $authUser, InboxMessage $inboxMessage): bool
     {
-        return $authUser->can('Replicate:InboxMessage');
+        return $this->allows($authUser, 'Replicate:InboxMessage');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:InboxMessage');
+        return $this->allows($authUser, 'Reorder:InboxMessage');
     }
 }

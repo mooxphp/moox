@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Transform\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Transform\Models\TransformDefinition;
 
-class TransformDefinitionPolicy
+class TransformDefinitionPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:TransformDefinition');
+        return $this->allows($authUser, 'ViewAny:TransformDefinition');
     }
 
-    public function view(AuthUser $authUser, TransformDefinition $transformDefinition): bool
+    public function view(Authenticatable $authUser, TransformDefinition $transformDefinition): bool
     {
-        return $authUser->can('View:TransformDefinition');
+        return $this->allows($authUser, 'View:TransformDefinition');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:TransformDefinition');
+        return $this->allows($authUser, 'Create:TransformDefinition');
     }
 
-    public function update(AuthUser $authUser, TransformDefinition $transformDefinition): bool
+    public function update(Authenticatable $authUser, TransformDefinition $transformDefinition): bool
     {
-        return $authUser->can('Update:TransformDefinition');
+        return $this->allows($authUser, 'Update:TransformDefinition');
     }
 
-    public function delete(AuthUser $authUser, TransformDefinition $transformDefinition): bool
+    public function delete(Authenticatable $authUser, TransformDefinition $transformDefinition): bool
     {
-        return $authUser->can('Delete:TransformDefinition');
+        return $this->allows($authUser, 'Delete:TransformDefinition');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:TransformDefinition');
+        return $this->allows($authUser, 'DeleteAny:TransformDefinition');
     }
 
-    public function restore(AuthUser $authUser, TransformDefinition $transformDefinition): bool
+    public function restore(Authenticatable $authUser, TransformDefinition $transformDefinition): bool
     {
-        return $authUser->can('Restore:TransformDefinition');
+        return $this->allows($authUser, 'Restore:TransformDefinition');
     }
 
-    public function forceDelete(AuthUser $authUser, TransformDefinition $transformDefinition): bool
+    public function forceDelete(Authenticatable $authUser, TransformDefinition $transformDefinition): bool
     {
-        return $authUser->can('ForceDelete:TransformDefinition');
+        return $this->allows($authUser, 'ForceDelete:TransformDefinition');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:TransformDefinition');
+        return $this->allows($authUser, 'ForceDeleteAny:TransformDefinition');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:TransformDefinition');
+        return $this->allows($authUser, 'RestoreAny:TransformDefinition');
     }
 
-    public function replicate(AuthUser $authUser, TransformDefinition $transformDefinition): bool
+    public function replicate(Authenticatable $authUser, TransformDefinition $transformDefinition): bool
     {
-        return $authUser->can('Replicate:TransformDefinition');
+        return $this->allows($authUser, 'Replicate:TransformDefinition');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:TransformDefinition');
+        return $this->allows($authUser, 'Reorder:TransformDefinition');
     }
 }

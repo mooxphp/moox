@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\EBilling\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\EBilling\Models\EbillingDocument;
 
-class EbillingDocumentPolicy
+class EbillingDocumentPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:EbillingDocument');
+        return $this->allows($authUser, 'ViewAny:EbillingDocument');
     }
 
-    public function view(AuthUser $authUser, EbillingDocument $ebillingDocument): bool
+    public function view(Authenticatable $authUser, EbillingDocument $ebillingDocument): bool
     {
-        return $authUser->can('View:EbillingDocument');
+        return $this->allows($authUser, 'View:EbillingDocument');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:EbillingDocument');
+        return $this->allows($authUser, 'Create:EbillingDocument');
     }
 
-    public function update(AuthUser $authUser, EbillingDocument $ebillingDocument): bool
+    public function update(Authenticatable $authUser, EbillingDocument $ebillingDocument): bool
     {
-        return $authUser->can('Update:EbillingDocument');
+        return $this->allows($authUser, 'Update:EbillingDocument');
     }
 
-    public function delete(AuthUser $authUser, EbillingDocument $ebillingDocument): bool
+    public function delete(Authenticatable $authUser, EbillingDocument $ebillingDocument): bool
     {
-        return $authUser->can('Delete:EbillingDocument');
+        return $this->allows($authUser, 'Delete:EbillingDocument');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:EbillingDocument');
+        return $this->allows($authUser, 'DeleteAny:EbillingDocument');
     }
 
-    public function restore(AuthUser $authUser, EbillingDocument $ebillingDocument): bool
+    public function restore(Authenticatable $authUser, EbillingDocument $ebillingDocument): bool
     {
-        return $authUser->can('Restore:EbillingDocument');
+        return $this->allows($authUser, 'Restore:EbillingDocument');
     }
 
-    public function forceDelete(AuthUser $authUser, EbillingDocument $ebillingDocument): bool
+    public function forceDelete(Authenticatable $authUser, EbillingDocument $ebillingDocument): bool
     {
-        return $authUser->can('ForceDelete:EbillingDocument');
+        return $this->allows($authUser, 'ForceDelete:EbillingDocument');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:EbillingDocument');
+        return $this->allows($authUser, 'ForceDeleteAny:EbillingDocument');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:EbillingDocument');
+        return $this->allows($authUser, 'RestoreAny:EbillingDocument');
     }
 
-    public function replicate(AuthUser $authUser, EbillingDocument $ebillingDocument): bool
+    public function replicate(Authenticatable $authUser, EbillingDocument $ebillingDocument): bool
     {
-        return $authUser->can('Replicate:EbillingDocument');
+        return $this->allows($authUser, 'Replicate:EbillingDocument');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:EbillingDocument');
+        return $this->allows($authUser, 'Reorder:EbillingDocument');
     }
 }

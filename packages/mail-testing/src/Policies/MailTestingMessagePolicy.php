@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\MailTesting\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\MailTesting\Models\MailTestingMessage;
 
-class MailTestingMessagePolicy
+class MailTestingMessagePolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:MailTestingMessage');
+        return $this->allows($authUser, 'ViewAny:MailTestingMessage');
     }
 
-    public function view(AuthUser $authUser, MailTestingMessage $mailTestingMessage): bool
+    public function view(Authenticatable $authUser, MailTestingMessage $mailTestingMessage): bool
     {
-        return $authUser->can('View:MailTestingMessage');
+        return $this->allows($authUser, 'View:MailTestingMessage');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:MailTestingMessage');
+        return $this->allows($authUser, 'Create:MailTestingMessage');
     }
 
-    public function update(AuthUser $authUser, MailTestingMessage $mailTestingMessage): bool
+    public function update(Authenticatable $authUser, MailTestingMessage $mailTestingMessage): bool
     {
-        return $authUser->can('Update:MailTestingMessage');
+        return $this->allows($authUser, 'Update:MailTestingMessage');
     }
 
-    public function delete(AuthUser $authUser, MailTestingMessage $mailTestingMessage): bool
+    public function delete(Authenticatable $authUser, MailTestingMessage $mailTestingMessage): bool
     {
-        return $authUser->can('Delete:MailTestingMessage');
+        return $this->allows($authUser, 'Delete:MailTestingMessage');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:MailTestingMessage');
+        return $this->allows($authUser, 'DeleteAny:MailTestingMessage');
     }
 
-    public function restore(AuthUser $authUser, MailTestingMessage $mailTestingMessage): bool
+    public function restore(Authenticatable $authUser, MailTestingMessage $mailTestingMessage): bool
     {
-        return $authUser->can('Restore:MailTestingMessage');
+        return $this->allows($authUser, 'Restore:MailTestingMessage');
     }
 
-    public function forceDelete(AuthUser $authUser, MailTestingMessage $mailTestingMessage): bool
+    public function forceDelete(Authenticatable $authUser, MailTestingMessage $mailTestingMessage): bool
     {
-        return $authUser->can('ForceDelete:MailTestingMessage');
+        return $this->allows($authUser, 'ForceDelete:MailTestingMessage');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:MailTestingMessage');
+        return $this->allows($authUser, 'ForceDeleteAny:MailTestingMessage');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:MailTestingMessage');
+        return $this->allows($authUser, 'RestoreAny:MailTestingMessage');
     }
 
-    public function replicate(AuthUser $authUser, MailTestingMessage $mailTestingMessage): bool
+    public function replicate(Authenticatable $authUser, MailTestingMessage $mailTestingMessage): bool
     {
-        return $authUser->can('Replicate:MailTestingMessage');
+        return $this->allows($authUser, 'Replicate:MailTestingMessage');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:MailTestingMessage');
+        return $this->allows($authUser, 'Reorder:MailTestingMessage');
     }
 }

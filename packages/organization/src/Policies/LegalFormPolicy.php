@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Organization\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Organization\Models\LegalForm;
 
-class LegalFormPolicy
+class LegalFormPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:LegalForm');
+        return $this->allows($authUser, 'ViewAny:LegalForm');
     }
 
-    public function view(AuthUser $authUser, LegalForm $legalForm): bool
+    public function view(Authenticatable $authUser, LegalForm $legalForm): bool
     {
-        return $authUser->can('View:LegalForm');
+        return $this->allows($authUser, 'View:LegalForm');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:LegalForm');
+        return $this->allows($authUser, 'Create:LegalForm');
     }
 
-    public function update(AuthUser $authUser, LegalForm $legalForm): bool
+    public function update(Authenticatable $authUser, LegalForm $legalForm): bool
     {
-        return $authUser->can('Update:LegalForm');
+        return $this->allows($authUser, 'Update:LegalForm');
     }
 
-    public function delete(AuthUser $authUser, LegalForm $legalForm): bool
+    public function delete(Authenticatable $authUser, LegalForm $legalForm): bool
     {
-        return $authUser->can('Delete:LegalForm');
+        return $this->allows($authUser, 'Delete:LegalForm');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:LegalForm');
+        return $this->allows($authUser, 'DeleteAny:LegalForm');
     }
 
-    public function restore(AuthUser $authUser, LegalForm $legalForm): bool
+    public function restore(Authenticatable $authUser, LegalForm $legalForm): bool
     {
-        return $authUser->can('Restore:LegalForm');
+        return $this->allows($authUser, 'Restore:LegalForm');
     }
 
-    public function forceDelete(AuthUser $authUser, LegalForm $legalForm): bool
+    public function forceDelete(Authenticatable $authUser, LegalForm $legalForm): bool
     {
-        return $authUser->can('ForceDelete:LegalForm');
+        return $this->allows($authUser, 'ForceDelete:LegalForm');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:LegalForm');
+        return $this->allows($authUser, 'ForceDeleteAny:LegalForm');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:LegalForm');
+        return $this->allows($authUser, 'RestoreAny:LegalForm');
     }
 
-    public function replicate(AuthUser $authUser, LegalForm $legalForm): bool
+    public function replicate(Authenticatable $authUser, LegalForm $legalForm): bool
     {
-        return $authUser->can('Replicate:LegalForm');
+        return $this->allows($authUser, 'Replicate:LegalForm');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:LegalForm');
+        return $this->allows($authUser, 'Reorder:LegalForm');
     }
 }

@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Data\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Data\Models\StaticChargeReason;
 
-class StaticChargeReasonPolicy
+class StaticChargeReasonPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:StaticChargeReason');
+        return $this->allows($authUser, 'ViewAny:StaticChargeReason');
     }
 
-    public function view(AuthUser $authUser, StaticChargeReason $staticChargeReason): bool
+    public function view(Authenticatable $authUser, StaticChargeReason $staticChargeReason): bool
     {
-        return $authUser->can('View:StaticChargeReason');
+        return $this->allows($authUser, 'View:StaticChargeReason');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:StaticChargeReason');
+        return $this->allows($authUser, 'Create:StaticChargeReason');
     }
 
-    public function update(AuthUser $authUser, StaticChargeReason $staticChargeReason): bool
+    public function update(Authenticatable $authUser, StaticChargeReason $staticChargeReason): bool
     {
-        return $authUser->can('Update:StaticChargeReason');
+        return $this->allows($authUser, 'Update:StaticChargeReason');
     }
 
-    public function delete(AuthUser $authUser, StaticChargeReason $staticChargeReason): bool
+    public function delete(Authenticatable $authUser, StaticChargeReason $staticChargeReason): bool
     {
-        return $authUser->can('Delete:StaticChargeReason');
+        return $this->allows($authUser, 'Delete:StaticChargeReason');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:StaticChargeReason');
+        return $this->allows($authUser, 'DeleteAny:StaticChargeReason');
     }
 
-    public function restore(AuthUser $authUser, StaticChargeReason $staticChargeReason): bool
+    public function restore(Authenticatable $authUser, StaticChargeReason $staticChargeReason): bool
     {
-        return $authUser->can('Restore:StaticChargeReason');
+        return $this->allows($authUser, 'Restore:StaticChargeReason');
     }
 
-    public function forceDelete(AuthUser $authUser, StaticChargeReason $staticChargeReason): bool
+    public function forceDelete(Authenticatable $authUser, StaticChargeReason $staticChargeReason): bool
     {
-        return $authUser->can('ForceDelete:StaticChargeReason');
+        return $this->allows($authUser, 'ForceDelete:StaticChargeReason');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:StaticChargeReason');
+        return $this->allows($authUser, 'ForceDeleteAny:StaticChargeReason');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:StaticChargeReason');
+        return $this->allows($authUser, 'RestoreAny:StaticChargeReason');
     }
 
-    public function replicate(AuthUser $authUser, StaticChargeReason $staticChargeReason): bool
+    public function replicate(Authenticatable $authUser, StaticChargeReason $staticChargeReason): bool
     {
-        return $authUser->can('Replicate:StaticChargeReason');
+        return $this->allows($authUser, 'Replicate:StaticChargeReason');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:StaticChargeReason');
+        return $this->allows($authUser, 'Reorder:StaticChargeReason');
     }
 }

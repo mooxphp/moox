@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\Jobs\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\Jobs\Models\JobManager;
 
-class JobManagerPolicy
+class JobManagerPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:JobManager');
+        return $this->allows($authUser, 'ViewAny:JobManager');
     }
 
-    public function view(AuthUser $authUser, JobManager $jobManager): bool
+    public function view(Authenticatable $authUser, JobManager $jobManager): bool
     {
-        return $authUser->can('View:JobManager');
+        return $this->allows($authUser, 'View:JobManager');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:JobManager');
+        return $this->allows($authUser, 'Create:JobManager');
     }
 
-    public function update(AuthUser $authUser, JobManager $jobManager): bool
+    public function update(Authenticatable $authUser, JobManager $jobManager): bool
     {
-        return $authUser->can('Update:JobManager');
+        return $this->allows($authUser, 'Update:JobManager');
     }
 
-    public function delete(AuthUser $authUser, JobManager $jobManager): bool
+    public function delete(Authenticatable $authUser, JobManager $jobManager): bool
     {
-        return $authUser->can('Delete:JobManager');
+        return $this->allows($authUser, 'Delete:JobManager');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:JobManager');
+        return $this->allows($authUser, 'DeleteAny:JobManager');
     }
 
-    public function restore(AuthUser $authUser, JobManager $jobManager): bool
+    public function restore(Authenticatable $authUser, JobManager $jobManager): bool
     {
-        return $authUser->can('Restore:JobManager');
+        return $this->allows($authUser, 'Restore:JobManager');
     }
 
-    public function forceDelete(AuthUser $authUser, JobManager $jobManager): bool
+    public function forceDelete(Authenticatable $authUser, JobManager $jobManager): bool
     {
-        return $authUser->can('ForceDelete:JobManager');
+        return $this->allows($authUser, 'ForceDelete:JobManager');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:JobManager');
+        return $this->allows($authUser, 'ForceDeleteAny:JobManager');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:JobManager');
+        return $this->allows($authUser, 'RestoreAny:JobManager');
     }
 
-    public function replicate(AuthUser $authUser, JobManager $jobManager): bool
+    public function replicate(Authenticatable $authUser, JobManager $jobManager): bool
     {
-        return $authUser->can('Replicate:JobManager');
+        return $this->allows($authUser, 'Replicate:JobManager');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:JobManager');
+        return $this->allows($authUser, 'Reorder:JobManager');
     }
 }

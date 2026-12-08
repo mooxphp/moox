@@ -5,70 +5,71 @@ declare(strict_types=1);
 namespace Moox\LoginLink\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Moox\Core\Policies\BasePolicy;
 use Moox\LoginLink\Models\LoginLink;
 
-class LoginLinkPolicy
+class LoginLinkPolicy extends BasePolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(AuthUser $authUser): bool
+    public function viewAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ViewAny:LoginLink');
+        return $this->allows($authUser, 'ViewAny:LoginLink');
     }
 
-    public function view(AuthUser $authUser, LoginLink $loginLink): bool
+    public function view(Authenticatable $authUser, LoginLink $loginLink): bool
     {
-        return $authUser->can('View:LoginLink');
+        return $this->allows($authUser, 'View:LoginLink');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function create(Authenticatable $authUser): bool
     {
-        return $authUser->can('Create:LoginLink');
+        return $this->allows($authUser, 'Create:LoginLink');
     }
 
-    public function update(AuthUser $authUser, LoginLink $loginLink): bool
+    public function update(Authenticatable $authUser, LoginLink $loginLink): bool
     {
-        return $authUser->can('Update:LoginLink');
+        return $this->allows($authUser, 'Update:LoginLink');
     }
 
-    public function delete(AuthUser $authUser, LoginLink $loginLink): bool
+    public function delete(Authenticatable $authUser, LoginLink $loginLink): bool
     {
-        return $authUser->can('Delete:LoginLink');
+        return $this->allows($authUser, 'Delete:LoginLink');
     }
 
-    public function deleteAny(AuthUser $authUser): bool
+    public function deleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('DeleteAny:LoginLink');
+        return $this->allows($authUser, 'DeleteAny:LoginLink');
     }
 
-    public function restore(AuthUser $authUser, LoginLink $loginLink): bool
+    public function restore(Authenticatable $authUser, LoginLink $loginLink): bool
     {
-        return $authUser->can('Restore:LoginLink');
+        return $this->allows($authUser, 'Restore:LoginLink');
     }
 
-    public function forceDelete(AuthUser $authUser, LoginLink $loginLink): bool
+    public function forceDelete(Authenticatable $authUser, LoginLink $loginLink): bool
     {
-        return $authUser->can('ForceDelete:LoginLink');
+        return $this->allows($authUser, 'ForceDelete:LoginLink');
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function forceDeleteAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:LoginLink');
+        return $this->allows($authUser, 'ForceDeleteAny:LoginLink');
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function restoreAny(Authenticatable $authUser): bool
     {
-        return $authUser->can('RestoreAny:LoginLink');
+        return $this->allows($authUser, 'RestoreAny:LoginLink');
     }
 
-    public function replicate(AuthUser $authUser, LoginLink $loginLink): bool
+    public function replicate(Authenticatable $authUser, LoginLink $loginLink): bool
     {
-        return $authUser->can('Replicate:LoginLink');
+        return $this->allows($authUser, 'Replicate:LoginLink');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function reorder(Authenticatable $authUser): bool
     {
-        return $authUser->can('Reorder:LoginLink');
+        return $this->allows($authUser, 'Reorder:LoginLink');
     }
 }
