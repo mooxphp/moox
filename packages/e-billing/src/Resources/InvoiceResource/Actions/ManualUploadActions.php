@@ -182,6 +182,13 @@ final class ManualUploadActions
     ): FileUpload {
         return FileUpload::make($name)
             ->label($label)
+            // Filament lcfirst()s the label for :attribute ("PDFs" → "pDFs"); keep the label as-is.
+            ->validationAttribute($label)
+            ->validationMessages([
+                'uploaded' => __('e-billing::fields.validation_file_upload_failed', [
+                    'attribute' => $label,
+                ]),
+            ])
             ->helperText(__($helperKey, [
                 'max_mb' => (string) max(1, (int) round($settings['max_size_kb'] / 1024)),
                 ...$helperReplace,
