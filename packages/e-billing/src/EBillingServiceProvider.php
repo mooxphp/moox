@@ -221,6 +221,8 @@ class EBillingServiceProvider extends MooxServiceProvider
     {
         parent::boot();
 
+        $this->mergeManualUploadValidationTranslations();
+
         InvoiceRelationsConfig::mergeIntoInvoiceRelations();
         $this->registerInvoiceEbillingDocumentRelation();
         $this->registerInvoiceDeliveryAttemptsRelation();
@@ -250,6 +252,24 @@ class EBillingServiceProvider extends MooxServiceProvider
         }
 
         AuditPackageRegistry::register('e-billing', $this->auditConfigForRegistry());
+    }
+
+
+    /**
+     * Livewire upload errors use the app `validation` namespace (`validation.uploaded`,
+     * `validation.attributes.pdf` / `pdfs`). Files live in `resources/lang-app/{locale}/`
+     * (not under `resources/lang`, so package `fields.php` is not exposed as app `fields.*`).
+     * Registered as an extra FileLoader path and merged recursively with Laravel's lines.
+     */
+    private function mergeManualUploadValidationTranslations(): void
+    {
+        $loader = $this->app->make('translation.loader');
+
+        if (! method_exists($loader, 'addPath')) {
+            return;
+        }
+
+        $loader->addPath(__DIR__.'/../resources/lang-app');
     }
 
     /**
