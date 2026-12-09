@@ -254,7 +254,6 @@ class EBillingServiceProvider extends MooxServiceProvider
         AuditPackageRegistry::register('e-billing', $this->auditConfigForRegistry());
     }
 
-
     /**
      * Livewire upload errors use the app `validation` namespace (`validation.uploaded`,
      * `validation.attributes.pdf` / `pdfs`). Files live in `resources/lang-app/{locale}/`
