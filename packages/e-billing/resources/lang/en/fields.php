@@ -54,6 +54,7 @@ return [
     'allowance_charge_reason_codes' => 'Allowance and charge reason codes',
     'packaging_cost' => 'Packaging cost',
     'notes' => 'Notes',
+    'purchase_orders' => 'Purchase orders',
     'position' => 'Line item',
     'description' => 'Description',
     'description_detail' => 'Description (detail)',
@@ -388,6 +389,7 @@ return [
         'document_level' => 'Not editable here: this is a document-level value — correct it under Amounts.',
         'not_classifiable' => 'Not editable: only the configured credit note and '
             .'corrected invoice types can be switched.',
+        'derived_from_lines' => 'Not editable: built from the line order numbers — correct those on the lines.',
     ],
 
     // Notifications
@@ -453,6 +455,7 @@ return [
 
     // Field hints — missing
     'hint_satisfied_by_lines' => 'Not on the header but on every line; shown here are the lines\' values.',
+    'hint_purchase_orders_from_lines' => 'Built from the line order numbers when the e-invoice is written; goes out as an invoice note.',
     'hint_satisfied_by_alternative' => 'Not needed: an equivalent field is present.',
     'hint_missing_invoice_number' => 'Invoice number could not be read from the document.',
     'hint_missing_customer_number' => 'Customer number missing in document.',

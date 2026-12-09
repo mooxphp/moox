@@ -106,6 +106,14 @@ final class ReviewFieldCatalog
         return "notes:{$index}";
     }
 
+    /**
+     * The purchase orders note of a multi-order invoice, built from the line orders.
+     */
+    public static function purchaseOrdersKey(): string
+    {
+        return 'purchase_orders';
+    }
+
     public static function lineKey(InvoiceLine $line, string $field): string
     {
         return "line:{$line->getKey()}:{$field}";
@@ -134,6 +142,7 @@ final class ReviewFieldCatalog
             ),
             'line' => $this->lineField($invoice, $key, (string) ($parts[1] ?? ''), $parts[2] ?? ''),
             'charge' => $this->chargeField($invoice, $key, (string) ($parts[1] ?? '')),
+            'purchase_orders' => $this->notEditable($key, __('e-billing::fields.purchase_orders'), 'derived_from_lines'),
             default => $this->notEditable($key, $key, 'unknown_field'),
         };
     }
