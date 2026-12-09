@@ -32,13 +32,32 @@ final class InvoiceDocumentNotes
             $invoice->shipping_method !== null ? (string) $invoice->shipping_method : null,
             $invoice->notes ?? [],
             $orderDate !== '' ? $orderDate : null,
-            self::lineOrdersWithoutHeaderOrder(
-                $invoice->order_number !== null ? (string) $invoice->order_number : null,
-                $invoice->lines->map(fn (InvoiceLine $line): array => [
-                    $line->order_number !== null ? (string) $line->order_number : null,
-                    $line->order_date !== null ? (string) $line->order_date : null,
-                ])->all(),
-            ),
+            self::lineOrders($invoice),
+        );
+    }
+
+    /**
+     * The orders of a multi-order invoice as the purchase orders note states them, e.g.
+     * "BE26003870 (04.09.2026), BE26003984 (14.09.2026)"; null when the header names the order.
+     */
+    public static function purchaseOrdersText(Invoice $invoice): ?string
+    {
+        $lineOrders = self::lineOrders($invoice);
+
+        return $lineOrders !== [] ? implode(', ', $lineOrders) : null;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function lineOrders(Invoice $invoice): array
+    {
+        return self::lineOrdersWithoutHeaderOrder(
+            $invoice->order_number !== null ? (string) $invoice->order_number : null,
+            $invoice->lines->map(fn (InvoiceLine $line): array => [
+                $line->order_number !== null ? (string) $line->order_number : null,
+                $line->order_date !== null ? (string) $line->order_date : null,
+            ])->all(),
         );
     }
 

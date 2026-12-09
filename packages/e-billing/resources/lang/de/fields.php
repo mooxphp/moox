@@ -54,6 +54,7 @@ return [
     'allowance_charge_reason_codes' => 'Grund-Codes der Zu-/Abschläge',
     'packaging_cost' => 'Verpackungskosten',
     'notes' => 'Bemerkungen',
+    'purchase_orders' => 'Bestellungen',
     'position' => 'Position',
     'description' => 'Bezeichnung',
     'description_detail' => 'Bezeichnung (Detail)',
@@ -378,6 +379,7 @@ return [
         'several_charges' => 'Summe mehrerer Zuschläge: Korrigieren Sie die einzelnen Zuschläge darunter.',
         'document_level' => 'Hier nicht bearbeitbar: Wert gilt für das ganze Dokument – unter Beträge korrigieren.',
         'not_classifiable' => 'Nicht bearbeitbar: Nur die konfigurierten Typen Gutschrift und korrigierte Rechnung sind umstellbar.',
+        'derived_from_lines' => 'Nicht bearbeitbar: wird aus den Bestellnummern der Positionen gebildet – diese in den Positionen korrigieren.',
     ],
 
     // Notifications
@@ -437,6 +439,7 @@ return [
 
     // Field hints — missing
     'hint_satisfied_by_lines' => 'Steht nicht im Kopf, sondern in jeder Position; hier die Werte der Positionen.',
+    'hint_purchase_orders_from_lines' => 'Wird beim Erzeugen der E-Rechnung aus den Bestellnummern der Positionen gebildet und als Bemerkung übertragen.',
     'hint_satisfied_by_alternative' => 'Nicht nötig: ein gleichwertiges Feld ist angegeben.',
     'hint_missing_invoice_number' => 'Rechnungsnummer konnte nicht aus dem Dokument gelesen werden.',
     'hint_missing_customer_number' => 'Kundennummer fehlt im Dokument.',

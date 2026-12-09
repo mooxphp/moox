@@ -15,6 +15,7 @@ use Moox\EBilling\Resources\InvoiceResource;
 use Moox\EBilling\Support\DeliveryDateTransmission;
 use Moox\EBilling\Support\FieldValidationProfile;
 use Moox\EBilling\Support\HeaderChargeResolver;
+use Moox\EBilling\Support\InvoiceDocumentNotes;
 use Moox\EBilling\Support\InvoiceFieldLabels;
 use Moox\EBilling\Support\InvoiceUiPresentation;
 use Moox\EBilling\Support\PartyAddressFormatter;
@@ -150,7 +151,32 @@ final class InvoiceViewModel
                 || in_array($field->status(), ['missing', 'needs_review'], true),
         ));
 
-        return array_merge($fields, $this->buildParserNoteFields());
+        return array_merge($fields, $this->buildPurchaseOrdersNoteField(), $this->buildParserNoteFields());
+    }
+
+    /**
+     * The purchase orders note of a multi-order invoice, read-only: it is built from the line orders
+     * when the e-invoice is written, so the reviewer corrects the lines, not this note.
+     *
+     * @return list<FieldViewData>
+     */
+    private function buildPurchaseOrdersNoteField(): array
+    {
+        $text = InvoiceDocumentNotes::purchaseOrdersText($this->invoice);
+
+        if ($text === null) {
+            return [];
+        }
+
+        return [new FieldViewData(
+            field: 'purchase_orders',
+            label: __('e-billing::fields.purchase_orders'),
+            btNumber: InvoiceFieldLabels::btNumber('notes'),
+            value: $text,
+            validation: null,
+            hint: __('e-billing::fields.hint_purchase_orders_from_lines'),
+            editKey: ReviewFieldCatalog::purchaseOrdersKey(),
+        )];
     }
 
     /**

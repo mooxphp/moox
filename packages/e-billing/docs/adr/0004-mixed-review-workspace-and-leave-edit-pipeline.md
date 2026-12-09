@@ -76,10 +76,11 @@ Decisions taken while implementing [#47](https://github.com/mooxphp/e-billing/is
 
 ### Every row resolves to an edit or a reason
 
-Each row of the document view resolves through `ReviewFieldCatalog` (row keys `invoice:{field}`, `notes:{index}`, `line:{lineId}:{field}`) to an edit or a visible, translated reason (`e-billing::fields.review_not_editable.*`: `not_configured`, `not_audited`, `unknown_key`, `unknown_field`, `no_charge_row`, `document_level`, `not_classifiable`). No row silently lacks a control.
+Each row of the document view resolves through `ReviewFieldCatalog` (row keys `invoice:{field}`, `notes:{index}`, `line:{lineId}:{field}`) to an edit or a visible, translated reason (`e-billing::fields.review_not_editable.*`: `not_configured`, `not_audited`, `unknown_key`, `unknown_field`, `no_charge_row`, `document_level`, `not_classifiable`, `derived_from_lines`). No row silently lacks a control.
 
 - Addresses (buyer, seller, delivery, line delivery) and bank accounts edit in one slide-over but record **one correction per changed sub-field** (`CorrectFieldValueAction::executeMany()`), so the correction data stays per field.
 - Header charges and line surcharges edit the **existing** allowance/charge row (`amount`, `percentage`, `reason_text`). A missing row is **not creatable** for now (`no_charge_row` is shown); adding allowance/charge rows is out of scope.
+- The purchase orders note of a multi-order invoice (BT-22, key `purchase_orders`) is derived from the line order numbers: shown read-only with `derived_from_lines`; the reviewer corrects the line orders.
 - A line's `vat_category` is document-level: shown with the `document_level` reason.
 - `document_type` is a classification, not a value correction: it switches between the configured types through `ClassifyDocumentTypeAction` (ADR 0011); other types show `not_classifiable`.
 

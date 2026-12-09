@@ -446,7 +446,7 @@ A document is refused, never silently skipped, and the command prints the reason
 
 A collective invoice may carry its order references per line instead of in the header. List such header fields in `field_validation.invoice_fields_satisfied_by_lines` (profile-scoped, see [Config keys](#config-keys)). An empty listed field then validates as `parsed` with `source: lines` when **every** invoice line carries its own value; each field is judged on its own. Otherwise the normal empty-field handling applies (a `must` field is `missing`). The review screen shows such a field as parsed, not missing.
 
-When the header names no order (BT-13) but lines carry orders, a BT-22 note lists the distinct line orders (for example `Purchase orders: 4711 (2026-09-01), 4712` in `en`, `Bestellungen: 4711 (01.09.2026), 4712` in `de`; the date format is `emission.date_format`). No BT-13 is emitted, because EN 16931 allows only one; line orders ride in BT-127.
+When the header names no order (BT-13) but lines carry orders, a BT-22 note lists the distinct line orders (for example `Purchase orders: 4711 (2026-09-01), 4712` in `en`, `Bestellungen: 4711 (01.09.2026), 4712` in `de`; the date format is `emission.date_format`). No BT-13 is emitted, because EN 16931 allows only one; line orders ride in BT-127. The invoice view and review workspace show this note as a read-only row "Purchase orders" in the Notes section, with the same text as the XML; it is not editable (reason `derived_from_lines`), so correct the line order numbers instead.
 
 ### Non-goods lines
 
@@ -872,6 +872,7 @@ Every row resolves through `ReviewFieldCatalog` (row keys `invoice:{field}`, `no
 | `no_charge_row` | The allowance/charge row does not exist; adding one is not supported |
 | `document_level` | Line `vat_category` is a document-level value; correct it under Amounts |
 | `not_classifiable` | The document type is not one of `document_classification.types` |
+| `derived_from_lines` | The purchase orders note (BT-22) of a multi-order invoice is built from the line order numbers; correct those instead |
 
 - **Addresses** (buyer, seller, delivery, line delivery) and **bank accounts** edit in one slide-over but record one correction per changed sub-field (`CorrectFieldValueAction::executeMany()`).
 - **Header charges and line surcharges** edit the existing allowance/charge row (`amount`, `percentage`, `reason_text`).
