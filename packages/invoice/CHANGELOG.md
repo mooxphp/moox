@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- `extra.moox.stability` set from `dev` to `stable` so Split & Release publishes a stable tag (planned `5.2.0`) instead of a `*-beta` prerelease.
+
 ### Added
 - `InvoiceDraft::$paid_amount` (`?float`, default null, BT-113). `InvoiceBuilder` writes `invoices.paid_amount` only when it is set, so hosts without the column (migration `add_paid_amount_to_invoices_table` not run) keep working as long as no draft carries a paid amount.
 - Nullable `paid_amount` (decimal 12,2, after `gross_total`, EN 16931 BT-113 prepaid amount) on invoices, read by `moox/zugferd` as `paidAmount`. `Invoice` gets `@property float|string|null $paid_amount`, `$fillable` and the cast `decimal:2`, and the attribute is in the default `invoice.audit` attributes. Migration stub `add_paid_amount_to_invoices_table` (registered in `InvoiceServiceProvider`; hosts must publish/run it; it skips when the column exists). A parser fills it through `InvoiceDraft` (see the entry above).

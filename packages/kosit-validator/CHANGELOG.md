@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- `extra.moox.stability` set from `dev` to `stable` so Split & Release publishes a stable tag (planned `5.2.0`) instead of a `*-beta` prerelease.
+
 ### Security
 
 - Default KoSIT validator `1.6.2` -> `1.6.3`, fixing GHSA-hg2c-p2m3-q29m (unrestricted URI

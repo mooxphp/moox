@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- `extra.moox.stability` set from `dev` to `stable` so Split & Release publishes a stable tag (planned `5.2.0`) instead of a `*-beta` prerelease.
+
 ### Fixed
 - `ZugferdConverter::setSeller()`: a seller address with an empty country throws `IncompleteInvoiceException` "Missing required field: supplierAddress country (BT-40)." Same guard as for the buyer (BT-55): `moox/e-billing` no longer drops a party without a country, so a seller without a country would otherwise reach the XML with an empty `CountryID`. Test `EmittedBusinessTermsTest` "refuses a seller address without a country (BT-40)".
 - `ZugferdConverter`: a buyer address with an empty country throws `IncompleteInvoiceException` "Missing required field: customerAddress country (BT-55)." Before, an empty `CountryID` was written and KoSIT rejected the document later. In `moox/e-billing` this ends as `generation_failed` with that reason until the country is corrected in review. Test `EmittedBusinessTermsTest` "refuses a buyer address without a country (BT-55)".

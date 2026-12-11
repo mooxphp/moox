@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `extra.moox.stability` set from `dev` to `stable` so Split & Release publishes a stable tag (planned `5.2.0`) instead of a `*-beta` prerelease.
 - Own, configurable queue (opt-in): new config key `mail-inbox.queue` (`MAIL_INBOX_QUEUE`, default `default`) for `FetchMailsJob`, `StoreAttachmentsJob`, `ParsePdfJob`, `VerifyAttachmentProgressJob` and `HandleFailedJob`; read through the new `Moox\MailInbox\Support\MailInboxQueue::name()`. Without configuration the jobs still run on `default`; to separate them, set a name and make a worker listen on it. An empty value uses the connection's default queue. Only the queue name is configurable, not connection, timeout or tries; `dispatchSync` calls are unaffected. Hosts with a published `config/mail-inbox.php` need no change (a missing key falls back to the package default). Test `tests/Feature/JobQueuesTest.php`.
 - Package scheduler only registers `mail-inbox:poll` when Scope `default` exists in `mail-inbox.mailboxes` (hosts without `default` must schedule Scopes explicitly).
 
