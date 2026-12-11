@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Moox\Transform\Support\Expansion;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Moox\Transform\Models\TransformDefinition;
 use Moox\Transform\Models\TransformRecord;
 use Moox\Transform\Support\ConfiguredImportRecordPayloadReader;
+use Moox\Transform\Support\ConfiguredImportRecordProjectionEnricher;
 use Moox\Transform\Support\ConfiguredLocaleVariantResolver;
 use Moox\Transform\Support\DbTableSourceQuery;
 use Moox\Transform\Support\SourcePayloadResolver;
@@ -714,7 +716,7 @@ final class TransformProjectionExpander
         }
 
         $importRecordModel = config('transform.import_record_model');
-        if (! is_string($importRecordModel) || $importRecordModel === '' || ! class_exists($importRecordModel) || ! is_subclass_of($importRecordModel, \Illuminate\Database\Eloquent\Model::class)) {
+        if (! is_string($importRecordModel) || $importRecordModel === '' || ! class_exists($importRecordModel) || ! is_subclass_of($importRecordModel, Model::class)) {
             return;
         }
 
@@ -730,9 +732,9 @@ final class TransformProjectionExpander
         $runtimeReferences = $this->arrayAttribute($record, 'source_references');
         $references = $runtimeReferences !== [] ? $runtimeReferences : $definitionReferences;
         $shared = $this->resolveSharedDbTableProjection($record, $definition, $references);
-        $enricher = app(\Moox\Transform\Support\ConfiguredImportRecordProjectionEnricher::class);
+        $enricher = app(ConfiguredImportRecordProjectionEnricher::class);
 
-        /** @var \Illuminate\Database\Eloquent\Model $prototype */
+        /** @var Model $prototype */
         $prototype = new $importRecordModel;
         $keyName = $prototype->getKeyName();
         $lastId = 0;
