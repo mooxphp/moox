@@ -4,6 +4,7 @@ All notable changes to `moox/verapdf` will be documented in this file.
 
 ## Unreleased
 
+- `extra.moox.stability` set from `dev` to `stable` so Split & Release publishes a stable tag (planned `5.2.0`) instead of a `*-beta` prerelease.
 - **Breaking:** validation reports and inputs are stored on a disk, relative to it, instead of as absolute `storage_path()` paths. Absolute paths pointed into release directories that zero-downtime deploys delete, so the report and download buttons returned 404 for every validation made before the latest deploy.
   - Config `output.path` is replaced by `output.disk` (`VERAPDF_OUTPUT_DISK`, default `local`, must be a local driver), `output.directory` (`VERAPDF_OUTPUT_DIRECTORY`, default `verapdf-reports`) and `output.inputs_directory` (`VERAPDF_INPUTS_DIRECTORY`, default `verapdf-inputs`). `VERAPDF_OUTPUT_PATH` is no longer read.
   - New nullable column `verapdf_validations.disk` (added to the create migration stub). `input_path`, `report_xml_path` and `report_html_path` are relative to that disk. Existing databases need a migration that adds the column and rewrites old rows; the package does not ship one.

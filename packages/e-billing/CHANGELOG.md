@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+### Changed
+- `extra.moox.stability` set from `dev` to `stable` so Split & Release publishes a stable tag (planned `5.2.0`) instead of a `*-beta` prerelease.
 ### Fixed
 - Review/view page: a multi-order invoice (no header order number, lines carry order numbers) now shows the purchase orders note (BT-22) in the Notes section as a read-only row "Purchase orders" / "Bestellungen". Before, that note existed only in the generated XML. The value is exactly the note text the e-invoice gets, for example `BE26003870 (04.09.2026), BE26003984 (14.09.2026)` (dates in `e-billing.document_locale`). The row resolves through `ReviewFieldCatalog` key `purchase_orders` (`ReviewFieldCatalog::purchaseOrdersKey()`) to the not-editable reason `review_not_editable.derived_from_lines` (hint `hint_purchase_orders_from_lines`: correct the line order numbers instead). New public `InvoiceDocumentNotes::purchaseOrdersText(Invoice): ?string`; new lang keys `purchase_orders`, `hint_purchase_orders_from_lines` and `review_not_editable.derived_from_lines` in `resources/lang/{de,en}/fields.php`. No config, migration or XML change. Test `tests/Feature/ReviewItemizedChargesAndLineOrdersTest.php`.
 - Manual / bulk PDF upload validation messages: Filament lowercases the field label for `:attribute` (`PDFs` → `pDFs`). `ManualUploadActions::manualUploadPdfField()` sets `validationAttribute` to the label and `fields.validation_file_upload_failed`. Bulk label is `PDF files` / `PDF-Dateien`. Livewire's `validation.uploaded` path is covered by package `resources/lang-app/{en,de}/validation.php`, merged into the app `validation` namespace in `EBillingServiceProvider` (attributes `pdf` / `pdfs`).
