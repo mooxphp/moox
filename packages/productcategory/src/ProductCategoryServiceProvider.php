@@ -15,6 +15,7 @@ class ProductCategoryServiceProvider extends MooxServiceProvider
             ->name('productcategory')
             ->hasConfigFile()
             ->hasTranslations()
+            ->hasViews()
             ->hasMigrations(
                 'create_productcategories_table',
                 'create_productcategory_translations_table',

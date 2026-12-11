@@ -63,6 +63,17 @@ final class TransformProjectionExpander
     {
         $chunkSize = max(1, $chunkSize);
 
+        $iterableReference = $this->resolveIterableSourceReference($record, $definition);
+        if (
+            is_array($iterableReference)
+            && ($iterableReference['source_type'] ?? null) === 'api_import_record'
+            && $this->importEndpointId($iterableReference) !== null
+        ) {
+            yield from $this->expandImportRecordChunks($record, $definition, $iterableReference, $chunkSize);
+
+            return;
+        }
+
         if (! $this->shouldUseCursorStrategy($record, $definition)) {
             foreach (array_chunk($this->expand($record, $definition), $chunkSize) as $chunk) {
                 yield $chunk;
@@ -689,6 +700,121 @@ final class TransformProjectionExpander
         }
 
         return in_array($this->normalizeLanguageKey((string) $language), $only, true);
+    }
+
+    /**
+     * @param  array<string, mixed>  $reference
+     * @return iterable<int, list<array<string, mixed>>>
+     */
+    private function expandImportRecordChunks(TransformRecord $record, TransformDefinition $definition, array $reference, int $chunkSize): iterable
+    {
+        $endpointId = $this->importEndpointId($reference);
+        if ($endpointId === null) {
+            return;
+        }
+
+        $importRecordModel = config('transform.import_record_model');
+        if (! is_string($importRecordModel) || $importRecordModel === '' || ! class_exists($importRecordModel) || ! is_subclass_of($importRecordModel, \Illuminate\Database\Eloquent\Model::class)) {
+            return;
+        }
+
+        $foreignKey = config('transform.import_record_endpoint_foreign_key', 'api_endpoint_id');
+        if (! is_string($foreignKey) || $foreignKey === '') {
+            $foreignKey = 'api_endpoint_id';
+        }
+
+        $alias = is_string($reference['alias'] ?? null) && $reference['alias'] !== ''
+            ? $reference['alias']
+            : 'item';
+        $definitionReferences = $this->arrayAttribute($definition, 'source_references');
+        $runtimeReferences = $this->arrayAttribute($record, 'source_references');
+        $references = $runtimeReferences !== [] ? $runtimeReferences : $definitionReferences;
+        $shared = $this->resolveSharedDbTableProjection($record, $definition, $references);
+        $enricher = app(\Moox\Transform\Support\ConfiguredImportRecordProjectionEnricher::class);
+
+        /** @var \Illuminate\Database\Eloquent\Model $prototype */
+        $prototype = new $importRecordModel;
+        $keyName = $prototype->getKeyName();
+        $lastId = 0;
+
+        while (true) {
+            $rows = $prototype->newQuery()
+                ->where($foreignKey, $endpointId)
+                ->where($keyName, '>', $lastId)
+                ->orderBy($keyName)
+                ->limit($chunkSize)
+                ->get();
+
+            if ($rows->isEmpty()) {
+                break;
+            }
+
+            $chunk = [];
+
+            foreach ($rows as $row) {
+                $importRecordId = (int) $row->getKey();
+                $lastId = $importRecordId;
+                $payload = $this->importRecordPayloadReader->read($importRecordId);
+                $items = $this->normalizeListPayload(is_array($payload) ? $payload : [], $reference);
+
+                foreach ($items as $item) {
+                    if (! is_array($item)) {
+                        continue;
+                    }
+
+                    $merged = $shared;
+                    $merged[$alias] = $item;
+                    $merged = array_replace_recursive($merged, $item);
+                    $chunk[] = $enricher->enrich($importRecordId, $merged);
+                }
+            }
+
+            foreach (array_chunk($this->applyConfiguredExpand($definition, $chunk), $chunkSize) as $part) {
+                if ($part !== []) {
+                    yield $part;
+                }
+            }
+
+            if ($rows->count() < $chunkSize) {
+                break;
+            }
+        }
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $projections
+     * @return list<array<string, mixed>>
+     */
+    private function applyConfiguredExpand(TransformDefinition $definition, array $projections): array
+    {
+        $expand = $this->expandConfig($definition);
+        if ($expand === []) {
+            return $projections;
+        }
+
+        if (is_array($expand['nested'] ?? null) && $expand['nested'] !== []) {
+            $projections = $this->expandNested($projections, $expand['nested']);
+        }
+
+        if (is_array($expand['channels'] ?? null) && $expand['channels'] !== []) {
+            $projections = $this->expandChannels($projections, $expand['channels']);
+        }
+
+        if (is_array($expand['locales'] ?? null) && $expand['locales'] !== []) {
+            $projections = $this->expandLocales($projections, $expand['locales']);
+        }
+
+        return $projections;
+    }
+
+    /**
+     * @param  array<string, mixed>  $reference
+     */
+    private function importEndpointId(array $reference): ?int
+    {
+        $endpointId = $reference['endpoint_id'] ?? null;
+
+        return is_numeric($endpointId) && (int) $endpointId > 0 ? (int) $endpointId : null;
     }
 
     private function shouldUseCursorStrategy(TransformRecord $record, TransformDefinition $definition): bool

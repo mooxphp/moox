@@ -29,6 +29,7 @@ use Moox\ProductCategory\Models\ProductCategory;
 use Moox\ProductCategory\Resources\ProductCategory\Pages\CreateProductCategory;
 use Moox\ProductCategory\Resources\ProductCategory\Pages\EditProductCategory;
 use Moox\ProductCategory\Resources\ProductCategory\Pages\ListProductCategories;
+use Moox\ProductCategory\Resources\ProductCategory\Pages\TreeInspectorProductCategory;
 use Moox\ProductCategory\Resources\ProductCategory\Pages\ViewProductCategory;
 use Moox\Support\Active\Columns\HasActiveColumns;
 use Moox\Support\Active\Forms\HasActiveForm;
@@ -43,8 +44,10 @@ use Moox\Support\Publish\Forms\HasPublishForm;
 use Moox\Support\SoftDelete\Forms\HasSoftDeleteForm;
 use Moox\Support\Title\Forms\HasTitleDescriptionForm;
 use Moox\Support\Title\Forms\HasTitleForm;
+use Moox\Tree\Config\TreeIndexConfiguration;
+use Moox\Tree\Contracts\ConfiguresTreeIndex;
 
-class ProductCategoryResource extends Resource
+class ProductCategoryResource extends Resource implements ConfiguresTreeIndex
 {
     use HasActiveColumns;
     use HasActiveForm;
@@ -369,10 +372,23 @@ class ProductCategoryResource extends Resource
             ]);
     }
 
+    public static function treeIndex(): TreeIndexConfiguration
+    {
+        return TreeIndexConfiguration::make(ProductCategory::class)
+            ->forwardFromResource(static::class, useFilamentTableToolbar: true)
+            ->labelColumn('title')
+            ->labelColumnQueryable(false)
+            ->parentColumn('parent_id')
+            ->sortColumn('sort_order')
+            ->reorderable(true)
+            ->inspectorPage(TreeInspectorProductCategory::class);
+    }
+
     public static function getPages(): array
     {
         return [
             'index' => ListProductCategories::route('/'),
+            'tree-inspector' => TreeInspectorProductCategory::route('/{record}/tree-inspector'),
             'create' => CreateProductCategory::route('/create'),
             'view' => ViewProductCategory::route('/{record}'),
             'edit' => EditProductCategory::route('/{record}/edit'),
