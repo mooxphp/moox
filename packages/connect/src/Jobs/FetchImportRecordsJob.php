@@ -76,12 +76,11 @@ final class FetchImportRecordsJob implements ShouldQueue
         }
 
         $externalKeyField = $endpoint->external_key_field ?: null;
-        $syncMode = $endpoint->sync_mode ?: 'append';
         $syncScopeFields = $endpoint->sync_scope_fields ?? [];
         $syncBatchId = (string) Str::uuid();
 
-        $this->runWithDeadlockRetry(function () use ($items, $connection, $endpoint, $externalKeyField, $syncMode, $syncScopeFields, $syncBatchId): void {
-            DB::transaction(function () use ($items, $connection, $endpoint, $externalKeyField, $syncMode, $syncScopeFields, $syncBatchId): void {
+        $this->runWithDeadlockRetry(function () use ($items, $connection, $endpoint, $externalKeyField, $syncScopeFields, $syncBatchId): void {
+            DB::transaction(function () use ($items, $connection, $endpoint, $externalKeyField, $syncScopeFields, $syncBatchId): void {
                 // Für Prune: Keys je Scope sammeln (scope_hash => [keys...])
                 $seen = [];
 
@@ -157,11 +156,7 @@ final class FetchImportRecordsJob implements ShouldQueue
                     ApiImportRecord::upsert($chunk, $uniqueBy, $updateColumns);
                 }
 
-                if ($syncMode !== 'sync') {
-                    return;
-                }
-
-                // Prune nur, wenn wir den kompletten Scope geladen haben (vollständiges Ergebnis für den Scope)
+                // Ein Connect-Fetch ist immer ein Full. Danach bleiben nur die Keys dieser Antwort.
                 foreach ($seen as $scopeKey => $keys) {
                     $keys = array_values(array_unique($keys));
                     if ($keys === []) {
