@@ -100,5 +100,6 @@ it('uses the default resolver when bound', function (): void {
 
     $policy = makeBasePolicy();
 
-    expect($policy->check(makeAuthenticatableUser(), 'Create:News'))->toBeTrue();
+    expect($policy->check(makeAuthenticatableUser(), 'Create:News'))->toBeTrue()
+        ->and($policy->check(makeAuthenticatableUser(), 'ViewAll:User'))->toBeTrue();
 });

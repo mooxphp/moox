@@ -52,11 +52,7 @@ final class UserDeviceAuthorization
             return false;
         }
 
-        // Default resolver always allows strings — do not treat that as ViewAll.
-        if (! self::permissionSystemAvailable()) {
-            return false;
-        }
-
+        // Without permission package, Default allows() is true — no RBAC to check.
         if (self::can($user, self::VIEW_ALL)) {
             return true;
         }

@@ -76,8 +76,9 @@ Mechanical `$user->can('Action:Model')` → `$this->allows()` is done for packag
 
 Special cases (domain rules + `enforces()`):
 
-- `moox/scopes` — `ScopePolicy`: when enforcing, only Shield `super_admin` if the user already has roles; otherwise allow (bootstrap)
-- `moox/user-device` — `UserDevicePolicy` + `UserDeviceAuthorization`: ownership + `ViewAll:UserDevice` / super_admin; uses resolver for permission strings
+- `moox/scopes` — `ScopePolicy`: when enforcing, only Shield `super_admin`
+- `moox/user-device` — `UserDevicePolicy` + `UserDeviceAuthorization`: ownership + `ViewAll:UserDevice` / super_admin
+- Without permission package: Default allows (including Impersonate / ViewAll / admin pages); with package: real checks
 
 Non-policy call sites that check Shield **strings** also use `PermissionResolver::allows()` (not `$user->can('Action:…')`):
 

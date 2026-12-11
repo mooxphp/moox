@@ -63,11 +63,11 @@ class MailTestingPage extends Page
     {
         $user = Filament::auth()?->user();
 
-        if ($user instanceof Authenticatable) {
-            return app(PermissionResolver::class)->allows($user, 'View:MailTestingPage');
+        if (! $user instanceof Authenticatable) {
+            return false;
         }
 
-        return parent::canAccess();
+        return app(PermissionResolver::class)->allows($user, 'View:MailTestingPage');
     }
 
     /**

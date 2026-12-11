@@ -28,6 +28,10 @@ class UserDevicePolicy extends BasePolicy
             return true;
         }
 
+        if (UserDeviceAuthorization::allowOpsWithoutShield()) {
+            return true;
+        }
+
         return $this->allows($user, UserDeviceAuthorization::VIEW)
             && UserDeviceAuthorization::ownsRecord($user, $record);
     }
@@ -40,6 +44,10 @@ class UserDevicePolicy extends BasePolicy
     public function update(Authenticatable $user, Model $record): bool
     {
         if (UserDeviceAuthorization::canViewAll($user)) {
+            return true;
+        }
+
+        if (UserDeviceAuthorization::allowOpsWithoutShield()) {
             return true;
         }
 

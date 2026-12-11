@@ -2,11 +2,29 @@
 
 declare(strict_types=1);
 
+use Illuminate\Config\Repository as ConfigRepository;
+use Illuminate\Container\Container;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Moox\Core\Contracts\PermissionResolver;
 use Moox\Scopes\Policies\ScopePolicy;
+
+beforeEach(function (): void {
+    $app = new Container;
+    Container::setInstance($app);
+    $app->instance('config', new ConfigRepository([
+        'filament-shield' => [
+            'super_admin' => [
+                'name' => 'super_admin',
+            ],
+        ],
+    ]));
+});
+
+afterEach(function (): void {
+    Container::setInstance(null);
+});
 
 function makeScopeAuthUser(array $roleNames = [], bool $isAdmin = false): Authenticatable
 {
@@ -79,7 +97,7 @@ it('allows authenticated users when the permission resolver does not enforce', f
         ->and($policy->create($user))->toBeTrue();
 });
 
-it('allows users who have no roles assigned yet', function (): void {
+it('denies users without roles when the resolver enforces', function (): void {
     $policy = new class extends ScopePolicy
     {
         protected function permissionResolverEnforces(): bool
@@ -90,8 +108,8 @@ it('allows users who have no roles assigned yet', function (): void {
 
     $user = makeScopeAuthUser([]);
 
-    expect($policy->viewAny($user))->toBeTrue()
-        ->and($policy->create($user))->toBeTrue();
+    expect($policy->viewAny($user))->toBeFalse()
+        ->and($policy->create($user))->toBeFalse();
 });
 
 it('denies non-admin users that already have roles', function (): void {

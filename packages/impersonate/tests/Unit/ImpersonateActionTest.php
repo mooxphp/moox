@@ -111,6 +111,21 @@ it('requires a mapped shield permission when permissions.required is true', func
 });
 
 it('denies userMay when there is no user or permissions are required without a match', function (): void {
+    $resolver = new class implements PermissionResolver
+    {
+        public function enforces(): bool
+        {
+            return true;
+        }
+
+        public function allows(Authenticatable $user, string $permission): bool
+        {
+            return false;
+        }
+    };
+
+    app()->instance(PermissionResolver::class, $resolver);
+
     $config = [
         'enabled' => true,
         'targets' => ['portal'],
@@ -122,5 +137,36 @@ it('denies userMay when there is no user or permissions are required without a m
         ],
     ];
 
-    expect(ImpersonateAction::userMay(null, 'portal', $config))->toBeFalse();
+    expect(ImpersonateAction::userMay(null, 'portal', $config))->toBeFalse()
+        ->and(ImpersonateAction::userMay(makeImpersonateAuthUser(), 'portal', $config))->toBeFalse();
+});
+
+it('allows when the resolver does not enforce (no permission package)', function (): void {
+    $resolver = new class implements PermissionResolver
+    {
+        public function enforces(): bool
+        {
+            return false;
+        }
+
+        public function allows(Authenticatable $user, string $permission): bool
+        {
+            return true;
+        }
+    };
+
+    app()->instance(PermissionResolver::class, $resolver);
+
+    $config = [
+        'enabled' => true,
+        'targets' => ['portal'],
+        'permissions' => [
+            'required' => true,
+            'targets' => [
+                'portal' => 'Impersonate:PortalUser',
+            ],
+        ],
+    ];
+
+    expect(ImpersonateAction::userMay(makeImpersonateAuthUser(), 'portal', $config))->toBeTrue();
 });

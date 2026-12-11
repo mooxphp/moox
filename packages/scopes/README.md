@@ -35,8 +35,7 @@ Full details: `packages/core/docs/scope-system-team-guide.md` (section 2 and 3.7
 `ScopePolicy` extends `BasePolicy`. It does **not** use Shield `Action:Model` strings for scopes.
 
 - `PermissionResolver::enforces()` is `false` → any authenticated user may manage scopes
-- Enforcing + user has no roles yet → allow (setup bootstrap)
-- Enforcing + user has roles → only Filament Shield `super_admin`
+- Enforcing → only Filament Shield `super_admin` (users without that role are denied)
 
 No Spatie `class_exists` / Schema probes — RBAC on/off comes from the bound resolver.
 

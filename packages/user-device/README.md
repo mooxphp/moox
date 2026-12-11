@@ -101,7 +101,7 @@ Permission strings go through `PermissionResolver` (`UserDevicePolicy` + `UserDe
 - `View` / `Update` / `Delete:UserDevice` — own device (scoped by `user_id` + `user_type`)
 - `ViewAll:UserDevice` (custom) — see and manage **all** devices (ops / “finance admin”); also Shield `super_admin`
 - Without `ViewAll`, the list is scoped to the authenticated user; with `ViewAll`, tabs and whitelist actions stay available.
-- Do not treat Default resolver `allows() === true` as ViewAll — `canViewAll()` requires `enforces()`.
+- Without permission package, Default `allows()` grants ViewAll (no RBAC installed). With package, `ViewAll:UserDevice` or Shield `super_admin` is required.
 
 
 ### Notes

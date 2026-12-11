@@ -75,8 +75,14 @@ final class ImpersonateAction
             return true;
         }
 
-        $map = is_array($permissions['targets'] ?? null) ? $permissions['targets'] : [];
         $resolver = app(PermissionResolver::class);
+
+        // No permission package → no permission checks (allow when feature/target enabled).
+        if (! $resolver->enforces()) {
+            return true;
+        }
+
+        $map = is_array($permissions['targets'] ?? null) ? $permissions['targets'] : [];
 
         if ($target !== null && $target !== '') {
             $permission = $map[$target] ?? null;

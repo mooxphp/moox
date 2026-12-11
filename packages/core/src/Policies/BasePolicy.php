@@ -19,4 +19,9 @@ abstract class BasePolicy
     {
         return app(PermissionResolver::class)->allows($user, $permission);
     }
+
+    protected function permissionResolverEnforces(): bool
+    {
+        return app(PermissionResolver::class)->enforces();
+    }
 }
