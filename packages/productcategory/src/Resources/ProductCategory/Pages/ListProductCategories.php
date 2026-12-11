@@ -4,18 +4,10 @@ declare(strict_types=1);
 
 namespace Moox\ProductCategory\Resources\ProductCategory\Pages;
 
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 use Moox\ProductCategory\Resources\ProductCategoryResource;
+use Moox\Tree\Filament\Pages\TreeIndexListRecords;
 
-class ListProductCategories extends ListRecords
+class ListProductCategories extends TreeIndexListRecords
 {
     protected static string $resource = ProductCategoryResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
 }

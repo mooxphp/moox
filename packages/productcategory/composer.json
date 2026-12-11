@@ -22,7 +22,9 @@
         "moox/core": "dev-main",
         "moox/localization": "dev-main",
         "moox/media": "dev-main",
-        "moox/support": "dev-main"
+        "moox/product": "dev-main",
+        "moox/support": "dev-main",
+        "moox/tree": "dev-main"
     },
     "autoload": {
         "psr-4": {

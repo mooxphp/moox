@@ -46,6 +46,16 @@ class ProductCategoryTranslation extends Model
     protected static function booted(): void
     {
         static::saving(function (ProductCategoryTranslation $translation): void {
+            if (! $translation->siblingSlugTaken()) {
+                return;
+            }
+
+            $reference = $translation->productCategory()->value('external_reference');
+            $suffix = is_string($reference) ? trim($reference) : '';
+            if ($suffix !== '' && ! str_ends_with((string) $translation->slug, '-'.$suffix)) {
+                $translation->slug = $translation->slug.'-'.$suffix;
+            }
+
             if ($translation->siblingSlugTaken()) {
                 throw ValidationException::withMessages([
                     'slug' => __('productcategory::fields.slug_sibling_taken'),
