@@ -7,6 +7,7 @@ use Moox\Core\MooxServiceProvider;
 use Moox\Monorepo\Actions\CreateReleaseAction;
 use Moox\Monorepo\Actions\DiscoverPackagesAction;
 use Moox\Monorepo\Actions\ProcessChangelogAction;
+use Moox\Monorepo\Commands\CreateMissingRepositoriesCommand;
 use Moox\Monorepo\Commands\ListPackagesCommand;
 use Moox\Monorepo\Commands\ReleaseCommand;
 use Moox\Monorepo\Contracts\GitHubClientInterface;
@@ -26,6 +27,7 @@ class MonorepoServiceProvider extends MooxServiceProvider
             ->hasCommands([
                 ReleaseCommand::class,
                 ListPackagesCommand::class,
+                CreateMissingRepositoriesCommand::class,
             ])
             ->hasConfigFile('monorepo');
     }

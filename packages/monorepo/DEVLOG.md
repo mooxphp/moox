@@ -3,7 +3,10 @@
 ## monorepo
 - Feature: Exclude packages from release/split (default: press)
 - Fix: Read --versions option correctly for moox:release
+- Fix: Register monorepo:create-missing command
+- Fix: GitHub repo create payload (invalid fields caused 422)
 - Compatibility: PHP 8.5
+- Compatibility: Create missing package repositories for 5.3.1
 
 ## core
 - build new installer

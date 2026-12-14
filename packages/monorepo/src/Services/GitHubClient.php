@@ -212,16 +212,34 @@ class GitHubClient implements GitHubClientInterface
         string $name,
         array $options = []
     ): ?array {
-        $data = array_merge([
+        // Only fields accepted by POST /orgs/{org}/repos — extra keys cause 422.
+        $allowedKeys = [
+            'name',
+            'description',
+            'private',
+            'visibility',
+            'has_issues',
+            'has_projects',
+            'has_wiki',
+            'auto_init',
+            'gitignore_template',
+            'license_template',
+            'allow_squash_merge',
+            'allow_merge_commit',
+            'allow_rebase_merge',
+            'allow_auto_merge',
+            'delete_branch_on_merge',
+        ];
+
+        $defaults = [
             'name' => $name,
             'description' => $options['description'] ?? "Package repository for {$name}",
             'private' => $options['private'] ?? false,
-            'visibility' => $options['visibility'] ?? ($options['private'] ?? false ? 'private' : 'public'),
+            'visibility' => $options['visibility'] ?? (($options['private'] ?? false) ? 'private' : 'public'),
             'has_issues' => $options['has_issues'] ?? true,
             'has_projects' => $options['has_projects'] ?? false,
             'has_wiki' => $options['has_wiki'] ?? false,
-            'has_discussions' => $options['has_discussions'] ?? false,
-            'auto_init' => $options['auto_init'] ?? false, // Don't auto-init since workflow will handle it
+            'auto_init' => $options['auto_init'] ?? false,
             'gitignore_template' => $options['gitignore_template'] ?? null,
             'license_template' => $options['license_template'] ?? null,
             'allow_squash_merge' => $options['allow_squash_merge'] ?? true,
@@ -229,7 +247,13 @@ class GitHubClient implements GitHubClientInterface
             'allow_rebase_merge' => $options['allow_rebase_merge'] ?? false,
             'allow_auto_merge' => $options['allow_auto_merge'] ?? false,
             'delete_branch_on_merge' => $options['delete_branch_on_merge'] ?? true,
-        ], $options);
+        ];
+
+        $data = array_intersect_key(
+            array_merge($defaults, $options),
+            array_flip($allowedKeys)
+        );
+        $data = array_filter($data, static fn (mixed $value): bool => $value !== null);
 
         $response = $this->post("https://api.github.com/orgs/{$organization}/repos", $data);
 
