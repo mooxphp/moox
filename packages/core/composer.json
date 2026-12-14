@@ -24,7 +24,7 @@
         "moox/progress": "dev-main",
         "moox/prompts": "dev-main",
         "moox/localization": "dev-main",
-        "php": "^8.2.0|^8.3.0|^8.4.0",
+        "php": "^8.2.0|^8.3.0|^8.4.0|^8.5.0",
         "spatie/laravel-package-tools": "^1.13.0"
     },
     "require-dev": {

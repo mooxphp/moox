@@ -59,7 +59,7 @@ class ReleaseCommand extends Command
         }
 
         // Get new version
-        $newVersion = $this->option('version') ?: $this->askForVersion($currentVersion);
+        $newVersion = $this->option('versions') ?: $this->askForVersion($currentVersion);
 
         if (! $this->versionManager->validateVersionFormat($newVersion)) {
             $this->error('Invalid version format. Please use semantic versioning (e.g., 1.2.3)');
@@ -91,7 +91,14 @@ class ReleaseCommand extends Command
             $privatePackages = $this->discoverPackages('private');
         }
 
-        $allPackages = $publicPackages->concat($privatePackages);
+        $allPackages = $this->packageDiscovery->excludePackages(
+            $publicPackages->concat($privatePackages)
+        );
+
+        $excludedNames = $this->packageDiscovery->excludedPackageNames();
+        if ($excludedNames !== []) {
+            $this->warn('⏭️  Excluding packages: '.implode(', ', $excludedNames));
+        }
 
         if ($allPackages->isEmpty()) {
             $this->warn('No packages found to release');
@@ -363,7 +370,7 @@ class ReleaseCommand extends Command
             $missingPackages = $missingPackages->concat($privateMissing);
         }
 
-        return $missingPackages;
+        return $this->packageDiscovery->excludePackages($missingPackages);
     }
 
     /**

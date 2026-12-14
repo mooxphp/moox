@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": "^8.3",
+        "php": "^8.3.0|^8.4.0|^8.5.0",
         "ext-intl": "*",
         "composer-runtime-api": "^2.1",
         "symplify/monorepo-builder": "^12.0",
@@ -30,7 +30,10 @@
                 "Moox\\Github\\GithubServiceProvider"
             ]
         },
-        "moox-stability": "stable"
+        "moox-stability": "stable",
+        "moox": {
+            "stability": "stable"
+        }
     },
     "config": {
         "sort-packages": true

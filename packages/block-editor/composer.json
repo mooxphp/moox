@@ -4,7 +4,7 @@
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.3.0|^8.4.0|^8.5.0",
         "filament/forms": "*",
         "illuminate/support": "^12.0 || ^13.0",
         "livewire/livewire": "^4.0",
@@ -21,9 +21,11 @@
             "providers": [
                 "Moox\\BlockEditor\\BlockEditorServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "minimum-stability": "stable",
     "prefer-stable": true
 }
-

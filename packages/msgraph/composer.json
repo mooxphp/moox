@@ -18,7 +18,7 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.2.0|^8.3.0|^8.4.0|^8.5.0",
         "guzzlehttp/guzzle": "^7.5",
         "microsoft/microsoft-graph": "^2.0",
         "spatie/laravel-package-tools": "^1.13.0",
