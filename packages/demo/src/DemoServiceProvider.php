@@ -22,7 +22,7 @@ class DemoServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox Demo')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('development')
             ->usedFor([
                 'seeding demo data for installed Moox packages',

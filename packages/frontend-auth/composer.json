@@ -29,9 +29,9 @@
                 "Moox\\FrontendAuth\\FrontendAuthServiceProvider"
             ]
         },
-        "moox-stability": "dev",
+        "moox-stability": "stable",
         "moox": {
-            "stability": "dev"
+            "stability": "stable"
         }
     },
     "config": {

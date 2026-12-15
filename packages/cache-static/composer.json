@@ -33,7 +33,7 @@
             ]
         },
         "moox": {
-            "stability": "dev"
+            "stability": "stable"
         }
     },
     "prefer-stable": true,

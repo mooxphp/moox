@@ -47,7 +47,7 @@ class MailOutboxServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox Mail Outbox')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('mail')
             ->usedFor([
                 'Queued outbound mail with send logging, size guard, retry classification, and correlation identifiers',

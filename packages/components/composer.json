@@ -29,7 +29,7 @@
         "moox": {
             "title": "Moox Components",
             "released": false,
-            "stability": "dev",
+            "stability": "stable",
             "category": "development",
             "used_for": [
                 "we do not know yet"
@@ -44,7 +44,6 @@
                 "Components": "%%PackageName%%",
                 "components": "%%PackageSlug%%",
                 "This is my package components": "%%Description%%",
-                "we do not know yet": "%%UsedFor%%",
                 "we do not know yet": "%%TemplateFor%%"
             },
             "template_remove": [

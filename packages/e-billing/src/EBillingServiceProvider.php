@@ -111,7 +111,7 @@ class EBillingServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox eBilling')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('billing')
             ->usedFor([
                 'extracting invoice data from PDFs and converting to e-invoices',

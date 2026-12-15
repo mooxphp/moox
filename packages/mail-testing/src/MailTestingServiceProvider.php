@@ -39,7 +39,7 @@ class MailTestingServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox Mail Testing')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('development');
     }
 

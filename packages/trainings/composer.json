@@ -32,6 +32,9 @@
             "providers": [
                 "Moox\\Training\\TrainingServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "prefer-stable": true

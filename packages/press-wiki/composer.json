@@ -32,6 +32,9 @@
             "providers": [
                 "Moox\\PressWiki\\PressWikiServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "prefer-stable": true

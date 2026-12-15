@@ -30,6 +30,9 @@
             "providers": [
                 "Moox\\Connect\\ConnectServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "minimum-stability": "stable",

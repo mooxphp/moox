@@ -20,7 +20,7 @@ class ZugferdServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox ZUGFeRD')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('billing')
             ->usedFor([
                 'generating valid XRechnung and ZUGFeRD e-invoices',

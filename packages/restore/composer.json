@@ -31,6 +31,9 @@
             "providers": [
                 "Moox\\Restore\\RestoreServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "prefer-stable": true,

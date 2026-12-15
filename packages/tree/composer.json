@@ -24,6 +24,9 @@
             "providers": [
                 "Moox\\Tree\\TreeServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "minimum-stability": "stable",

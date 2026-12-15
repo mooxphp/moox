@@ -18,7 +18,7 @@ class PdfParserServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox PDF Parser')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('billing')
             ->usedFor([
                 'extracting text from PDF invoices and documents',

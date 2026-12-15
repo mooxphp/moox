@@ -29,7 +29,7 @@
         "moox": {
             "title": "Moox Build",
             "released": false,
-            "stability": "dev",
+            "stability": "stable",
             "category": "development",
             "used_for": [
                 "building new Moox packages, not used as installed package"
@@ -48,7 +48,7 @@
                 "we do not know yet": "%%TemplateFor%%"
             },
             "template_section_replace": {
-                "/<!--shortdesc-->.*<!--\/shortdesc-->/s": "%%Description%%"
+                "/<!--shortdesc-->.*<!--/shortdesc-->/s": "%%Description%%"
             },
             "template_remove": [
                 "build.php"

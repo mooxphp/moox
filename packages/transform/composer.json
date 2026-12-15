@@ -28,6 +28,9 @@
             "providers": [
                 "Moox\\Transform\\TransformServiceProvider"
             ]
+        },
+        "moox": {
+            "stability": "stable"
         }
     },
     "minimum-stability": "stable",

@@ -46,7 +46,7 @@ class VeraPdfServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox VeraPdf')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('development')
             ->usedFor([
                 'veraPDF CLI wrapper for PDF/A-3 validation and audit persistence',

@@ -39,7 +39,7 @@
         },
         "moox": {
             "name": "Moox Demo",
-            "stability": "dev",
+            "stability": "stable",
             "type": "moox-package"
         }
     },

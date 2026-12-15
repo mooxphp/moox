@@ -45,7 +45,7 @@ class InvoiceServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox Invoice')
             ->released(true)
-            ->stability('dev')
+            ->stability('stable')
             ->category('development')
             ->usedFor([
                 'representing structured invoices with lines, allowances and charges',

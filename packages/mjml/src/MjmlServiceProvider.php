@@ -18,7 +18,7 @@ class MjmlServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox MJML')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('mail')
             ->usedFor([
                 'converting MJML markup to HTML through a stable Moox API',

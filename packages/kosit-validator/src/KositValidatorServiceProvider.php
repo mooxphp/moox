@@ -46,7 +46,7 @@ class KositValidatorServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('moox KositValidator')
             ->released(true)
-            ->stability('dev')
+            ->stability('stable')
             ->category('development')
             ->usedFor([
                 'KoSIT Validator CLI wrapper and Filament Plugin for ZUGFeRD / XRechnung XML validation',

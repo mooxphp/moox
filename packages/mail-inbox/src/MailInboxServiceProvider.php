@@ -39,7 +39,7 @@ class MailInboxServiceProvider extends MooxServiceProvider
         $this->getMooxPackage()
             ->title('Moox MailInbox')
             ->released(false)
-            ->stability('dev')
+            ->stability('stable')
             ->category('billing')
             ->usedFor([
                 'Transport-neutral mailbox polling for inbound mail',
